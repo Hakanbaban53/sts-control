@@ -8,7 +8,7 @@ yükler, önizler, sıfırlar ve kesersiniz. Bilgisayarda, telefonda ve tarayıc
 
 ## Hazır paketler
 
-GitHub'da **Releases** altında. Henüz sürüm çıkmadıysa **Actions > CI** çalışmalarının altındaki `package-…` dosyaları (GitHub hesabı ister).
+GitHub'da **Releases** altında. Henüz sürüm çıkmadıysa **Actions > Release** çalışmalarının altındaki `package-…` dosyaları (GitHub hesabı ister).
 
 | Sistem | Dosya |
 |---|---|
