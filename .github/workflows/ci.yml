@@ -39,6 +39,7 @@ jobs:
       - name: Android code (the real APK is in the packages)
         run: |
           export CC_aarch64_linux_android="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android30-clang"
+          export AR_aarch64_linux_android="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar"
           cargo clippy -p sts-android --target aarch64-linux-android -- -D warnings
 
   net-card:
