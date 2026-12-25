@@ -338,19 +338,16 @@ impl View {
         let step = self.grid_step();
         let a = self.to_mm(rect, rect.left_bottom());
         let b = self.to_mm(rect, rect.right_top());
-        let mut x = (a.x as f32 / step).floor() * step;
-        while x <= b.x as f32 {
-            let sx = self.to_screen(rect, P::new(x as f64, 0.0)).x;
-            let c = if (x / step).round() as i64 % 5 == 0 { pal.grid_major } else { pal.grid_minor };
-            painter.line_segment([pos2(sx, rect.top()), pos2(sx, rect.bottom())], Stroke::new(1.0, c));
-            x += step;
+        // Every fifth line is stronger
+        let lines = |from: f64, to: f64| {
+            let first = (from as f32 / step).floor() as i64;
+            (first..).map(move |i| (i as f32 * step, Stroke::new(1.0, if i % 5 == 0 { pal.grid_major } else { pal.grid_minor }))).take_while(move |l| l.0 <= to as f32)
+        };
+        for (x, stroke) in lines(a.x, b.x) {
+            painter.vline(self.to_screen(rect, P::new(x.into(), 0.0)).x, rect.y_range(), stroke);
         }
-        let mut y = (a.y as f32 / step).floor() * step;
-        while y <= b.y as f32 {
-            let sy = self.to_screen(rect, P::new(0.0, y as f64)).y;
-            let c = if (y / step).round() as i64 % 5 == 0 { pal.grid_major } else { pal.grid_minor };
-            painter.line_segment([pos2(rect.left(), sy), pos2(rect.right(), sy)], Stroke::new(1.0, c));
-            y += step;
+        for (y, stroke) in lines(a.y, b.y) {
+            painter.hline(rect.x_range(), self.to_screen(rect, P::new(0.0, y.into())).y, stroke);
         }
     }
 }

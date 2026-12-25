@@ -11,9 +11,8 @@ pub const BLUE: Color32 = Color32::from_rgb(59, 130, 246);
 pub const MAGENTA: Color32 = Color32::from_rgb(217, 70, 239);
 pub const X_COL: Color32 = Color32::from_rgb(244, 63, 94);
 pub const Y_COL: Color32 = Color32::from_rgb(16, 185, 129);
-/// Pierce point (where the torch fires): a colour of its own, apart from cut, rapid and trail.
-pub const PIERCE: Color32 = Color32::from_rgb(34, 211, 238);
-pub const PIERCE_LIGHT: Color32 = Color32::from_rgb(8, 145, 178);
+/// Text on an accent-coloured button.
+pub const ON_ACCENT: Color32 = Color32::from_rgb(18, 18, 20);
 
 /// Bold font family (Inter SemiBold).
 pub fn bold_family() -> FontFamily {
@@ -58,6 +57,7 @@ pub struct Palette {
     pub rapid: Color32,
     pub cut: Color32,
     pub done: Color32,
+    /// Where the torch fires: a colour of its own, apart from cut, rapid and trail.
     pub pierce: Color32,
     pub accent_soft: Color32,
     /// Translucent surface over the preview
@@ -92,7 +92,7 @@ impl Palette {
                 rapid: Color32::from_rgba_unmultiplied(148, 163, 184, 62),
                 cut: ORANGE,
                 done: GREEN,
-                pierce: PIERCE,
+                pierce: Color32::from_rgb(34, 211, 238),
                 accent_soft: Color32::from_rgba_unmultiplied(255, 122, 26, 38),
                 glass: Color32::from_rgba_unmultiplied(22, 24, 30, 230),
             }
@@ -116,7 +116,7 @@ impl Palette {
                 rapid: Color32::from_rgba_unmultiplied(71, 85, 105, 72),
                 cut: Color32::from_rgb(234, 100, 0),
                 done: Color32::from_rgb(22, 163, 74),
-                pierce: PIERCE_LIGHT,
+                pierce: Color32::from_rgb(8, 145, 178),
                 accent_soft: Color32::from_rgba_unmultiplied(255, 122, 26, 30),
                 glass: Color32::from_rgba_unmultiplied(255, 255, 255, 235),
             }
@@ -141,11 +141,6 @@ impl Palette {
         } else {
             Shadow { offset: [0, 4], blur: 18, spread: 0, color: Color32::from_rgba_unmultiplied(15, 23, 42, 16) }
         }
-    }
-
-    /// Text on an accent-coloured button.
-    pub fn on_accent(&self) -> Color32 {
-        Color32::from_rgb(18, 18, 20)
     }
 }
 
@@ -194,15 +189,11 @@ pub fn apply(ctx: &egui::Context, p: &Palette) {
     }
     v.widgets.noninteractive.fg_stroke = Stroke::new(1.0, p.text);
     v.widgets.noninteractive.bg_fill = p.card;
-    v.widgets.inactive.weak_bg_fill = p.field;
-    v.widgets.inactive.bg_fill = p.field;
-    v.widgets.inactive.fg_stroke = Stroke::new(1.0, p.text);
-    v.widgets.hovered.weak_bg_fill = p.field_hover;
-    v.widgets.hovered.bg_fill = p.field_hover;
-    v.widgets.hovered.fg_stroke = Stroke::new(1.0, p.text);
-    v.widgets.active.weak_bg_fill = p.field_hover;
-    v.widgets.active.bg_fill = p.field_hover;
-    v.widgets.active.fg_stroke = Stroke::new(1.0, p.text);
+    for (w, fill) in [(&mut v.widgets.inactive, p.field), (&mut v.widgets.hovered, p.field_hover), (&mut v.widgets.active, p.field_hover)] {
+        w.weak_bg_fill = fill;
+        w.bg_fill = fill;
+        w.fg_stroke = Stroke::new(1.0, p.text);
+    }
     v.widgets.open.weak_bg_fill = p.field_hover;
     ctx.set_visuals(v);
 

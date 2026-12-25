@@ -393,9 +393,9 @@ impl<'a> Btn<'a> {
             (pal.field, pal.faint) // a disabled coloured button looks plain grey instead of a blurred colour
         } else {
             match self.tone {
-                Tone::Primary => (ORANGE, pal.on_accent()),
-                Tone::Success => (GREEN, pal.on_accent()),
-                Tone::Warn => (YELLOW, pal.on_accent()),
+                Tone::Primary => (ORANGE, ON_ACCENT),
+                Tone::Success => (GREEN, ON_ACCENT),
+                Tone::Warn => (YELLOW, ON_ACCENT),
                 Tone::Danger => (RED, Color32::WHITE),
                 Tone::Neutral if self.selected => (pal.accent_soft, pal.ink(ORANGE)),
                 Tone::Neutral => (pal.field, pal.text),
@@ -412,7 +412,8 @@ impl<'a> Btn<'a> {
         let icon_pt = |t: f32| self.icon_size.unwrap_or(if icon_only { 18.0 } else { t + 3.0 });
         let family = if colored { fill_family() } else { egui::FontFamily::Proportional };
         let lay_icon = |ui: &Ui, t: f32| self.icon.map(|i| ui.painter().layout_no_wrap(i.to_string(), FontId::new(icon_pt(t), family.clone()), fg));
-        let lay_text = |ui: &Ui, t: f32| ui.painter().layout_no_wrap(self.text.to_string(), if colored { bold(t) } else { FontId::proportional(t) }, fg);
+        let font = |t: f32| if colored { bold(t) } else { FontId::proportional(t) };
+        let lay_text = |ui: &Ui, t: f32| ui.painter().layout_no_wrap(self.text.to_string(), font(t), fg);
         let gap = if self.icon.is_some() && !icon_only { 8.0 } else { 0.0 };
         let content = |i: &Option<Arc<egui::Galley>>, t: &Arc<egui::Galley>| i.as_ref().map_or(0.0, |g| g.size().x) + gap + t.size().x;
         let mut icon = lay_icon(ui, size_pt);
@@ -426,7 +427,7 @@ impl<'a> Btn<'a> {
                 }
                 let room = w - 8.0 - (content(&icon, &text) - text.size().x);
                 if text.size().x > room {
-                    text = elided(ui, self.text, if colored { bold(size_pt) } else { FontId::proportional(size_pt) }, fg, room);
+                    text = elided(ui, self.text, font(size_pt), fg, room);
                 }
                 w
             }
@@ -1008,7 +1009,7 @@ pub fn steps(ui: &mut Ui, pal: &Palette, items: &[&str], done: usize) {
         let c = pos2(r.left() + 12.0, r.center().y);
         let (fill, fg) = match i.cmp(&done) {
             std::cmp::Ordering::Less => (GREEN, Color32::WHITE),
-            std::cmp::Ordering::Equal => (ORANGE, pal.on_accent()),
+            std::cmp::Ordering::Equal => (ORANGE, ON_ACCENT),
             std::cmp::Ordering::Greater => (pal.field_hover, pal.muted),
         };
         let g = elided(ui, t, if i == done { bold(14.0) } else { FontId::proportional(14.0) }, if i <= done { pal.text } else { pal.muted }, w - 34.0);

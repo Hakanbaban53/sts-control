@@ -182,8 +182,7 @@ impl StsApp {
             ui.add_space(6.0);
         }
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            let (font, c) = if self.desk.torch() { (fill_family(), ORANGE) } else { (egui::FontFamily::Proportional, pal.faint) };
-            ui.label(RichText::new(ic::FIRE).font(FontId::new(18.0, font)).color(c));
+            self.fire(ui, 18.0);
             if let Some(j) = self.job_line() {
                 ui.label(RichText::new(&j.state).font(bold(15.0)).color(pal.ink(j.color)));
                 if let Some(left) = self.desk.time_left().filter(|_| j.running) {
@@ -191,6 +190,12 @@ impl StsApp {
                 }
             }
         });
+    }
+
+    /// The torch: orange while it burns.
+    fn fire(&self, ui: &mut Ui, size: f32) {
+        let (font, c) = if self.desk.torch() { (fill_family(), ORANGE) } else { (egui::FontFamily::Proportional, self.pal.faint) };
+        ui.label(RichText::new(ic::FIRE).font(FontId::new(size, font)).color(c));
     }
 
     /// What goes below the position in single-column layouts.
@@ -328,17 +333,12 @@ impl StsApp {
         let s = self.desk.status();
         let wp = self.desk.tool_pos().unwrap_or_default();
         let lost = self.desk.link_lost().is_some();
-        let on = self.desk.torch();
         // Without a connection the numbers are old: shown faint
         let num_c = if s.is_some() && !lost { pal.text } else { pal.faint };
-        let fire = |ui: &mut Ui, size: f32| {
-            let (icon_font, c) = if on { (fill_family(), ORANGE) } else { (egui::FontFamily::Proportional, pal.faint) };
-            ui.label(RichText::new(ic::FIRE).font(FontId::new(size, icon_font)).color(c));
-        };
         if compact {
             w::surface(ui, &pal, pal.card, R_CARD, Margin::symmetric(16, 10), true, |ui| {
                 ui.allocate_ui_with_layout(vec2(ui.available_width(), 32.0), Layout::right_to_left(Align::Center), |ui| {
-                    fire(ui, 22.0);
+                    self.fire(ui, 22.0);
                     ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                         let half = ui.available_width() / 2.0;
                         for (axis, v, c) in [("X", wp.x, X_COL), ("Y", wp.y, Y_COL)] {
@@ -376,8 +376,8 @@ impl StsApp {
                 ui.label(RichText::new(t!("mm/min")).size(13.0).color(pal.muted));
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     ui.spacing_mut().item_spacing.x = 6.0;
-                    ui.label(RichText::new(self.desk.torch_text()).font(bold(13.5)).color(if on { pal.ink(ORANGE) } else { pal.muted }));
-                    fire(ui, 17.0);
+                    ui.label(RichText::new(self.desk.torch_text()).font(bold(13.5)).color(if self.desk.torch() { pal.ink(ORANGE) } else { pal.muted }));
+                    self.fire(ui, 17.0);
                 });
             });
         });
@@ -440,8 +440,7 @@ impl StsApp {
     fn link_box(&mut self, ui: &mut Ui) {
         let pal = self.pal;
         let Some(why) = self.desk.link_lost().map(str::to_string) else { return };
-        w::surface(ui, &pal, RED.gamma_multiply(if pal.dark { 0.16 } else { 0.08 }), R_CARD, Margin::same(14), false, |ui| {
-            ui.set_width(ui.available_width());
+        red_box(ui, &pal, |ui| {
             if self.desk.ctl.as_ref().is_some_and(|c| c.status.is_none()) {
                 // It never spoke: not a lost connection, most likely the board is empty or it is another device
                 box_title(ui, &pal, ic::LINK_SIMPLE_BREAK, &why);
@@ -473,8 +472,7 @@ impl StsApp {
         }
         let Some(a) = self.desk.ctl.as_ref().and_then(|c| c.alarm) else { return };
         let estop = self.desk.estop();
-        w::surface(ui, &pal, RED.gamma_multiply(if pal.dark { 0.16 } else { 0.08 }), R_CARD, Margin::same(14), false, |ui| {
-            ui.set_width(ui.available_width());
+        red_box(ui, &pal, |ui| {
             box_title(ui, &pal, ic::WARNING_OCTAGON, alarm_text(a));
             if estop {
                 w::hint(ui, &pal, t!("Release the emergency stop button on the machine, then unlock. If it was moving, check the zero before you go on."));
@@ -1266,6 +1264,14 @@ pub fn scene<'a>(desk: &'a Desk, pal: &'a Palette, compact: bool, mini: bool) ->
         compact,
         mini,
     }
+}
+
+/// What went wrong with the machine or the connection, with what to do about it.
+fn red_box(ui: &mut Ui, pal: &Palette, add: impl FnOnce(&mut Ui)) {
+    w::surface(ui, pal, RED.gamma_multiply(if pal.dark { 0.16 } else { 0.08 }), R_CARD, Margin::same(14), false, |ui| {
+        ui.set_width(ui.available_width());
+        add(ui);
+    });
 }
 
 /// Title of a red warning box: icon on the left, wraps to the next line if long.
