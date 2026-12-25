@@ -6,7 +6,6 @@ pub mod desk;
 pub mod events;
 pub mod files;
 pub mod flash;
-pub mod help;
 pub mod lang;
 pub mod lock;
 pub mod rules;

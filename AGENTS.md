@@ -26,7 +26,7 @@ What each folder is for is in the table "Neresi ne" of `README.md`. Details that
 - `sts-package` (`no_std`): format, signature and check of the update package. The app, the network card and the Pico use the same code. `app`: the signed list of the app's own releases, with a key of its own.
 - `sts-core` (builds for every platform with the same features; only the USB serial line is missing in a browser). Folders are only for order, modules are used directly as `sts_core::job`:
   - `app/`: `desk/` (**the state of the app and everything it does**: `mod` the state itself, one file for each subject with its part of `impl Desk`: `part` the open file and the plate, `cut` starting and progress, `resume` the unfinished job,
-    `card` SD, `link` connecting and control, `away` what happens while the app is not on the screen (Android), `board` settings, PIN and firmware, `ask` questions, `notes` what is said about the state), `settings` (what is kept on this device), `files`, `flash`, `lang` (languages), `help` (fixed explanations), `lock` (operator PIN), `events` (event log, for the user), `applog` (log file, for finding faults; see below), `backup` (backup of the board settings),
+    `card` SD, `link` connecting and control, `away` what happens while the app is not on the screen (Android), `board` settings, PIN and firmware, `ask` questions, `notes` what is said about the state), `settings` (what is kept on this device), `files`, `flash`, `lang` (languages), `lock` (operator PIN), `events` (event log, for the user), `applog` (log file, for finding faults; see below), `backup` (backup of the board settings),
     `updater/` (new versions of the app itself: `net` finding and downloading, `install` one way for each kind of package, `windows`, `android`; when it happens is in `desk/upgrade.rs`),
     `rules` (what is locked when: a single table; do not write a new condition, add an `Act` and use `can(Act::…)`).
   - `format/`: readers `essi` and `gcode`, `load`, `program`, `export` (grblHAL G-code), `uf2`.
@@ -63,7 +63,7 @@ Every fact has one owner. Do not write the same thing twice; use the owner, and 
 | Checks before a cut | `job::check` | window, `sts info` and `sts convert` |
 | What is asked and warned before a start, where a stopped cut goes on | `Desk::start_notes`, `desk::checklist`, `Desk::continue_pending` | window |
 | Title, text and button of a question ("Start cutting?") | `Desk::question` | window |
-| Sentences about the state (plate, PIN, update), fixed explanations on the pages | `desk/notes.rs`, `help.rs` | window |
+| Sentences about the state (plate, PIN, update) | `desk/notes.rs` | window |
 | Whether the torch burns, from grblHAL's reports | `sts-gate` `Torch::report` | app, network card |
 | Who is in control, what passes from the network, refusal texts | `sts-gate` | app, `sts net-card`, network card |
 | Which button is locked when | the table in `sts-core/src/app/rules.rs` | window (`desk.can(Act::…)`) |

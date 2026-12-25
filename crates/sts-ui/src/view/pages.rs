@@ -9,7 +9,6 @@ use egui::{Align2, FontId, Frame, Margin, RichText, Sense, Ui, pos2, vec2};
 use sts_core::backup::same;
 use sts_core::estimate::{human, length};
 use sts_core::grbl::{setting_groups, setting_info};
-use sts_core::help::Help;
 use sts_core::remote::net_rows;
 use sts_core::rules::Act;
 use sts_core::settings::Theme;
@@ -160,7 +159,7 @@ impl StsApp {
             },
             |ui| {
                 let Some(c) = self.desk.ctl.as_ref() else {
-                    return self.not_connected(ui, Help::SettingsUnlinked.text());
+                    return self.not_connected(ui, t!("Speed, acceleration, step and motor settings appear here once connected."));
                 };
                 self.lock_note(ui, Act::BoardSettings);
                 if c.settings.is_empty() {
@@ -176,12 +175,12 @@ impl StsApp {
                 ui.horizontal(|ui| {
                     ui.spacing_mut().item_spacing.x = 8.0;
                     let bw = (ui.available_width() - 8.0) / 2.0;
-                    if Btn::new(t!("Save backup")).icon(ic::FLOPPY_DISK).width(bw).tip(Help::SaveBackup.text()).show(ui, &pal).clicked()
+                    if Btn::new(t!("Save backup")).icon(ic::FLOPPY_DISK).width(bw).tip(t!("Writes all machine settings to a file")).show(ui, &pal).clicked()
                         && let Some((name, text)) = self.desk.backup()
                     {
                         self.save_text(&name, text);
                     }
-                    if Btn::new(t!("Load backup")).icon(ic::FILE_ARROW_UP).width(bw).enabled(can).tip(Help::LoadBackup.text()).show(ui, &pal).clicked() {
+                    if Btn::new(t!("Load backup")).icon(ic::FILE_ARROW_UP).width(bw).enabled(can).tip(t!("Shows what differs before writing anything")).show(ui, &pal).clicked() {
                         self.open_dialog(false);
                     }
                 });
@@ -373,7 +372,7 @@ impl StsApp {
             |ui| save = Btn::new(t!("Save to file")).icon(ic::FLOPPY_DISK).height(H_SM).enabled(!self.desk.events.is_empty()).show(ui, &pal).clicked(),
             |ui| {
                 if self.desk.events.is_empty() {
-                    return w::hint(ui, &pal, Help::NoEvents.text());
+                    return w::hint(ui, &pal, t!("Connections, jobs, alarms and changed settings are listed here with their time."));
                 }
                 w::list_area(ui).id_salt("events").show(ui, |ui| {
                     ui.spacing_mut().item_spacing.y = 6.0;
@@ -446,7 +445,7 @@ impl StsApp {
             |ui| w::pill(ui, &pal, &state, color),
             |ui| {
                 let Some(c) = self.desk.ctl.as_ref() else {
-                    return self.not_connected(ui, Help::BoardUnlinked.text());
+                    return self.not_connected(ui, t!("Board information appears here once connected over USB."));
                 };
                 let unknown = || t!("Reading").to_string();
                 w::list(ui, |ui| {
@@ -681,7 +680,7 @@ impl StsApp {
                 {
                     c.install();
                 }
-                w::note(ui, &pal, ic::WARNING, YELLOW, Help::Install.text());
+                w::note(ui, &pal, ic::WARNING, YELLOW, t!("Do not switch the machine off while installing. Torch and motion stay locked."));
             }
             if !state.busy() && Btn::new(t!("Choose package")).icon(ic::FILE_ARROW_UP).width(ui.available_width()).enabled(can).show(ui, &pal).clicked() {
                 self.open_dialog(true);
@@ -732,7 +731,7 @@ impl StsApp {
                 }
                 self.said(ui, self.desk.flash_note());
             }
-            w::note(ui, &pal, ic::WARNING, YELLOW, Help::Flash.text());
+            w::note(ui, &pal, ic::WARNING, YELLOW, t!("Switch off the motor drivers and the plasma source while updating. Machine settings are kept."));
         });
     }
 }

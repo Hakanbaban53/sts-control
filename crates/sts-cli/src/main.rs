@@ -16,7 +16,6 @@ use clap::{Parser, Subcommand};
 use std::net::{IpAddr, SocketAddr, UdpSocket};
 use std::path::{Path, PathBuf};
 use sts_core::estimate::{Limits, estimate, human};
-use sts_core::help::Help;
 use sts_core::host::Host;
 use sts_core::job::{self, Approach, Level, MachineInfo, Plate};
 use sts_core::sts_package::Keys;
@@ -58,7 +57,7 @@ struct Opts {
     #[arg(long = "point", value_parser = parse_point, allow_hyphen_values = true,
           help = t!("Corner \"x,y\" of a tilted plate; give at least two: lower left, lower right, optionally upper right and upper left. The path is rotated by this angle"))]
     points: Vec<P>,
-    #[arg(long, help = Help::DryRun.text())]
+    #[arg(long, help = t!("Follows the whole path without lighting the torch"))]
     dry: bool,
     #[arg(long, value_parser = positive, help = t!("Resume the cut from this distance (mm along the cutting path)"))]
     resume: Option<f64>,

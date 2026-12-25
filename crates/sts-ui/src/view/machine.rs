@@ -10,7 +10,6 @@ use sts_core::controller::{Controller, Dir, JobState, SdFile, UploadStage};
 use sts_core::desk::{Confirm, Desk, ResumeUi, file_name};
 use sts_core::estimate::{coord, human, length, size_text};
 use sts_core::grbl::{State, alarm_text};
-use sts_core::help::Help;
 use sts_core::job::Plate;
 use sts_core::rules::Act;
 use sts_core::t;
@@ -913,14 +912,14 @@ impl StsApp {
         w::card_titled(ui, &pal, ic::CHECK_SQUARE, t!("Before cutting"), |ui| {
             let ready = self.desk.can(Act::Move);
             w::list(ui, |ui| {
-                if Item::new(ic::FRAME_CORNERS, t!("Trace the frame"), Help::Frame.text()).enabled(ready).show(ui, &pal).clicked() {
+                if Item::new(ic::FRAME_CORNERS, t!("Trace the frame"), t!("Goes around with the torch off: is the sheet large enough")).enabled(ready).show(ui, &pal).clicked() {
                     self.desk.run_frame();
                 }
-                if Item::new(ic::PATH, t!("Dry run"), Help::DryRun.text()).enabled(ready).show(ui, &pal).clicked() {
+                if Item::new(ic::PATH, t!("Dry run"), t!("Follows the whole path without lighting the torch")).enabled(ready).show(ui, &pal).clicked() {
                     self.desk.dry_run = true;
                     self.desk.confirm_start = true;
                 }
-                if Item::new(ic::ARROW_U_UP_LEFT, t!("Start in the middle"), Help::StartInMiddle.text()).enabled(self.desk.can(Act::Plan)).show(ui, &pal).clicked() {
+                if Item::new(ic::ARROW_U_UP_LEFT, t!("Start in the middle"), t!("Continues the cut from the point you choose")).enabled(self.desk.can(Act::Plan)).show(ui, &pal).clicked() {
                     self.desk.resume_here();
                 }
             });
@@ -951,7 +950,7 @@ impl StsApp {
                 {
                     t = b.align_to_origin(t);
                 }
-                if tile(ic::ERASER, t!("Reset"), Help::ResetPlacement.text(), false, !t.is_identity()).show(ui, &pal, tw).clicked() {
+                if tile(ic::ERASER, t!("Reset"), t!("Restores the placement from the file"), false, !t.is_identity()).show(ui, &pal, tw).clicked() {
                     t = Default::default();
                 }
             });
@@ -974,13 +973,13 @@ impl StsApp {
         let pal = self.pal;
         let Some(c) = self.desk.ctl.as_ref() else {
             w::card_titled(ui, &pal, ic::SIM_CARD, t!("SD card"), |ui| {
-                self.not_connected(ui, Help::CardUnlinked.text());
+                self.not_connected(ui, t!("Cutting files on the card appear here once connected."));
             });
             return;
         };
         if !c.sd_capable {
             w::card_titled(ui, &pal, ic::SIM_CARD, t!("SD card"), |ui| {
-                w::empty(ui, &pal, ic::SIM_CARD, Help::NoCardSupport.text(), t!("Connect the card slot and load the sts17-pico2 firmware to see files here."));
+                w::empty(ui, &pal, ic::SIM_CARD, t!("This firmware has no SD card support"), t!("Connect the card slot and load the sts17-pico2 firmware to see files here."));
                 if Btn::new(t!("Firmware page")).icon(ic::CPU).width(ui.available_width()).show(ui, &pal).clicked() {
                     self.page = crate::app::Page::System;
                 }
@@ -1055,7 +1054,7 @@ impl StsApp {
                 w::note(ui, &pal, icon, *col, t);
             }
             let Some((open, target)) = self.desk.program.as_ref().map(|p| p.name.clone()).zip(self.desk.sd_target()) else {
-                w::hint(ui, &pal, Help::NothingToUpload.text());
+                w::hint(ui, &pal, t!("Open a cutting file first. It is written to the card with placement and plate alignment applied."));
                 return;
             };
             w::list(ui, |ui| {
@@ -1107,7 +1106,13 @@ impl StsApp {
         let plan = self.desk.can(Act::Plan);
         let can = self.desk.can(Act::Move);
         w::card_titled(ui, &pal, ic::ANGLE, t!("Plate alignment"), |ui| {
-            w::hint(ui, &pal, Help::Plate.text());
+            w::hint(
+                ui,
+                &pal,
+                t!(
+                    "If the sheet lies at an angle, move the torch to its corners and save them in any order. Two corners (bottom or left edge) give the angle; a third also measures the sheet. Job zero is the sheet's lower left corner."
+                ),
+            );
             let save = |app: &mut Self, ui: &mut Ui, size: Vec2| {
                 if Btn::new(t!("Save corner")).icon(ic::MAP_PIN).tone(Tone::Primary).size(size.x, size.y).enabled(can).tip(t!("Current torch position")).show(ui, &app.pal).clicked() {
                     app.desk.plate_point();
@@ -1148,7 +1153,7 @@ impl StsApp {
                 }
             }
             if self.desk.ctl.is_none() {
-                w::note(ui, &pal, ic::INFO, BLUE, Help::PlateUnlinked.text());
+                w::note(ui, &pal, ic::INFO, BLUE, t!("Points are taken from the torch position. Connect to the machine first."));
             }
             if let Some(e) = &self.desk.plate_err {
                 w::note(ui, &pal, ic::WARNING, YELLOW, e);
