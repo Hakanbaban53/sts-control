@@ -10,12 +10,12 @@ use sts_package::{Hex, Manifest, Role, head_len, read, sha256, this_version};
 
 #[derive(clap::Subcommand)]
 pub enum Work {
-    #[command(alias = "anahtar", about = t!("Makes a new signing key: a password-protected <name>.pem file and the line for keys.txt"))]
+    #[command(about = t!("Makes a new signing key: a password-protected <name>.pem file and the line for keys.txt"))]
     Key {
         #[arg(help = "release | backup | test | app")]
         name: String,
     },
-    #[command(alias = "hazirla", about = t!("Builds an unsigned package from the board firmware. Version and counter come from packaging/update/version.txt"))]
+    #[command(about = t!("Builds an unsigned package from the board firmware. Version and counter come from packaging/update/version.txt"))]
     Build {
         #[arg(long, default_value = "sts17")]
         model: String,
@@ -32,13 +32,13 @@ pub enum Work {
         #[arg(short, long, help = t!("File to write; <model>-<version>.sts if omitted"))]
         output: Option<PathBuf>,
     },
-    #[command(alias = "imzala", about = t!("Signs the package with a key on this computer"))]
+    #[command(about = t!("Signs the package with a key on this computer"))]
     Sign {
         package: PathBuf,
         #[arg(long, help = t!("The .pem file made with `sts package key`"))]
         key: PathBuf,
     },
-    #[command(alias = "bilgi", about = t!("Shows what is in the package"))]
+    #[command(about = t!("Shows what is in the package"))]
     Info { package: PathBuf },
     #[command(about = t!("Signs a release of the app: writes the list of its installation packages that the app trusts when it updates itself"))]
     List {
