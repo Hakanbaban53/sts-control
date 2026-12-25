@@ -54,6 +54,11 @@ pub fn data_dir() -> Option<std::path::PathBuf> {
     })
 }
 
+/// The lock of what several threads share, also after one of them panicked with it: what we keep in them is whole after every write.
+pub fn held<T>(m: &std::sync::Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+    m.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
 /// Rewrites a file: it is written next to the old one first and then takes its place, so an app that ends meanwhile leaves the old one whole.
 /// It does not wait for the disk, so the window may call it during a cut. A power cut in the next seconds can cost the file on some file systems.
 pub fn save_file(path: &std::path::Path, bytes: &[u8]) -> std::io::Result<()> {

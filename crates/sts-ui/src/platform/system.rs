@@ -18,12 +18,12 @@ static AWAKE: AtomicBool = AtomicBool::new(false);
 #[cfg(target_os = "android")]
 pub fn set_window(app: Option<AndroidApp>) {
     AWAKE.store(false, Relaxed);
-    *WINDOW.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = app;
+    *sts_core::held(&WINDOW) = app;
 }
 
 #[cfg(target_os = "android")]
 fn window() -> Option<AndroidApp> {
-    WINDOW.lock().unwrap_or_else(std::sync::PoisonError::into_inner).clone()
+    sts_core::held(&WINDOW).clone()
 }
 
 #[cfg(target_os = "android")]

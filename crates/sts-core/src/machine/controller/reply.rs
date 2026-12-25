@@ -195,16 +195,11 @@ impl Controller {
         if self.settings.get(&13).is_some_and(|v| v.trim() == "1") {
             s.inches_to_mm();
         }
-        if s.wco.is_some() {
-            self.wco = s.wco;
-        } else {
-            s.wco = self.wco;
-        }
-        if s.feed_ov.is_some() {
-            self.feed_ov = s.feed_ov;
-        } else {
-            s.feed_ov = self.feed_ov;
-        }
+        // Reports leave out what has not changed
+        s.wco = s.wco.or(self.wco);
+        self.wco = s.wco;
+        s.feed_ov = s.feed_ov.or(self.feed_ov);
+        self.feed_ov = s.feed_ov;
         if let Some((_, rx_free)) = s.buffer
             && self.inflight.is_empty()
             && rx_free > 0
@@ -212,14 +207,14 @@ impl Controller {
             // The free space grblHAL reports when idle is the whole buffer; leave some margin.
             self.rx_capacity = (rx_free as usize).saturating_sub(8).max(64);
         }
-        if let (Some(prev), Some(job)) = (self.status.as_ref(), self.job.as_mut())
-            && job.state == JobState::Running
-        {
+        if let Some(prev) = &self.status {
             let d = (s.mpos[0] - prev.mpos[0]).hypot(s.mpos[1] - prev.mpos[1]);
-            job.travelled_mm += d;
-        }
-        if let (Some(prev), Some(j)) = (self.status.as_ref(), self.sd_job.as_mut().filter(|j| !j.done)) {
-            j.travelled_mm += (s.mpos[0] - prev.mpos[0]).hypot(s.mpos[1] - prev.mpos[1]);
+            if let Some(job) = self.job.as_mut().filter(|j| j.state == JobState::Running) {
+                job.travelled_mm += d;
+            }
+            if let Some(j) = self.sd_job.as_mut().filter(|j| !j.done) {
+                j.travelled_mm += d;
+            }
         }
         s.torch = self.torch.report(Report { alarm: s.state == State::Alarm, held: s.state == State::Hold(0), output: s.output, power: s.power });
         if let Some(h) = &s.head {

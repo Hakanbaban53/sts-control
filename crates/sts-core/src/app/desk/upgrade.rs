@@ -17,14 +17,14 @@ impl Desk {
     /// The screen is told what came of it.
     pub(super) fn watch_updater(&mut self) {
         let Some(news) = self.updater.poll(self.now, self.set.look_for_versions, self.set.trial_versions) else { return };
-        let (text, tone, long) = match news {
-            News::Found(v) => (t!("Version {} is available. It can be downloaded on the System page.", v), Tone::Good, 10.0),
-            News::Ready(v) => (t!("Version {} is downloaded and can be installed.", v), Tone::Good, 10.0),
-            News::Updated(v) => (t!("The app was updated to version {}.", v), Tone::Good, 10.0),
-            News::NotUpdated(v) => (t!("Version {} was not installed, this is still the old one.", v), Tone::Bad, 10.0),
-            News::Failed(why) => (why, Tone::Bad, 10.0),
+        let (text, tone) = match news {
+            News::Found(v) => (t!("Version {} is available. It can be downloaded on the System page.", v), Tone::Good),
+            News::Ready(v) => (t!("Version {} is downloaded and can be installed.", v), Tone::Good),
+            News::Updated(v) => (t!("The app was updated to version {}.", v), Tone::Good),
+            News::NotUpdated(v) => (t!("Version {} was not installed, this is still the old one.", v), Tone::Bad),
+            News::Failed(why) => (why, Tone::Bad),
         };
-        self.say(text, tone, long);
+        self.say(text, tone, 10.0);
     }
 
     /// Installs the downloaded version. From here until the app has ended nothing can be started on the machine (`Facts::updating`).

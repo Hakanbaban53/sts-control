@@ -31,7 +31,7 @@ pub fn install(file: &Path) -> Result<(), String> {
         .stderr(Stdio::null())
         .spawn()
         .map_err(failed)?;
-    *OPEN.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = child.stdin.take();
+    *crate::held(&OPEN) = child.stdin.take();
     Ok(())
 }
 
