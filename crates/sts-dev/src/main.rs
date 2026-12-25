@@ -345,11 +345,18 @@ fn apk(bench: Option<&Chosen>) -> bool {
 /// Set while cargo calls this program in place of the compiler ([`compile_patched`]).
 const PATCHING: &str = "STS_PATCH_WINIT";
 
+/// Changes to winit: the file, what is there, what goes in its place.
+const PATCHES: [(&str, &str, &str); 2] = [
+    ("src/event_loop.rs", "if EVENT_LOOP_CREATED.swap(true, Ordering::Relaxed) {", "if EVENT_LOOP_CREATED.swap(false, Ordering::Relaxed) {"),
+    // Not sooner than this: until then Android still takes the window and the input back from the page, and crashes if its thread is gone
+    ("src/platform_impl/android/mod.rs", r#"warn!("TODO: forward onDestroy notification to application");"#, "self.window_target.p.exit();"),
+];
+
 /// winit allows one main loop in the life of a process. On Android a page that was swiped away can be opened again while the app goes on for
-/// its connection (`sts-ui/src/platform/android.rs`), and every page needs a main loop. So winit is compiled from a copy in `target`
-/// without that check. Returns what cargo needs for that.
+/// its connection (`sts-ui/src/platform/android.rs`), and every page needs a main loop, which has to end when Android ends the page. So winit
+/// is compiled from a copy in `target` with [`PATCHES`]. Returns what cargo needs for that.
 fn patch_winit() -> Vec<(&'static str, PathBuf)> {
-    let copy = root().join("target/winit-patched");
+    let copy = root().join("target/winit-android");
     if !copy.exists() {
         // One that was compiled before without the change would be taken again
         cargo(&["clean", "--quiet", "--release", "-p", "winit", "--target", "aarch64-linux-android"]);
@@ -366,14 +373,15 @@ fn compile_patched() -> ! {
         let from = Path::new(&*lib).parent().and_then(Path::parent).unwrap_or(Path::new("."));
         let _ = std::fs::remove_dir_all(&copy);
         copy_folder(from, &copy).unwrap_or_else(|e| fail(&format!("{}: {e}", copy.display())));
-        let file = copy.join("src/event_loop.rs");
-        let code = std::fs::read_to_string(&file).unwrap_or_default();
-        let check = "if EVENT_LOOP_CREATED.swap(true, Ordering::Relaxed) {";
-        if code.matches(check).count() != 1 {
-            let _ = std::fs::remove_dir_all(&copy);
-            fail("winit has changed: its check for a second main loop could not be taken out (patch_winit in crates/sts-dev)");
+        for (file, from, to) in PATCHES {
+            let file = copy.join(file);
+            let code = std::fs::read_to_string(&file).unwrap_or_default();
+            if code.matches(from).count() != 1 {
+                let _ = std::fs::remove_dir_all(&copy);
+                fail(&format!("winit has changed: this is not in {} any more (PATCHES in crates/sts-dev): {from}", file.display()));
+            }
+            std::fs::write(&file, code.replace(from, to)).unwrap_or_else(|e| fail(&format!("{}: {e}", file.display())));
         }
-        std::fs::write(&file, code.replace(check, "if EVENT_LOOP_CREATED.swap(false, Ordering::Relaxed) {")).unwrap_or_else(|e| fail(&format!("{}: {e}", file.display())));
         *lib = copy.join("src/lib.rs").to_string_lossy().into_owned();
     }
     let Some((rustc, rest)) = a.split_first() else { exit(2) };

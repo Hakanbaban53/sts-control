@@ -9,7 +9,7 @@
 - **Yapıştır simgesi ve menüsü:** dokunmatik ekranda eşleştirme kodu kutusunun içinde simge, her yazı kutusunda sağ tık ya da uzun basma. Telefonun tarayıcısı panoyu uygulamaya vermediği için orada küçük bir pencere açılır; kutusuna yapıştırılınca kendisi kapanır. Bilgisayarda Ctrl+V vardır, simge çıkmaz.
 - **Android arka planda bağlı kalır:** bağlıyken kalıcı bir bildirim durur; makinenin durumunu, iş sürüyorsa ilerlemesini ve kalan süreyi gösterir. Başka uygulamaya geçince ya da ekran kapanınca bağlantı kopmaz. Bağlantı kesilince bildirim kalkar, kopan bağlantı 2 dakika aranır. Arkaya geçince elle hareket durur, satır satır giden kesim ve yarıda kalan "şuraya git" bekletilir; karta yazılmakta olan kesim kendiliğinden başlamaz.
 - **Android'de çıkış:** bildirimdeki "Çık" ve Sistem > Uygulama'daki "Uygulamadan çık". Uygulamadaki her zaman, bildirimdeki iş sürerken önce sorar.
-- **Android'de son açılanlardan silme:** bağlıyken yalnız ekran kapanır; bağlantı, bildirim ve SD karttan kesim sürer, bildirime dokununca aynı oturum açılır. Bağlı değilken ya da bağlantı bitince uygulama kapanır. Önceden ekran kapanırken uygulamanın yarısı açık kalıyordu.
+- **Android'de son açılanlardan silme:** bağlıyken yalnız ekran kapanır; bağlantı, bildirim ve SD karttan kesim sürer, bildirime dokununca aynı oturum açılır. Uygulamanın içindeki sanal tezgah da sürer. Bağlı değilken ya da bağlantı bitince uygulama kapanır. Önceden ekran kapanırken uygulamanın yarısı açık kalıyordu.
 - **Canlı bildirim (güncel Android 16):** bağlıyken bildirim durum çubuğunda ve kilit ekranında canlı durur, kesimde yüzdesi yazar. Samsung'da geliştirici seçeneklerinden izin ister. Telefonda denenmedi, öykünücüde görüldü.
 - **Kod kutusu kendisi düzeltir:** yazılanı büyük harfe çevirir ve dörderli ayırır. Kod tireli, tiresiz ya da QR'daki adresin tamamı olarak yapıştırılabilir; adres varsa makine adresi de dolar. Türkçe klavyedeki ı ve İ de 1 sayılır.
 - **Terminalden cihaz listeleme ve atma:** `sts net-card` ve `cargo sts dev web` çalışırken `list` eşleşmiş cihazları, bağlı olanı ve kontrolün kimde olduğunu yazar, `remove 2` ikincisini atar. Makineyi o sırada yürüten cihaz için ikinci kez yazmak gerekir.
@@ -80,6 +80,7 @@
 - **Akış durursa torç söner:** makine duruyorken torç 4 sn açık kalırsa söner ve reset atılır. Delme beklemesi en çok 3.5 sn.
 
 ### Düzeltildi
+- **Android'de açılırken kapanma:** uygulama açılırken, ilk ekranı gelmeden telefon döner ya da teması değişirse uygulama sessizce kapanıyordu.
 - **SteelsCAM V0.1.3'ün kimi MPG dosyaları kesilemiyordu:** program eksi sıfırı `+-0` diye yazıyor, okuyucu o hareketi okunamadı sayıp işi başlatmıyordu. Artık sıfır olarak okunur.
 - **Parça adı `X9` gibi başlayan ESSI, `.nc` ya da `.txt` uzantısıyla açılınca G-code sanılıyordu.**
 - **MPG okuyucusu baştan yazıldı:** kuralları ISO 6582'den, Hypertherm'in herkese açık programlama kılavuzundan ve örnek dosyalardan. Dosya açmak yaklaşık üçte bir daha hızlı ve yarı bellekle.

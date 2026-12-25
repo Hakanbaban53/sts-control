@@ -30,8 +30,8 @@ dokununca uygulama açılır. Bildirimden makine yürütülemez ve durdurulamaz.
   Dosya karta yazılırken arkaya geçilirse yazma biter ama kesim başlamaz, dönünce **Başlat**'a yeniden basılır.
 - **Çıkış:** bildirimdeki **Çık** ya da Sistem > Uygulama > **Uygulamadan çık**. İş sürerken önce sorar.
 - **Son açılanlardan silinince:** bağlıyken yalnız ekranı kapanır; bağlantı, bildirim ve SD karttan kesim sürer, satır satır giden kesim bekletilir.
-  Bildirime ya da simgeye dokununca kaldığı yerden açılır. Bağlantı biterse uygulama kapanır. Bağlı değilken silinince hemen kapanır,
-  uygulamanın içindeki sanal tezgah da onunla biter. Bağlan penceresindeki "Sanal makine" ise bağlantı sayılır, sürer.
+  Bildirime ya da simgeye dokununca kaldığı yerden açılır. Bağlantı biterse uygulama kapanır. Bağlı değilken silinince hemen kapanır.
+  Sanal makine ve uygulamanın içindeki sanal tezgah da bağlantı sayılır, onlar da sürer.
 - **Canlı bildirim:** Android 16'nın güncel sürümlerinde bildirim durum çubuğunda ve kilit ekranında canlı durur, kesimde yüzdesi yazar.
   Android 16'nın ilk sürümünde ya da telefon izin vermezse normal bildirim olarak kalır; hangisi olduğu log dosyasında yazar.
   Samsung bunu yalnız kendi seçtiği uygulamalara açar; ötekiler için geliştirici seçeneklerinde "Live notifications for all apps" anahtarı
