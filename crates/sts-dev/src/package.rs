@@ -260,7 +260,8 @@ fn setup(k: &Kind, what: &str, title: &str, files: &str, exe: &str, params: &str
     let removed = fs::File::create(&list).and_then(|mut f| remove_lines(Path::new(files), "$INSTDIR", &mut f));
     removed.unwrap_or_else(|e| fail(&format!("{}: {e}", list.display())));
     let define = |name: &str, value: &str| format!("-D{name}={value}");
-    let at = |p: &Path| p.to_string_lossy().into_owned();
+    // NSIS on Windows does not find a file whose path has `/` in it; put together from its parts a path has only `\`
+    let at = |p: &Path| p.components().collect::<PathBuf>().to_string_lossy().into_owned();
     exec(
         Command::new(tool)
             .args(["-V2", "-WX"])
