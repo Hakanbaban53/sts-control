@@ -1,0 +1,2 @@
+# Windows checkouts keep LF too: the build scripts and `cargo sts` read these files line by line
+* text=auto eol=lf
