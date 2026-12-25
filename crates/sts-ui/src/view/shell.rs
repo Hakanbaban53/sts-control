@@ -208,16 +208,25 @@ impl StsApp {
     // -----------------------------------------------------------------------------------------
     // Dialogs
 
-    /// Two equal buttons at the bottom of a dialog: (confirm, cancel).
-    fn answer(ui: &mut Ui, pal: &Palette, q: &Question, icon: &str, tone: Tone) -> (bool, bool) {
-        ui.horizontal(|ui| {
-            ui.spacing_mut().item_spacing.x = 10.0;
-            let bw = (ui.available_width() - 10.0) / 2.0;
-            let n = Btn::new(t!("Cancel")).size(bw, H_LG).show(ui, pal).clicked();
-            let y = Btn::new(q.yes).icon(icon).tone(tone).enabled(q.enabled).size(bw, H_LG).show(ui, pal).clicked();
-            (y, n)
-        })
-        .inner
+    /// A dialog that asks something, with two equal buttons at the bottom. `Some` once it is answered; closing it is a no.
+    fn asked(ctx: &egui::Context, pal: &Palette, dialog: Dialog, q: &Question, (icon, tone): (&str, Tone), mut body: impl FnMut(&mut Ui)) -> Option<bool> {
+        let mut answer = None;
+        let closed = dialog.show_with(ctx, pal, |ui, foot| {
+            if !foot {
+                return body(ui);
+            }
+            ui.horizontal(|ui| {
+                ui.spacing_mut().item_spacing.x = 10.0;
+                let bw = (ui.available_width() - 10.0) / 2.0;
+                if Btn::new(t!("Cancel")).size(bw, H_LG).show(ui, pal).clicked() {
+                    answer = Some(false);
+                }
+                if Btn::new(q.yes).icon(icon).tone(tone).enabled(q.enabled).size(bw, H_LG).show(ui, pal).clicked() {
+                    answer = Some(true);
+                }
+            });
+        });
+        answer.or(closed.then_some(false))
     }
 
     /// What to look at before cutting.
@@ -247,12 +256,7 @@ impl StsApp {
         let rows = self.desk.values.map(|v| v.rows());
         let values = |ui: &mut Ui| rows.iter().for_each(|r| w::stats(ui, &pal, r));
         let wide = form == Form::PhoneWide;
-        let (mut go, mut cancel) = (false, false);
-        let close = Dialog { id: "start", phone: form == Form::Phone, width: dialog_width(form), title: &q.title, sub: &name }.show_with(ctx, &pal, |ui, foot| {
-            if foot {
-                (go, cancel) = Self::answer(ui, &pal, &q, ic::PLAY, Tone::Success);
-                return;
-            }
+        let answer = Self::asked(ctx, &pal, Dialog { id: "start", phone: form == Form::Phone, width: dialog_width(form), title: &q.title, sub: &name }, &q, (ic::PLAY, Tone::Success), |ui| {
             w::halves(ui, wide, |ui, second| {
                 if !second {
                     w::stats(ui, &pal, &[(time.clone(), t!("Time")), (length(st.cut_mm), t!("Cut")), (st.pierces.to_string(), t!("Pierces"))]);
@@ -274,10 +278,10 @@ impl StsApp {
                 self.notes(ui, &rest);
             });
         });
-        if go {
+        if answer == Some(true) {
             self.desk.start_job();
         }
-        if go || cancel || close {
+        if answer.is_some() {
             self.desk.confirm_start = false;
         }
     }
@@ -292,26 +296,19 @@ impl StsApp {
             Confirm::Overwrite(_) => (ic::UPLOAD_SIMPLE, Tone::Primary),
             Confirm::Forget => (ic::X, Tone::Danger),
         };
-        let (mut go, mut cancel) = (false, false);
-        let close = Dialog { id: "sd-confirm", phone: form == Form::Phone, width: 420.0, title: &q.title, sub: &q.text }.show_with(ctx, &pal, |ui, foot| {
-            if foot {
-                (go, cancel) = Self::answer(ui, &pal, &q, icon, tone);
-                return;
+        let answer = Self::asked(ctx, &pal, Dialog { id: "sd-confirm", phone: form == Form::Phone, width: 420.0, title: &q.title, sub: &q.text }, &q, (icon, tone), |ui| match &ask {
+            Confirm::Run(_) => {
+                self.notes(ui, &self.desk.zero_notes());
+                w::note(ui, &pal, ic::CHECK_CIRCLE, GREEN, t!("The job shown in the preview will be cut."));
+                Self::checklist(ui, &pal);
             }
-            match &ask {
-                Confirm::Run(_) => {
-                    self.notes(ui, &self.desk.zero_notes());
-                    w::note(ui, &pal, ic::CHECK_CIRCLE, GREEN, t!("The job shown in the preview will be cut."));
-                    Self::checklist(ui, &pal);
-                }
-                Confirm::Overwrite(f) => w::list(ui, |ui| w::kv(ui, &pal, t!("Name on card"), file_name(f))),
-                Confirm::Delete(_) | Confirm::Forget => {}
-            }
+            Confirm::Overwrite(f) => w::list(ui, |ui| w::kv(ui, &pal, t!("Name on card"), file_name(f))),
+            Confirm::Delete(_) | Confirm::Forget => {}
         });
-        if go {
+        if answer == Some(true) {
             self.desk.confirmed(ask);
         }
-        if go || cancel || close {
+        if answer.is_some() {
             self.desk.confirm = None;
         }
     }
@@ -322,14 +319,9 @@ impl StsApp {
         let starts = self.desk.cut_ix.contour_starts().to_vec();
         let Some(mut at) = self.desk.resume else { return };
         let max = self.desk.cut_ix.restart_at(total);
-        let (mut go, mut cancel) = (false, false);
         let q = self.desk.question(&Ask::Resume);
         let sub = format!("{} {}", q.text, t!("Tap the drawing to move it."));
-        let close = Dialog { id: "resume", phone: form == Form::Phone, width: dialog_width(form), title: &q.title, sub: &sub }.show_with(ctx, &pal, |ui, foot| {
-            if foot {
-                (go, cancel) = Self::answer(ui, &pal, &q, ic::PLAY, Tone::Success);
-                return;
-            }
+        let answer = Self::asked(ctx, &pal, Dialog { id: "resume", phone: form == Form::Phone, width: dialog_width(form), title: &q.title, sub: &sub }, &q, (ic::PLAY, Tone::Success), |ui| {
             let k = self.desk.cut_ix.contour_of(at);
             w::halves(ui, form == Form::PhoneWide, |ui, second| {
                 if !second {
@@ -381,15 +373,12 @@ impl StsApp {
                 self.lock_note(ui, Act::Move);
             });
         });
-        if close || cancel || go {
+        if answer.is_some() {
             self.resume_view.fit_next(); // for the next time, perhaps with another file
         }
-        if close || cancel {
-            self.desk.resume = None;
-        } else if go {
+        self.desk.resume = (answer != Some(false)).then_some(at);
+        if answer == Some(true) {
             self.desk.start_resume(at);
-        } else {
-            self.desk.resume = Some(at);
         }
     }
 
@@ -397,22 +386,17 @@ impl StsApp {
     fn restore_dialog(&mut self, ctx: &egui::Context, form: Form) {
         let pal = self.pal;
         let changes = self.desk.restore.clone().unwrap_or_default();
-        let (mut yes, mut no) = (false, false);
         let q = self.desk.question(&Ask::Restore);
-        let close = Dialog { id: "restore", phone: form == Form::Phone, width: 460.0, title: &q.title, sub: &q.text }.show_with(ctx, &pal, |ui, foot| {
-            if foot {
-                (yes, no) = Self::answer(ui, &pal, &q, ic::FILE_ARROW_UP, Tone::Primary);
-                return;
-            }
+        let answer = Self::asked(ctx, &pal, Dialog { id: "restore", phone: form == Form::Phone, width: 460.0, title: &q.title, sub: &q.text }, &q, (ic::FILE_ARROW_UP, Tone::Primary), |ui| {
             w::list(ui, |ui| {
                 for c in &changes {
                     w::kv(ui, &pal, &c.name(), format!("{} → {}", c.now, c.new));
                 }
             });
         });
-        if yes {
+        if answer == Some(true) {
             self.desk.restore_now();
-        } else if no || close {
+        } else if answer.is_some() {
             self.desk.restore = None;
         }
     }
@@ -421,17 +405,12 @@ impl StsApp {
     fn take_dialog(&mut self, ctx: &egui::Context, form: Form) {
         let pal = self.pal;
         let q = self.desk.question(&Ask::Take);
-        let (mut yes, mut no) = (false, false);
-        let close = Dialog { id: "takeover", phone: form == Form::Phone, width: 420.0, title: &q.title, sub: "" }.show_with(ctx, &pal, |ui, foot| {
-            if foot {
-                (yes, no) = Self::answer(ui, &pal, &q, ic::HAND_POINTING, Tone::Danger);
-                return;
-            }
+        let answer = Self::asked(ctx, &pal, Dialog { id: "takeover", phone: form == Form::Phone, width: 420.0, title: &q.title, sub: "" }, &q, (ic::HAND_POINTING, Tone::Danger), |ui| {
             w::note(ui, &pal, ic::WARNING, YELLOW, &q.text);
         });
-        if yes {
+        if answer == Some(true) {
             self.desk.take_control(Take::Stop);
-        } else if no || close {
+        } else if answer.is_some() {
             self.desk.take_ask = false;
         }
     }
@@ -445,16 +424,11 @@ impl StsApp {
             None => &Ask::Close,
         });
         let alone = !self.desk.running() || self.desk.ctl.as_ref().is_some_and(|c| c.sd_running());
-        let (mut yes, mut no) = (false, false);
-        let close = Dialog { id: "closing", phone: form == Form::Phone, width: 420.0, title: &q.title, sub: "" }.show_with(ctx, &pal, |ui, foot| {
-            if foot {
-                (yes, no) = Self::answer(ui, &pal, &q, ic::X, Tone::Danger);
-                return;
-            }
+        let answer = Self::asked(ctx, &pal, Dialog { id: "closing", phone: form == Form::Phone, width: 420.0, title: &q.title, sub: "" }, &q, (ic::X, Tone::Danger), |ui| {
             let (icon, color) = if alone { (ic::INFO, BLUE) } else { (ic::WARNING, YELLOW) };
             w::note(ui, &pal, icon, color, &q.text);
         });
-        if yes {
+        if answer == Some(true) {
             if self.quit_ask {
                 self.quit(true);
             } else if let Some(leave) = self.leave {
@@ -465,7 +439,7 @@ impl StsApp {
                 ctx.send_viewport_cmd(egui::ViewportCommand::Close);
             }
         }
-        if yes || no || close {
+        if answer.is_some() {
             self.close_ask = false;
             self.quit_ask = false;
         }
