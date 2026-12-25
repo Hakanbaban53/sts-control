@@ -85,6 +85,8 @@ pub struct Controller {
     rested: bool,
     /// What was being cut from the SD card when an earlier connection broke, and how much of the file had been read.
     pub(crate) sd_before: Option<(String, f32)>,
+    /// Another device has begun a job, and no place on the sheet was reported since.
+    new_job: bool,
     torch: Torch,
     wco: Option<[f64; 3]>,
     pub job: Option<Job>,

@@ -12,6 +12,7 @@ use sts_core::job::CutIndex;
 use sts_core::remote::random;
 use sts_core::rules::Act;
 use sts_core::settings::Settings;
+use sts_core::tcp::Tcp;
 use sts_core::{Lang, P, Take};
 
 /// 100 x 100 mm and a circle of 50 mm in it, pierced twice.
@@ -42,6 +43,14 @@ impl Transport for Machine {
     }
 }
 
+/// Connects without a thread: the clock is not a real one and would run on while the thread waits for its turn.
+fn open(set: Settings) -> Desk {
+    let mut d = Desk::new(set);
+    d.pending = None;
+    d.dial = Some(|a| Ok(Box::new(Tcp::connect(a)?)));
+    d
+}
+
 struct Shop {
     machine: Machine,
     host: Host,
@@ -65,8 +74,7 @@ impl Shop {
 
     fn join(&mut self, name: &str) -> usize {
         let set = Settings { lang: Lang::En, wifi_addr: self.host.addr().unwrap().to_string(), device_id: random(), device_name: name.into(), auto_connect: false, ..Default::default() };
-        let mut d = Desk::new(set);
-        d.pending = None;
+        let mut d = open(set);
         self.host.open_pairing(self.now);
         d.pair_code = self.host.secret().text();
         d.connect_net();
@@ -79,8 +87,7 @@ impl Shop {
     /// A page that is loaded again: only the settings are left.
     fn reload(&mut self, i: usize) {
         let set = self.desks[i].set.clone();
-        let mut d = Desk::new(set);
-        d.pending = None;
+        let mut d = open(set);
         d.connect_net();
         self.desks[i] = d;
         self.until("the page is back", |s| s.desks[i].status().is_some());
@@ -211,7 +218,8 @@ fn a_watcher_that_misses_a_part_shows_no_cut_that_was_not() {
         s.until("back", |s| s.desks[1].status().is_some());
         s.finish();
         s.same("all three at the end");
-        s.trail(1, 0.4, "loaded again and dropped off");
+        // After it was disconnected by hand the card may be cutting another job: the sheet starts clean
+        s.trail(1, if sd { 0.3 } else { 0.4 }, "loaded again and dropped off");
         s.trail(late, 0.7, "joined late");
     }
     let mut s = Shop::new(&["Phone", "PC"]);
@@ -224,6 +232,24 @@ fn a_watcher_that_misses_a_part_shows_no_cut_that_was_not() {
     s.same("the page came to the front");
     s.finish();
     s.trail(1, 0.97, "stayed behind another page: everything that came meanwhile is drawn");
+}
+
+/// The first report of a new connection shows that it is another job, but mostly not yet the place on the sheet.
+#[test]
+fn a_job_begun_while_a_watcher_was_away_starts_on_a_clean_sheet() {
+    for late in 0..3 {
+        let mut s = Shop::new(&["Phone", "PC"]);
+        s.cut(true);
+        s.run(1.0);
+        s.desks[1].disconnect();
+        s.finish();
+        s.cut(true);
+        s.run(f64::from(late) * 0.15);
+        s.desks[1].connect_net();
+        s.until("back", |s| s.desks[1].status().is_some());
+        s.run(0.5);
+        assert_eq!(s.desks[1].trail.segments().len(), 1, "{late}: the last job is still there");
+    }
 }
 
 /// The device in control sleeps or drops off: the network card asks the machine itself, often enough for the ones that watch.
