@@ -9,7 +9,7 @@ use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
 use std::time::Duration;
-use sts_package::app::{self, LIST};
+use sts_package::app::{self, ID, LIST};
 use sts_package::{Sum, app::File as Item};
 use ureq::Agent;
 
@@ -36,7 +36,7 @@ impl Source {
         let config = Agent::config_builder()
             .https_only(self.url.starts_with("https:"))
             .max_redirects(5)
-            .user_agent(concat!("sts-plazma/", env!("CARGO_PKG_VERSION")))
+            .user_agent(format!("{ID}/{}", env!("CARGO_PKG_VERSION")))
             .timeout_resolve(Some(Duration::from_secs(20)))
             .timeout_connect(Some(Duration::from_secs(20)))
             .timeout_recv_response(Some(Duration::from_secs(30)))

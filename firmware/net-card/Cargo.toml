@@ -1,6 +1,6 @@
 [package]
 name = "sts-net-card"
-description = "Steel's Plazma ST-S network card (ESP32-C6): connects Ethernet and Wi-Fi to the board; the rules are in sts-gate"
+description = "Steels Control network card (ESP32-C6): connects Ethernet and Wi-Fi to the board; the rules are in sts-gate"
 version = "0.1.0"
 edition = "2024"
 license = "GPL-3.0-or-later"

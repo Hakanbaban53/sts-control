@@ -32,7 +32,7 @@ pub struct Uf2Info {
     pub chip: Chip,
     /// Space the firmware takes in flash (bytes).
     pub payload: usize,
-    /// grblHAL board name (if it is in the file), e.g. "Steel's Plazma ST-S (STS17)".
+    /// grblHAL board name (if it is in the file), e.g. "Steels Control (STS17)".
     pub board: Option<String>,
 }
 
@@ -65,7 +65,7 @@ pub fn inspect(bytes: &[u8]) -> Result<Uf2Info, String> {
         }
     }
     let chip = chip.ok_or(t!("The UF2 file has no processor information"))?;
-    let needle = b"Steel's Plazma";
+    let needle = crate::NAME.as_bytes();
     // The name can be split over two blocks: blocks are joined before searching. The manufacturer name starts the same way, so the longest is taken
     let image: Vec<u8> = bytes.as_chunks::<512>().0.iter().flat_map(|b| &b[32..32 + (u32le(b, 16) as usize).min(476)]).copied().collect();
     let names = image.windows(needle.len()).enumerate().filter(|(_, w)| *w == needle).map(|(at, _)| {
@@ -100,11 +100,11 @@ mod tests {
         assert_eq!(inspect(&block(FAMILY_RP2040, FLAG_FAMILY)).unwrap().chip, Chip::Rp2040);
         // The board name may be split over two blocks
         let (mut a, mut b) = (block(FAMILY_RP2350_ARM_S, FLAG_FAMILY), block(FAMILY_RP2350_ARM_S, FLAG_FAMILY));
-        a[32..47].copy_from_slice(b"Steel's Plazma\0");
-        a[280..288].copy_from_slice(b"Steel's ");
-        b[32..42].copy_from_slice(b"Plazma ST-");
+        a[32..47].copy_from_slice(b"Steels Control\0");
+        a[280..288].copy_from_slice(b"Steels C");
+        b[32..42].copy_from_slice(b"ontrol (ST");
         a.extend(b);
-        assert_eq!(inspect(&a).unwrap().board.as_deref(), Some("Steel's Plazma ST-"));
+        assert_eq!(inspect(&a).unwrap().board.as_deref(), Some("Steels Control (ST"));
         assert!(inspect(b"G0 X1\n").is_err());
         assert!(inspect(&block(0x1234_5678, FLAG_FAMILY)).is_err());
     }
@@ -119,6 +119,6 @@ mod real_file {
         let Ok(b) = std::fs::read(p) else { return };
         let i = super::inspect(&b).unwrap();
         assert_eq!(i.chip, super::Chip::Rp2350);
-        assert_eq!(i.board.as_deref(), Some("Steel's Plazma ST-S (STS17)"));
+        assert_eq!(i.board.as_deref(), Some("Steels Control (STS17)"));
     }
 }

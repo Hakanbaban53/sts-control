@@ -1,0 +1,25 @@
+[Unit]
+Description=Steels Control in the browser, port 7717
+After=network-online.target
+Wants=network-online.target
+Requires=steels-control-web.socket
+After=steels-control-web.socket
+
+[Service]
+# The address and the pairing code are in the journal: journalctl -u steels-control-web
+# `steels-control-web pair`, `list` and `remove 2` arrive through the socket, as if typed
+StandardInput=socket
+StandardOutput=journal
+ExecStart=/usr/bin/steels-control-web
+DynamicUser=yes
+StateDirectory=steels-control-web
+Environment=XDG_DATA_HOME=/var/lib/steels-control-web
+# The board's serial port
+SupplementaryGroups=dialout
+# Ends while no board is plugged in; tried again until there is one
+Restart=always
+RestartSec=5
+
+[Install]
+Also=steels-control-web.socket
+WantedBy=multi-user.target

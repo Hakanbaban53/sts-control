@@ -83,7 +83,7 @@ if [[ "$(cat "$SRC/.sts17-patch" 2>/dev/null)" != "$PATCH" ]]; then
   grep -q 'st_mode.mode = 0;' "$SRC/src/fs_posix.c" || { echo "fs_posix.c has changed: the file attributes could not be patched"; exit 1; }
   cat >> "$SRC/CMakeLists.txt" <<'C'
 
-# Steel's Plazma ST-S
+# Steels Control
 target_sources(grblHAL_sim PRIVATE src/sts_wires.c src/sts17_plugin.c src/sts17_head.c src/sts17_net.c src/sts17_update.c src/sts_slots_native.c)
 target_link_libraries(grblHAL_sim PRIVATE ${STS17_VERIFY})
 set_source_files_properties(src/sts17_plugin.c src/sts17_head.c src/sts17_net.c src/sts17_update.c src/sts_slots_native.c PROPERTIES COMPILE_DEFINITIONS "my_plugin_init=sts17_plugin_init;STS17_WIRES_ELSEWHERE;${STS17_DEFS}")

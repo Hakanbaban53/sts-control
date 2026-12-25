@@ -1,4 +1,4 @@
-# Eksik analizi: Steel's Plazma ST-S arayüzü ve firmware'i
+# Eksik analizi: Steels Control arayüzü ve firmware'i
 
 Tarih: 22 Aralık 2026.
 

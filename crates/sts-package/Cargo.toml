@@ -1,6 +1,6 @@
 [package]
 name = "sts-package"
-description = "Steel's Plazma ST-S update package: format, signature and model check, sending to the board"
+description = "Steels Control update package: format, signature and model check, sending to the board"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

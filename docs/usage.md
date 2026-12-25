@@ -36,7 +36,7 @@ dokununca uygulama açılır. Bildirimden makine yürütülemez ve durdurulamaz.
   Android 16'nın ilk sürümünde ya da telefon izin vermezse normal bildirim olarak kalır; hangisi olduğu log dosyasında yazar.
   Samsung bunu yalnız kendi seçtiği uygulamalara açar; ötekiler için geliştirici seçeneklerinde "Live notifications for all apps" anahtarı
   vardır (telefonda denenmedi).
-- **Yine de koparsa:** Samsung'da Ayarlar > Uygulamalar > Steel's Plazma > Pil > **Kısıtlanmamış**.
+- **Yine de koparsa:** Samsung'da Ayarlar > Uygulamalar > Steels Control > Pil > **Kısıtlanmamış**.
 - **Kopan bağlantı** kendiliğinden kurulur ama cihaz izleyen olarak döner; kontrolü **Kontrolü buraya al** ile siz alırsınız. SD karttan kesimde
   alan sensörü yoksa ve 30 saniye içinde kimse kontrolü almazsa makine o parçanın sonunda bekler.
 
@@ -54,16 +54,16 @@ Tarayıcı sürümü makineyle birlikte güncellenir. Kaynaktan derlenen ya da b
 
 ## Makinenin yanındaki bilgisayar
 
-Kart USB ile ekransız bir bilgisayara (ör. Raspberry Pi) takılıysa oraya `steels-plazma-web` paketi kurulur; arayüz ağdaki telefon ve bilgisayarların
+Kart USB ile ekransız bir bilgisayara (ör. Raspberry Pi) takılıysa oraya `steels-control-web` paketi kurulur; arayüz ağdaki telefon ve bilgisayarların
 tarayıcısında açılır, port 7717. Bu paket kendini güncellemez.
 
 ```sh
-sudo systemctl enable --now steels-plazma-web
-sudo steels-plazma-web pair        # adres, QR kodu ve eşleştirme kodu; yeni cihaza 2 dakika izin verir
-sudo steels-plazma-web list        # eşleşmiş cihazlar; atmak için: remove 2
+sudo systemctl enable --now steels-control-web
+sudo steels-control-web pair        # adres, QR kodu ve eşleştirme kodu; yeni cihaza 2 dakika izin verir
+sudo steels-control-web list        # eşleşmiş cihazlar; atmak için: remove 2
 ```
 
-Windows'ta başlat menüsündeki **Steels Plazma Web** aynısını bir pencerede açar; pencere kapanınca durur.
+Windows'ta başlat menüsündeki **Steels Control Web** aynısını bir pencerede açar; pencere kapanınca durur.
 
 ## Log dosyası
 
@@ -72,9 +72,9 @@ Bir şey ters gittiğinde (hata, donma, yanlış kesim, çökme) nedeni buradan 
 
 | | Yeri |
 |---|---|
-| Linux | `~/.local/share/sts-plazma/sts.log` |
-| Windows | `%APPDATA%\sts-plazma\sts.log` |
-| macOS | `~/Library/Application Support/sts-plazma/sts.log` |
+| Linux | `~/.local/share/steels-control/sts.log` |
+| Windows | `%APPDATA%\steels-control\sts.log` |
+| macOS | `~/Library/Application Support/steels-control/sts.log` |
 | Android | yalnızca düğmeyle, İndirilenler klasörüne |
 | Tarayıcı | dosya yok, sayfa açık kaldıkça son 20.000 satır; çökerse son 1.000 satır bir sonraki açılışa kalır |
 
@@ -94,7 +94,7 @@ Son satırı `closed` olmayan bir çalışma kendisi kapanmamıştır: çökmü�
 - **Operatör PIN'i:** ayarları, güncellemeyi ve elle komutu bu cihazda kilitler; kesim, elle hareket ve DURDUR açık kalır. PIN girilince 10 dakika açılır.
   Eşleşmiş başka bir cihazı ya da USB kablosunu durdurmaz.
   Unutulursa uygulama kapatılıp ayar dosyasındaki `pin:[...]` boşaltılır, `pin:[]` kalır: Linux'ta
-  `~/.local/share/sts-plazma/settings.ron`.
+  `~/.local/share/steels-control/settings.ron`.
 
 Firmware'in ilk açılış değerleri (`firmware/pico/grblhal/sts17_defaults.h`), sonra `$` komutlarıyla değişir:
 

@@ -1,4 +1,4 @@
-//! Virtual bench of the Steel's Plazma ST-S. Documentation: `crates/sts-sim/AGENTS.md`.
+//! Virtual bench of Steels Control. Documentation: `crates/sts-sim/AGENTS.md`.
 
 pub mod bench;
 pub mod run;

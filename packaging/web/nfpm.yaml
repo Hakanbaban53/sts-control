@@ -1,12 +1,12 @@
 # The web version: the machine on this computer's USB cable, the screen in any browser of the network. The same way as
 # packaging/desktop/nfpm.yaml, with the files in target/package/web.
-name: steels-plazma-web
+name: steels-control-web
 arch: ${ARCH}
 version: ${VERSION}
 release: "1"
 section: misc
 maintainer: Hakanbaban53 <https://github.com/Hakanbaban53>
-vendor: Steel's Plazma
+vendor: Steels Control
 homepage: https://github.com/Hakanbaban53/sts-plazma
 license: GPL-3.0-or-later
 description: |-
@@ -17,12 +17,12 @@ contents:
     dst: /
     type: tree
   # The group that may use a serial port has another name on Arch
-  - src: packaging/web/steels-plazma-web.service
-    dst: /usr/lib/systemd/system/steels-plazma-web.service
-  - src: packaging/web/steels-plazma-web.socket
-    dst: /usr/lib/systemd/system/steels-plazma-web.socket
+  - src: packaging/web/steels-control-web.service
+    dst: /usr/lib/systemd/system/steels-control-web.service
+  - src: packaging/web/steels-control-web.socket
+    dst: /usr/lib/systemd/system/steels-control-web.socket
   - src: packaging/web/arch.conf
-    dst: /usr/lib/systemd/system/steels-plazma-web.service.d/arch.conf
+    dst: /usr/lib/systemd/system/steels-control-web.service.d/arch.conf
     packager: archlinux
 overrides:
   deb:
@@ -32,14 +32,14 @@ overrides:
   msi:
     contents:
       - src: target/package/web/
-        dst: /Program Files/Steels Plazma Web/
+        dst: /Program Files/Steels Control Web/
         type: tree
 archlinux:
   packager: Hakanbaban53
 msi:
-  product_name: Steel's Plazma Web
-  manufacturer: Steel's Plazma
-  install_dir: Steels Plazma Web
+  product_name: Steels Control Web
+  manufacturer: Steels Control
+  install_dir: Steels Control Web
   upgrade_code: "{A9BBE8F4-0CEE-4AAE-A146-CAE8D8E8DCEE}"
   minimal_ui: true
   upgrade:
@@ -47,6 +47,6 @@ msi:
   properties:
     REINSTALLMODE: amus # and its files are replaced then too
   shortcuts:
-    - name: Steels Plazma Web
-      target: /Program Files/Steels Plazma Web/sts.exe
+    - name: Steels Control Web
+      target: /Program Files/Steels Control Web/sts.exe
       arguments: 'net-card --listen 0.0.0.0:7717 --web "[INSTALLFOLDER]web"'

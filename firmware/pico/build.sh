@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Steel's Plazma ST-S: builds the grblHAL firmware. Usually not called directly: `cargo sts firmware`.
+# Steels Control: builds the grblHAL firmware. Usually not called directly: `cargo sts firmware`.
 #
 #   firmware/pico/build.sh pico2          -> Pico 2 and Pico 2 W, USB serial, with SD card     -> out/sts17-pico2.uf2
 #   firmware/pico/build.sh pico2-package  -> the same with two slots, installable with an update package
@@ -83,7 +83,7 @@ for f in sts17_defaults.h my_plugin.c sts17_{head,net,update,slots}.c sts17_{hea
 grep -q STS17_FLASH_READ "$SRC/flash.c" || edit "$SRC/flash.c" 's|(XIP_BASE + FLASH_TARGET_OFFSET)|(STS17_FLASH_READ + FLASH_TARGET_OFFSET)|'
 grep -q STS17_FLASH_READ "$SRC/flash.c" || { echo "flash.c has changed: the place where settings are read could not be patched"; exit 1; }
 put "$SRC/sts17.cmake" <<'C'
-# Steel's Plazma ST-S: defaults of the $ settings, and updates (written by firmware/pico/build.sh)
+# Steels Control: defaults of the $ settings, and updates (written by firmware/pico/build.sh)
 target_compile_options(grblHAL PRIVATE -include ${CMAKE_CURRENT_LIST_DIR}/sts17_defaults.h)
 target_sources(grblHAL PRIVATE sts17_head.c sts17_net.c)
 # Our own files compile without a warning; the two exceptions are warnings from grblHAL's own headers, which stay visible
@@ -101,7 +101,7 @@ else()
 endif()
 C
 if ! grep -q sts17.cmake "$SRC/CMakeLists.txt"; then
-  edit "$SRC/CMakeLists.txt" -e '/sts17_defaults/d' -e "/Steel's Plazma/d" -e 's|^pico_add_extra_outputs(grblHAL)|include(sts17.cmake)\
+  edit "$SRC/CMakeLists.txt" -e '/sts17_defaults/d' -e 's|^pico_add_extra_outputs(grblHAL)|include(sts17.cmake)\
 &|'
 fi
 

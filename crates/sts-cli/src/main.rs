@@ -1,4 +1,4 @@
-//! sts: Steel's Plazma ST-S commands for files, update packages and the network card's twin. Without a command it prints the help.
+//! sts: Steels Control commands for files, update packages and the network card's twin. Without a command it prints the help.
 //!
 //!   sts info part.mpg                   summary of the file
 //!   sts convert part.mpg -o part.nc     grblHAL G-code
@@ -38,7 +38,7 @@ fn take_lang(args: &mut Vec<std::ffi::OsString>) -> Option<Lang> {
 }
 
 #[derive(Parser)]
-#[command(name = "sts", version, about = t!("Steel's Plazma ST-S: commands for cutting files, update packages and the network card"), arg_required_else_help = true)]
+#[command(name = "sts", version, about = t!("{}: commands for cutting files, update packages and the network card", sts_core::NAME), arg_required_else_help = true)]
 struct Cli {
     #[arg(long, global = true, value_parser = parse_lang, help = t!("Language: tr, en, de; the system language if omitted"))]
     lang: Option<Lang>,

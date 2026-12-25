@@ -8,7 +8,7 @@ fn main() {
     // The icon Windows shows for the program. Needs Windows' own tools: a check from another system goes on without it
     if on("CARGO_CFG_TARGET_OS", "windows") {
         println!("cargo::rerun-if-changed=../../packaging/desktop/icon.ico");
-        if let Err(e) = winresource::WindowsResource::new().set_icon("../../packaging/desktop/icon.ico").set("ProductName", "Steel's Plazma").compile() {
+        if let Err(e) = winresource::WindowsResource::new().set_icon("../../packaging/desktop/icon.ico").set("ProductName", "Steels Control").compile() {
             println!("cargo::warning=the program gets no icon: {e}");
         }
     }

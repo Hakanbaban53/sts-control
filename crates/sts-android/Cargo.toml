@@ -1,6 +1,6 @@
 [package]
 name = "sts-android"
-description = "Steel's Plazma ST-S: Android app (Android entry point of sts-ui)"
+description = "Steels Control: Android app (Android entry point of sts-ui)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -22,8 +22,8 @@ android_logger = "0.15"
 
 # For `cargo apk build -p sts-android --release` (cargo-apk)
 [package.metadata.android]
-package = "com.steelsplazma.sts"
-apk_name = "sts-plazma"
+package = "com.steelscontrol.sts"
+apk_name = "steels-control"
 # Phones of the last years. Not tried: "armv7-linux-androideabi" (old 32-bit ARM), "x86_64-linux-android" and "i686-linux-android"
 # (emulators, a few tablets). The updater already knows them apart (`sts_core::updater::How::key`)
 build_targets = ["aarch64-linux-android"]
@@ -58,7 +58,7 @@ target_sdk_version = 34
 # Its services and Java classes are added by `cargo sts apk`: cargo-apk knows neither (`java/manifest.xml`)
 [package.metadata.android.application]
 has_code = true
-label = "Steel's Plazma"
+label = "Steels Control"
 icon = "@mipmap/ic_launcher"
 # Without this the window keeps room for a title bar that is never drawn: a black band under the clock
 theme = "@android:style/Theme.DeviceDefault.NoActionBar"

@@ -1,6 +1,6 @@
 [package]
 name = "sts-sim"
-description = "Virtual bench of the Steel's Plazma ST-S: runs the real firmware, shows the cut in 3D, tries faults"
+description = "Virtual bench of Steels Control: runs the real firmware, shows the cut in 3D, tries faults"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

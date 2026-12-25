@@ -29,7 +29,7 @@ function assertAt(st, [x, y]) {
 
 test('start-up: board name, measured settings, idle', () => {
   const m = boot();
-  assert.match(m.command('$I'), /\[BOARD:Steel's Plazma ST-S \(STS17\)\]/);
+  assert.match(m.command('$I'), /\[BOARD:Steels Control \(STS17\)\]/);
   // Fitted parts: with none of them fitted the machine is still idle and usable (below)
   assert.match(m.command('$I'), /\[STS17:HEAD:0\|SENSOR:0\|NET:0\|ESTOP:10\]/);
   const s = m.command('$$');

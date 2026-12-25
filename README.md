@@ -1,4 +1,4 @@
-# Steel's Plazma ST-S
+# Steels Control
 
 Pico 2 W ile sürülen X/Y plazma kesim tezgahının kontrolü. Hazır kesim dosyasını (SteelsCAM'in MPG/ESSI çıktısı, AJAN .CAM/.NC, G-code)
 yükler, önizler, sıfırlar ve kesersiniz. Bilgisayarda, telefonda ve tarayıcıda çalışır; Türkçe, İngilizce ve Almanca.
@@ -12,14 +12,14 @@ GitHub'da **Releases** altında. Henüz sürüm çıkmadıysa **Actions > Releas
 
 | Sistem | Dosya |
 |---|---|
-| Debian, Ubuntu | `.deb`: `sudo apt install ./steels-plazma-….deb` |
-| Fedora, openSUSE | `.rpm`: `sudo dnf install ./steels-plazma-….rpm` |
-| Arch, CachyOS | `.pkg.tar.zst`: `sudo pacman -U steels-plazma-….pkg.tar.zst` |
+| Debian, Ubuntu | `.deb`: `sudo apt install ./steels-control-….deb` |
+| Fedora, openSUSE | `.rpm`: `sudo dnf install ./steels-control-….rpm` |
+| Arch, CachyOS | `.pkg.tar.zst`: `sudo pacman -U steels-control-….pkg.tar.zst` |
 | Öteki Linux'lar | `.AppImage`: çalıştırma izni verip açın. Karta erişim için bir kez `linux-permissions.sh` ([docs/building.md](docs/building.md#karta-bağlanma-linux)) |
 | Windows | `-setup.exe`; bilgisayardaki herkes için `.msi`. "Windows bilgisayarınızı korudu" uyarısında Ek bilgi > Yine de çalıştır |
 | Android (yeni telefonlar, arm64) | `.apk`; `-bench` olanda sanal tezgah da var |
 
-Çoğu bilgisayar **x64**'tür; **arm64** Raspberry Pi ve ARM dizüstüler içindir. Uygulama sonraki sürümleri kendisi bulur ve kurar. `steels-plazma-web` ayrı bir
+Çoğu bilgisayar **x64**'tür; **arm64** Raspberry Pi ve ARM dizüstüler içindir. Uygulama sonraki sürümleri kendisi bulur ve kurar. `steels-control-web` ayrı bir
 pakettir: makinenin yanındaki ekransız bilgisayara kurulur, arayüz ağdaki tarayıcılarda açılır ([docs/usage.md](docs/usage.md#makinenin-yanındaki-bilgisayar)).
 
 Kartı USB'ye takıp uygulamayı açın; tek kart takılıysa kendiliğinden bağlanır. Android'de kart OTG adaptörüyle takılır.

@@ -174,7 +174,7 @@ Anahtarların anlamı ve nerede duracağı: [remote-control-plan.md](remote-cont
    ```
 
    Telefondaki uygulamanın üstüne yalnızca aynı anahtarla imzalanan APK kurulur.
-4. `cargo sts apk`, sanal tezgahla `cargo sts apk --bench`. Telefona: `adb install -r packaging/out/steels-plazma-…-arm64.apk` ya da dosyayı telefona atıp açın.
+4. `cargo sts apk`, sanal tezgahla `cargo sts apk --bench`. Telefona: `adb install -r packaging/out/steels-control-…-arm64.apk` ya da dosyayı telefona atıp açın.
 
 Yalnızca kodu denetlemek için SDK gerekmez: `rustup target add aarch64-linux-android`, sonra `cargo check -p sts-android --target aarch64-linux-android`.
 
@@ -189,7 +189,7 @@ Bütün sistemlerin paketlerini GitHub'daki **CI** işi üretir: `main`'e her gi
 sistemlerde açılmaz; CI bu yüzden Ubuntu 22.04'te derler. Sürüm yayımlama ve imza anahtarları: [releasing.md](releasing.md).
 
 Sanal tezgahlı pakete `sim/machines` altındaki bütün makineler girer. Seçmek için `--machines 1` ya da `--machines sts17`; değersiz `--machines` listeleyip
-sorar (`q` iptal). Dosya adı seçimi gösterir: `steels-plazma-0.1.0-android-arm64-bench-sts17.apk`. Paketteki tezgah, içindeyse ST'S 17 ile açılır.
+sorar (`q` iptal). Dosya adı seçimi gösterir: `steels-control-0.1.0-android-arm64-bench-sts17.apk`. Paketteki tezgah, içindeyse ST'S 17 ile açılır.
 
 Derlenen tarayıcı sürümü: `cargo run -p sts-cli -- net-card --demo --web packaging/web/dist`. Ağdaki telefondan bakmak için sonuna `--listen 0.0.0.0:7717`.
 

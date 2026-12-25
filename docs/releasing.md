@@ -31,7 +31,7 @@ hesabını ele geçiren biri uygulamaya sahte güncelleme gönderebilir ama kart
 Android bir uygulamayı ancak aynı anahtarla imzalanmış yenisiyle günceller.
 
 ```sh
-keytool -genkeypair -keystore android.p12 -storetype PKCS12 -alias sts -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Steel's Plazma"
+keytool -genkeypair -keystore android.p12 -storetype PKCS12 -alias sts -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Steels Control"
 base64 -w0 android.p12 > android.p12.txt        # macOS: base64 -i android.p12 -o android.p12.txt
 ```
 
@@ -75,9 +75,9 @@ düzeltilmişi yeni numarayla çıkar. Uygulama kendiliğinden eski sürüme dö
 | `…-windows-x64-setup.exe`, `arm64` | Windows, tek kullanıcı, yönetici izni istemez | sormadan kurar, yeniden açar |
 | `….msi` | Windows, bilgisayardaki herkes | Windows yönetici izni ister |
 | `…-android-arm64.apk` | telefon ve tablet; `-bench` olanda sanal tezgah da var | Android sorar |
-| `steels-plazma-web-…` | makinenin yanında ekransız duran bilgisayar; arayüz ağdaki tarayıcılarda açılır | kendini güncellemez, yeni paket elle kurulur |
+| `steels-control-web-…` | makinenin yanında ekransız duran bilgisayar; arayüz ağdaki tarayıcılarda açılır | kendini güncellemez, yeni paket elle kurulur |
 
-`steels-plazma.sig` imzalı listedir, kurulmaz; silinirse uygulamalar o sürümü görmez.
+`steels-control.sig` imzalı listedir, kurulmaz; silinirse uygulamalar o sürümü görmez.
 
 Windows'un "bilgisayarınızı korudu" uyarısı çıkar: Windows'un tanıdığı imza sertifikası ücretlidir ve yoktur. "Ek bilgi > Yine de çalıştır" ile geçilir.
 
@@ -105,6 +105,6 @@ python3 -m http.server 8099 -d <klasör>
 
 ```json
 [{"tag_name": "v0.2.0", "draft": false, "prerelease": false, "html_url": "http://127.0.0.1:8099/", "body": "Notlar", "assets": [
-  {"name": "steels-plazma.sig", "browser_download_url": "http://127.0.0.1:8099/steels-plazma.sig"},
-  {"name": "steels-plazma-0.2.0-linux-x64.AppImage", "browser_download_url": "http://127.0.0.1:8099/steels-plazma-0.2.0-linux-x64.AppImage"}]}]
+  {"name": "steels-control.sig", "browser_download_url": "http://127.0.0.1:8099/steels-control.sig"},
+  {"name": "steels-control-0.2.0-linux-x64.AppImage", "browser_download_url": "http://127.0.0.1:8099/steels-control-0.2.0-linux-x64.AppImage"}]}]
 ```

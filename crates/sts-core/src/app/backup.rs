@@ -1,11 +1,9 @@
 //! Backup of the board settings: a text file with one `$n=value` per line, the same as grblHAL prints for `$$`.
 
-use crate::grbl::setting_info;
+use crate::{NAME, grbl::setting_info};
 use std::collections::BTreeMap;
 
 pub type Values = BTreeMap<u32, String>;
-
-const TITLE: &str = "# Steel's Plazma ST-S board settings";
 
 /// A setting whose value in the file differs from the one on the board.
 #[derive(Clone, Debug, PartialEq)]
@@ -27,7 +25,7 @@ pub fn file_name(date: &str) -> String {
 }
 
 pub fn to_text(board: &str, date: &str, values: &Values) -> String {
-    let mut s = format!("{TITLE}\n# {board}, {date}\n");
+    let mut s = format!("# {NAME} board settings\n# {board}, {date}\n");
     values.iter().for_each(|(k, v)| s.push_str(&format!("${k}={v}\n")));
     s
 }

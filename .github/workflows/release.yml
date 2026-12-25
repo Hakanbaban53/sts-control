@@ -111,7 +111,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           apt-get install -y --no-install-recommends ./packaging/out/*.deb
-          steels-plazma --self-check
+          steels-control --self-check
           sts info crates/sts-core/tests/fixtures/feed-bevel.mpg
           APPIMAGE_EXTRACT_AND_RUN=1 packaging/out/*.AppImage --self-check
       - name: Do they install and start (Windows)
@@ -120,9 +120,9 @@ jobs:
         run: |
           function Starts($exe) { & $exe --self-check | Out-Host; if ($LASTEXITCODE) { throw "$exe does not start" } }
           foreach ($setup in Get-Item packaging/out/*-setup.exe) { Start-Process $setup /S -Wait }
-          Starts "$env:LOCALAPPDATA\Programs\Steels Plazma\Steels-Plazma.exe"
+          Starts "$env:LOCALAPPDATA\Programs\Steels Control\Steels-Control.exe"
           foreach ($msi in Get-Item packaging/out/*.msi) { Start-Process msiexec "/i `"$msi`" /qn" -Wait }
-          Starts "$env:ProgramFiles\Steels Plazma\Steels-Plazma.exe"
+          Starts "$env:ProgramFiles\Steels Control\Steels-Control.exe"
       - uses: actions/upload-artifact@v7
         with:
           name: package-${{ matrix.name }}
@@ -183,4 +183,4 @@ jobs:
         run: |
           awk -v v="## v$VERSION" 'index($0, "## ") == 1 { on = ($0 == v || index($0, v " ") == 1); next } on' CHANGELOG.md > notes.md
           case "$VERSION" in *-*) kind=--prerelease ;; *) kind=--latest ;; esac
-          gh release create "v$VERSION" --draft $kind --target "$GITHUB_SHA" --title "Steel's Plazma $VERSION" --notes-file notes.md out/*
+          gh release create "v$VERSION" --draft $kind --target "$GITHUB_SHA" --title "Steels Control $VERSION" --notes-file notes.md out/*

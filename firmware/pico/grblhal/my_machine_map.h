@@ -1,5 +1,5 @@
 /*
-  my_machine_map.h - pin map of the Steel's Plazma ST-S (STS17), for the grblHAL RP2040/RP2350 driver
+  my_machine_map.h - pin map of Steels Control (STS17), for the grblHAL RP2040/RP2350 driver
 
   This file is copied over grblHAL's boards/my_machine_map.h (firmware/pico/build.sh).
   Pin numbers are those of the old wiring; what each one is wired to is in
@@ -16,7 +16,7 @@
 #error "The STS17 map supports only one extra motor (2nd X motor)"
 #endif
 
-#define BOARD_NAME "Steel's Plazma ST-S (STS17)"
+#define BOARD_NAME "Steels Control (STS17)"
 #define BOARD_URL  "https://github.com/Hakanbaban53/sts-plazma"
 
 // Every axis makes its steps in its own PIO state machine, so step pins do not have to be consecutive.

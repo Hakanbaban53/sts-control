@@ -54,7 +54,7 @@ fn parse_pt(s: &str) -> Option<P> {
 
 impl Journal {
     pub fn to_text(&self) -> String {
-        let mut s = String::from("# Steel's Plazma ST-S job journal\n");
+        let mut s = format!("# {} job journal\n", crate::NAME);
         let mut kv = |k: &str, v: String| s.push_str(&format!("{k}={v}\n"));
         kv("file", self.file.replace('\n', " "));
         kv("digest", format!("{:016x}", self.hash));

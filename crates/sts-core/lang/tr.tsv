@@ -602,7 +602,7 @@ Start point	Başlangıç
 Start the dry run?	Kuru çalıştırılsın mı?
 Starting	Başlıyor
 Status report contents	Durum raporu içeriği
-Steel's Plazma ST-S: commands for cutting files, update packages and the network card	Steel's Plazma ST-S: kesim dosyaları, güncelleme paketleri ve ağ kartı için komutlar
+{}: commands for cutting files, update packages and the network card	{}: kesim dosyaları, güncelleme paketleri ve ağ kartı için komutlar
 Step pulse invert	Adım darbesi tersleme
 Step pulse time	Adım darbesi süresi
 Stop and take	Durdur ve al

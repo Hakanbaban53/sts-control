@@ -1,5 +1,5 @@
 /*
-  sts17_defaults.h - defaults of the $ settings for the Steel's Plazma ST-S
+  sts17_defaults.h - defaults of the $ settings for Steels Control
 
   These values are written only on the first start (or after $RST=$); later they can be changed with $ settings.
   Measured values come from the old firmware, where they were noted as "measured on the real machine".
@@ -8,7 +8,7 @@
 #pragma once
 
 // Name shown on USB: the interface recognises this machine among the ports.
-#define USBD_MANUFACTURER       "Steel's Plazma"
+#define USBD_MANUFACTURER       "Steels Control"
 #define USBD_PRODUCT            "STS17"
 
 // --- Measured calibration ---

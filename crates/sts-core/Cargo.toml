@@ -1,6 +1,6 @@
 [package]
 name = "sts-core"
-description = "Steel's Plazma ST-S: reading files (G-code, ESSI/MPG, AJAN), preview, time estimate and the grblHAL connection"
+description = "Steels Control: reading files (G-code, ESSI/MPG, AJAN), preview, time estimate and the grblHAL connection"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
