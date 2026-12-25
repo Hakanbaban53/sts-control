@@ -5,9 +5,10 @@ mod package;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, exit};
 use std::time::{Duration, SystemTime};
+use sts_package::app::ID;
 
 const HELP: &str = "\
-Steel's Plazma ST-S: development commands (in the repository root)
+Steels Control: development commands (in the repository root)
 
   cargo sts dev                  opens the app; rebuilds and reopens it when the code changes
   cargo sts dev web              browser version: http://127.0.0.1:7717 (with the virtual machine)
@@ -422,20 +423,20 @@ fn add_java() -> bool {
         let _ = std::fs::remove_dir_all(d);
         std::fs::create_dir_all(d).unwrap_or_else(|e| fail(&format!("{}: {e}", d.display())));
     }
-    let packed = tool("aapt", exe).arg("list").arg(dir.join("sts-plazma-unaligned.apk")).output().unwrap_or_else(|e| fail(&format!("aapt: {e}")));
+    let packed = tool("aapt", exe).arg("list").arg(dir.join(format!("{ID}-unaligned.apk"))).output().unwrap_or_else(|e| fail(&format!("aapt: {e}")));
     for lib in String::from_utf8_lossy(&packed.stdout).lines().filter(|l| l.starts_with("lib/")) {
         let to = all.join(lib);
         let copied = to.parent().map_or(Ok(()), std::fs::create_dir_all).and_then(|()| std::fs::copy(dir.join(lib), &to));
         copied.unwrap_or_else(|e| fail(&format!("{lib}: {e}")));
     }
 
-    let ours = java.join("com/steelsplazma/sts");
+    let ours = java.join("com/steelscontrol/sts");
     let files = |d: &Path, end: &str| -> Vec<PathBuf> { std::fs::read_dir(d).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == end)).collect() };
     // aapt knows the manifest only by this name
-    let (full, loose, apk) = (full.join("AndroidManifest.xml"), dir.join("sts-plazma-loose.apk"), dir.join("sts-plazma.apk"));
+    let (full, loose, apk) = (full.join("AndroidManifest.xml"), dir.join(format!("{ID}-loose.apk")), dir.join(format!("{ID}.apk")));
     std::fs::write(&full, &manifest).unwrap_or_else(|e| fail(&format!("{}: {e}", full.display())));
     exec(Command::new("javac").args(["-Xlint:all", "-Werror", "--release", "11", "-cp"]).arg(&android).arg("-d").arg(&classes).args(files(&ours, "java")))
-        && exec(tool("d8", bat).args(["--release", "--min-api", "26", "--lib"]).arg(&android).arg("--output").arg(&all).args(files(&classes.join("com/steelsplazma/sts"), "class")))
+        && exec(tool("d8", bat).args(["--release", "--min-api", "26", "--lib"]).arg(&android).arg("--output").arg(&all).args(files(&classes.join("com/steelscontrol/sts"), "class")))
         && exec(tool("aapt", exe).args(["package", "-f", "-F"]).arg(&loose).arg("-M").arg(&full).arg("-I").arg(&android).args(["-S", "crates/sts-android/res"]).arg(&all))
         && exec(tool("zipalign", exe).args(["-f", "4"]).arg(&loose).arg(&apk))
         && exec(tool("apksigner", bat).args(["sign", "--ks-pass", "env:CARGO_APK_RELEASE_KEYSTORE_PASSWORD", "--ks"]).arg(std::env::var_os("CARGO_APK_RELEASE_KEYSTORE").unwrap_or_default()).arg(&apk))

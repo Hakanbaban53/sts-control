@@ -9,11 +9,15 @@ use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use sts_package::app::{ID, NAME};
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 const OUT: &str = "packaging/out";
 const APP: &str = "target/package/app";
 const WEB: &str = "target/package/web";
+const WEB_ID: &str = "steels-control-web";
+const EXE: &str = "Steels-Control.exe";
+const DESKTOP: &str = "packaging/desktop/steels-control.desktop";
 
 const NFPM: &str = "https://github.com/goreleaser/nfpm/releases/download/v2.49.0/nfpm_2.49.0_";
 const RUNTIME: &str = "https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-";
@@ -38,9 +42,9 @@ struct Kind {
 }
 
 impl Kind {
-    /// `steels-plazma-0.2.0-linux-x64`, before the ending.
+    /// `steels-control-0.2.0-linux-x64`, before the ending.
     fn name(&self, what: &str) -> String {
-        format!("{what}-{VERSION}-{}-{}{}", self.system, if self.arm { "arm64" } else { "x64" }, if what == "steels-plazma" { &self.bench } else { "" })
+        format!("{what}-{VERSION}-{}-{}{}", self.system, if self.arm { "arm64" } else { "x64" }, if what == ID { &self.bench } else { "" })
     }
     fn built(&self, program: &str) -> PathBuf {
         let target = std::env::var_os("CARGO_TARGET_DIR").map_or("target".into(), PathBuf::from);
@@ -68,7 +72,7 @@ pub fn all(target: Option<&str>, bench: Option<&Chosen>) -> bool {
     if kind.system == "macos" {
         // Not published at the moment: there is no Mac to try it on
         let mut c = Command::new("bash");
-        c.args(["packaging/desktop/macos.sh", &kind.name("steels-plazma"), VERSION]).arg(kind.built("sts-ui")).arg(kind.built("sts"));
+        c.args(["packaging/desktop/macos.sh", &kind.name(ID), VERSION]).arg(kind.built("sts-ui")).arg(kind.built("sts"));
         if bench.is_some() {
             fail("the package for macOS has no virtual bench: use `cargo sts dev bench`");
         }
@@ -92,8 +96,8 @@ pub fn all(target: Option<&str>, bench: Option<&Chosen>) -> bool {
 /// The finished Android app gets the name it is published under, next to the other packages.
 pub fn apk(bench: &str) -> bool {
     make(OUT);
-    let name = format!("{OUT}/steels-plazma-{VERSION}-android-arm64{bench}.apk");
-    fs::rename("target/release/apk/sts-plazma.apk", &name).unwrap_or_else(|e| fail(&format!("{name}: {e}")));
+    let name = format!("{OUT}/{ID}-{VERSION}-android-arm64{bench}.apk");
+    fs::rename(format!("target/release/apk/{ID}.apk"), &name).unwrap_or_else(|e| fail(&format!("{name}: {e}")));
     println!("Ready: {name}");
     true
 }
@@ -109,23 +113,23 @@ fn linux(k: &Kind) -> bool {
         let name = k.name(what);
         [("deb", "deb"), ("rpm", "rpm"), ("archlinux", "pkg.tar.zst")].iter().all(|(packager, end)| nfpm(k, config, packager, &format!("{name}.{end}")))
     };
-    packages("steels-plazma", "packaging/desktop/nfpm.yaml") && packages("steels-plazma-web", "packaging/web/nfpm.yaml") && appimage(k)
+    packages(ID, "packaging/desktop/nfpm.yaml") && packages(WEB_ID, "packaging/web/nfpm.yaml") && appimage(k)
 }
 
 fn windows(k: &Kind) -> bool {
     let msi = |what: &str, config: &str| nfpm(k, config, "msi", &format!("{}.msi", k.name(what)));
     // Every program in an MSI has a version inside, the firmware of the bench has none
-    (!k.bench.is_empty() || msi("steels-plazma", "packaging/desktop/nfpm.yaml"))
-        && msi("steels-plazma-web", "packaging/web/nfpm.yaml")
-        && setup(k, "steels-plazma", "Steels Plazma", APP, "Steels-Plazma.exe", "")
-        && setup(k, "steels-plazma-web", "Steels Plazma Web", WEB, "sts.exe", "net-card --listen 0.0.0.0:7717 --web web")
+    (!k.bench.is_empty() || msi(ID, "packaging/desktop/nfpm.yaml"))
+        && msi(WEB_ID, "packaging/web/nfpm.yaml")
+        && setup(k, ID, NAME, APP, EXE, "")
+        && setup(k, WEB_ID, &format!("{NAME} Web"), WEB, "sts.exe", "net-card --listen 0.0.0.0:7717 --web web")
 }
 
 // ---- The files ----
 
 fn stage_app(k: &Kind, bench: Option<&Chosen>) {
     let _ = fs::remove_dir_all(APP);
-    let (programs, app) = if k.windows { (APP.to_string(), "Steels-Plazma.exe") } else { (format!("{APP}/usr/lib/steels-plazma"), "steels-plazma") };
+    let (programs, app) = if k.windows { (APP.to_string(), EXE) } else { (format!("{APP}/usr/lib/{ID}"), ID) };
     put(&k.built("sts-ui"), &format!("{programs}/{app}"));
     put(&k.built("sts"), &format!("{programs}/{}", if k.windows { "sts.exe" } else { "sts" }));
     if let Some(chosen) = bench {
@@ -135,26 +139,26 @@ fn stage_app(k: &Kind, bench: Option<&Chosen>) {
         }
         put_all(&chosen.folder, Path::new(&programs).join("machines").as_path());
     }
-    put_licenses(APP, k.windows, "steels-plazma");
+    put_licenses(APP, k.windows, ID);
     if k.windows {
         put(Path::new("packaging/desktop/icon.ico"), &format!("{APP}/icon.ico"));
     } else {
-        put(Path::new("packaging/desktop/sts-plazma.desktop"), &format!("{APP}/usr/share/applications/sts-plazma.desktop"));
-        put(Path::new("crates/sts-ui/assets/icon.png"), &format!("{APP}/usr/share/icons/hicolor/256x256/apps/sts-plazma.png"));
+        put(Path::new(DESKTOP), &format!("{APP}/usr/share/applications/{ID}.desktop"));
+        put(Path::new("crates/sts-ui/assets/icon.png"), &format!("{APP}/usr/share/icons/hicolor/256x256/apps/{ID}.png"));
         put(Path::new("packaging/desktop/60-sts17.rules"), &format!("{APP}/usr/lib/udev/rules.d/60-sts17.rules"));
     }
 }
 
 fn stage_web(k: &Kind) {
     let _ = fs::remove_dir_all(WEB);
-    let (program, pages) = if k.windows { (format!("{WEB}/sts.exe"), format!("{WEB}/web")) } else { (format!("{WEB}/usr/lib/steels-plazma-web/sts"), format!("{WEB}/usr/share/steels-plazma-web")) };
-    put_licenses(WEB, k.windows, "steels-plazma-web");
+    let (program, pages) = if k.windows { (format!("{WEB}/sts.exe"), format!("{WEB}/web")) } else { (format!("{WEB}/usr/lib/{WEB_ID}/sts"), format!("{WEB}/usr/share/{WEB_ID}")) };
+    put_licenses(WEB, k.windows, WEB_ID);
     put(&k.built("sts"), &program);
     put_all(Path::new("packaging/web/dist"), Path::new(&pages));
     if k.windows {
         put(Path::new("packaging/desktop/icon.ico"), &format!("{WEB}/icon.ico"));
     } else {
-        put(Path::new("packaging/web/steels-plazma-web"), &format!("{WEB}/usr/bin/steels-plazma-web"));
+        put(&Path::new("packaging/web").join(WEB_ID), &format!("{WEB}/usr/bin/{WEB_ID}"));
     }
 }
 
@@ -225,12 +229,12 @@ fn appimage(k: &Kind) -> bool {
     let dir = "target/package/AppDir";
     let _ = fs::remove_dir_all(dir);
     put_all(Path::new(APP), Path::new(dir));
-    put(Path::new("packaging/desktop/sts-plazma.desktop"), &format!("{dir}/sts-plazma.desktop"));
-    put(Path::new("crates/sts-ui/assets/icon.png"), &format!("{dir}/sts-plazma.png"));
+    put(Path::new(DESKTOP), &format!("{dir}/{ID}.desktop"));
+    put(Path::new("crates/sts-ui/assets/icon.png"), &format!("{dir}/{ID}.png"));
     put(Path::new("crates/sts-ui/assets/icon.png"), &format!("{dir}/.DirIcon"));
     #[cfg(unix)]
-    std::os::unix::fs::symlink("usr/lib/steels-plazma/steels-plazma", format!("{dir}/AppRun")).unwrap_or_else(|e| fail(&format!("AppRun: {e}")));
-    let (packed, image) = ("target/package/app.squashfs", format!("{OUT}/{}.AppImage", k.name("steels-plazma")));
+    std::os::unix::fs::symlink(format!("usr/lib/{ID}/{ID}"), format!("{dir}/AppRun")).unwrap_or_else(|e| fail(&format!("AppRun: {e}")));
+    let (packed, image) = ("target/package/app.squashfs", format!("{OUT}/{}.AppImage", k.name(ID)));
     let done = exec(Command::new("mksquashfs").args([dir, packed, "-root-owned", "-noappend", "-quiet", "-no-progress", "-comp", "zstd"]));
     let whole = fs::read(runtime).and_then(|mut b| {
         b.extend(fs::read(packed)?);

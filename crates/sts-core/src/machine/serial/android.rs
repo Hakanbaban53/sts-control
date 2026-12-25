@@ -85,7 +85,7 @@ fn open_device(path: &str) -> io::Result<OwnedFd> {
         let Some(device) = devices(env, usb)?.into_iter().nth(place.wrapping_sub(1)) else { return Ok(Err(io::ErrorKind::NotFound.into())) };
         if !allowed(env, usb, &device)? {
             // The answer is not awaited here, so what is sent back is of no interest
-            let action = env.new_string("com.steelsplazma.sts.USB")?;
+            let action = env.new_string("com.steelscontrol.sts.USB")?;
             let intent = env.new_object(jni_str!("android/content/Intent"), jni_sig!("(Ljava/lang/String;)V"), &[JValue::from(&action)])?;
             const FLAG_IMMUTABLE: i32 = 0x0400_0000;
             let args = [JValue::from(app), JValue::from(0), JValue::from(&intent), JValue::from(FLAG_IMMUTABLE)];

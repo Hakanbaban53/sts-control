@@ -72,7 +72,7 @@ Section
   WriteRegStr HKCU "${UNINSTALL}" "DisplayName" "${TITLE}"
   WriteRegStr HKCU "${UNINSTALL}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${UNINSTALL}" "DisplayIcon" "$INSTDIR\icon.ico"
-  WriteRegStr HKCU "${UNINSTALL}" "Publisher" "Steel's Plazma"
+  WriteRegStr HKCU "${UNINSTALL}" "Publisher" "Steels Control"
   WriteRegStr HKCU "${UNINSTALL}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNINSTALL}" "UninstallString" '"$INSTDIR\uninstall.exe"'
   WriteRegDWORD HKCU "${UNINSTALL}" "NoModify" 1
@@ -81,7 +81,7 @@ Section
   WriteRegDWORD HKCU "${UNINSTALL}" "EstimatedSize" $0
 SectionEnd
 
-; The settings, the pairing keys and the logs are elsewhere (%APPDATA%\sts-plazma) and stay. In the folder of the app only what the setup
+; The settings, the pairing keys and the logs are elsewhere (%APPDATA%\steels-control) and stay. In the folder of the app only what the setup
 ; put there is removed: a folder chosen by hand can hold files of the user.
 Section Uninstall
   Call un.Wait

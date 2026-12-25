@@ -16,7 +16,7 @@ pub fn install(file: &Path) -> Result<(), String> {
     let name = crate::desk::file_name(file);
     // Not the page: this is another thread than the one that may use it
     let answer = with_app(|env, app| {
-        let ours = class(env, app, jni_str!("com.steelsplazma.sts.Update"))?;
+        let ours = class(env, app, jni_str!("com.steelscontrol.sts.Update"))?;
         let name = env.new_string(&name)?;
         let sig = jni_sig!("(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;");
         let said = env.call_static_method(&ours, jni_str!("install"), sig, &[JValue::from(app), (&name).into()])?.l()?;

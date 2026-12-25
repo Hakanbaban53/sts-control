@@ -127,7 +127,7 @@ pub(crate) fn class<'a>(env: &mut Env<'a>, app: &JObject, name: &JNIStr) -> jni:
 }
 
 fn stay<'a>(env: &mut Env<'a>, app: &JObject) -> jni::errors::Result<JClass<'a>> {
-    class(env, app, jni_str!("com.steelsplazma.sts.Stay"))
+    class(env, app, jni_str!("com.steelscontrol.sts.Stay"))
 }
 
 /// What the notification shows, and when it was changed last.

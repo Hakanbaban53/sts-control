@@ -59,7 +59,7 @@ fn net_card_lists_and_removes_devices() {
     use sts_core::{Device, auth};
     let dir = std::env::temp_dir().join(format!("sts-net-card-{}", std::process::id()));
     // Where each system keeps the app's data (`sts_core::data_dir`)
-    let file = dir.join(if cfg!(target_os = "macos") { "Library/Application Support/sts-plazma" } else { "sts-plazma" }).join("net-card.bin");
+    let file = dir.join(if cfg!(target_os = "macos") { "Library/Application Support" } else { "" }).join(sts_core::ID).join("net-card.bin");
     std::fs::create_dir_all(file.parent().unwrap()).unwrap();
     let phone = Device { id: [1; 8], key: [2; 32], name: "Phone".into() };
     std::fs::write(&file, [&[7; 10][..], &auth::pack(&[phone])].concat()).unwrap();
@@ -95,6 +95,6 @@ fn a_release_is_signed_only_with_a_key_the_app_knows() {
     assert!(folder.join("app.pem").exists());
     let o = sts(&["package", "list", ".", "--key", "app.pem"]);
     assert!(!o.status.success() && String::from_utf8_lossy(&o.stderr).contains(line), "{o:?}");
-    assert!(!folder.join("steels-plazma.sig").exists());
+    assert!(!folder.join(sts_core::sts_package::app::LIST).exists());
     std::fs::remove_dir_all(&folder).unwrap();
 }

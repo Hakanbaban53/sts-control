@@ -1,4 +1,4 @@
-//! Steel's Plazma ST-S machine screen: entry point for the desktop and the browser (WASM).
+//! Steels Control machine screen: entry point for the desktop and the browser (WASM).
 
 // On Windows the release build must not open a black console window behind.
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
@@ -45,7 +45,7 @@ fn main() {
         std::process::exit(st.code().unwrap_or(1));
     }
     let title = if opened { t!("The app closed unexpectedly.") } else { t!("The app window could not be opened. Update the graphics driver and try again.") };
-    rfd::MessageDialog::new().set_level(rfd::MessageLevel::Error).set_title("Steel's Plazma ST-S").set_description(format!("{title}\n\n{}\n{why}", first_why.unwrap_or_default())).show();
+    rfd::MessageDialog::new().set_level(rfd::MessageLevel::Error).set_title(sts_core::NAME).set_description(format!("{title}\n\n{}\n{why}", first_why.unwrap_or_default())).show();
     std::process::exit(1);
 }
 
@@ -60,7 +60,7 @@ fn run(renderer: eframe::Renderer) -> eframe::Result {
     let zoom: Option<f32> = std::env::var("STS_SCALE").ok().and_then(|z| z.parse().ok());
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("Steel's Plazma ST-S")
+            .with_title(sts_core::NAME)
             .with_icon(eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon.png")).unwrap_or_default())
             .with_inner_size(size)
             .with_min_inner_size([360.0, 520.0])
@@ -69,7 +69,7 @@ fn run(renderer: eframe::Renderer) -> eframe::Result {
         ..Default::default()
     };
     eframe::run_native(
-        "sts-plazma",
+        sts_core::ID,
         options,
         Box::new(move |cc| {
             STARTED.store(true, std::sync::atomic::Ordering::Relaxed);

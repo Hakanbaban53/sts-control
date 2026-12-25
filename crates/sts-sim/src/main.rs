@@ -16,7 +16,7 @@ use sts_sim::run::{JobRun, Timed, exec};
 use sts_sim::spec::Spec;
 
 #[derive(Parser)]
-#[command(name = "sts-bench", version, about = "Virtual bench of the Steel's Plazma ST-S")]
+#[command(name = "sts-bench", version, about = "Virtual bench of Steels Control")]
 struct Args {
     /// Machine model (sim/machines/*.toml); CLDMSTR-1 if omitted
     #[arg(long)]

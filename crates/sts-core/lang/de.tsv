@@ -602,7 +602,7 @@ Start point	Anfang
 Start the dry run?	Trockenlauf starten?
 Starting	Startet
 Status report contents	Inhalt des Statusberichts
-Steel's Plazma ST-S: commands for cutting files, update packages and the network card	Steel's Plazma ST-S: Befehle für Schneiddateien, Update-Pakete und die Netzwerkkarte
+{}: commands for cutting files, update packages and the network card	{}: Befehle für Schneiddateien, Update-Pakete und die Netzwerkkarte
 Step pulse invert	Schrittimpuls invertieren
 Step pulse time	Schrittimpulsdauer
 Stop and take	Stoppen und holen

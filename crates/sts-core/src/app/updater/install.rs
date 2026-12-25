@@ -4,9 +4,6 @@ use crate::t;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-/// Name of the Linux packages.
-#[cfg(target_os = "linux")]
-const PACKAGE: &str = "steels-plazma";
 /// The word on the command line that makes the app say its version and end.
 pub const SELF_CHECK: &str = "--self-check";
 
@@ -86,7 +83,7 @@ impl How {
                 let out = Command::new(tool).args(args).arg(&exe).output().ok().filter(|o| o.status.success())?;
                 Some(String::from_utf8_lossy(&out.stdout).split([':', '\n']).next()?.trim().to_string())
             };
-            let ours = |tool: &str, args: &[&str]| owner(tool, args).is_some_and(|name| name == PACKAGE);
+            let ours = |tool: &str, args: &[&str]| owner(tool, args).is_some_and(|name| name == crate::ID);
             [(How::Arch, "pacman", &["-Qqo"][..]), (How::Deb, "dpkg-query", &["-S"]), (How::Rpm, "rpm", &["-qf", "--qf", "%{NAME}"])].into_iter().find(|(_, tool, args)| ours(tool, args)).map(|k| k.0)
         }
         #[cfg(not(any(target_os = "android", target_os = "linux", windows)))]

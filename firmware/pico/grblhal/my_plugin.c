@@ -1,5 +1,5 @@
 /*
-  Steel's Plazma ST-S (STS17): a small grblHAL plugin specific to plasma.
+  Steels Control (STS17): a small grblHAL plugin specific to plasma.
 
   Turns the torch off during a feed hold.
   On hold grblHAL leaves the spindle (here the torch) on; with plasma that means burning through the sheet

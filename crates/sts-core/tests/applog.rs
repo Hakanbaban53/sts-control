@@ -84,7 +84,7 @@ fn the_log_tells_the_story_but_no_secret() {
 
     let log = applog::text();
     for part in [
-        "started: Steel's Plazma ST-S",
+        "started: Steels Control",
         std::env::consts::ARCH,
         "file part.nc: 54 bytes",
         "cut: part.nc",

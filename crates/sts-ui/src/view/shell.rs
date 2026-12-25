@@ -120,7 +120,7 @@ impl StsApp {
             ui.add_space(4.0);
             if !phone {
                 if form != Form::PhoneWide {
-                    ui.label(RichText::new("Steel's Plazma").font(bold(17.0)));
+                    ui.label(RichText::new(sts_core::NAME).font(bold(17.0)));
                 }
                 ui.add_space(14.0);
                 let pages: Vec<_> = self.pages().map(|(p, _, name)| (p, name)).collect();
@@ -151,8 +151,8 @@ impl StsApp {
                     w::pill(ui, &pal, &text, color);
                 }
                 // The name only where the badge leaves room for it
-                if phone && ui.available_width() > 60.0 {
-                    ui.with_layout(Layout::left_to_right(Align::Center), |ui| ui.label(RichText::new("ST-S").font(bold(18.0))));
+                if phone && ui.available_width() > 125.0 {
+                    ui.with_layout(Layout::left_to_right(Align::Center), |ui| ui.label(RichText::new(sts_core::NAME).font(bold(17.0))));
                 }
             });
         });

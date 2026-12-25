@@ -1,4 +1,4 @@
-package com.steelsplazma.sts;
+package com.steelscontrol.sts;
 
 import android.app.Activity;
 import android.os.Bundle;

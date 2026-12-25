@@ -1,6 +1,6 @@
 [package]
 name = "sts-gate"
-description = "Board-independent core of the Steel's Plazma ST-S network card: turns in control and the network message format"
+description = "Board-independent core of the Steels Control network card: turns in control and the network message format"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

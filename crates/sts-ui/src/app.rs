@@ -455,7 +455,7 @@ impl StsApp {
             now = format!("{now} {}", t!("{:.0}%", p * 100.0));
         }
         let file = self.desk.program.as_ref().map(|p| p.name.as_str());
-        let title = [now.as_str()].into_iter().filter(|s| !s.is_empty()).chain(file).chain(["Steel's Plazma ST-S"]).collect::<Vec<_>>().join(" · ");
+        let title = [now.as_str()].into_iter().filter(|s| !s.is_empty()).chain(file).chain([sts_core::NAME]).collect::<Vec<_>>().join(" · ");
         if title == self.titled {
             return;
         }

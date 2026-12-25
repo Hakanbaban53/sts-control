@@ -139,10 +139,10 @@ fn list(folder: &Path, key: &SigningKey) -> Result<(), String> {
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
-/// `steels-plazma-0.2.0-linux-x64.deb` is `deb-x64`: what a copy of the app installed from it asks for (`sts_core::updater`).
+/// `steels-control-0.2.0-linux-x64.deb` is `deb-x64`: what a copy of the app installed from it asks for (`sts_core::updater`).
 /// `None` for every other file; the web version is not updated by itself.
 fn kind(name: &str) -> Option<String> {
-    let name = name.strip_prefix("steels-plazma-")?.strip_prefix(VERSION)?.strip_prefix('-')?;
+    let name = name.strip_prefix(app::ID)?.strip_prefix('-')?.strip_prefix(VERSION)?.strip_prefix('-')?;
     let ends = [("-setup.exe", "setup"), (".msi", "msi"), (".AppImage", "appimage"), (".deb", "deb"), (".rpm", "rpm"), (".pkg.tar.zst", "arch"), (".apk", "apk")];
     let (rest, kind) = ends.iter().find_map(|(end, kind)| Some((name.strip_suffix(end)?, kind)))?;
     let (_system, arch) = rest.split_once('-')?;
@@ -179,7 +179,7 @@ fn print(p: &[u8]) -> Result<Manifest, String> {
 mod tests {
     #[test]
     fn the_name_of_a_package_says_what_it_is() {
-        let kind = |end: &str| super::kind(&format!("steels-plazma-{}-{end}", super::VERSION));
+        let kind = |end: &str| super::kind(&format!("steels-control-{}-{end}", super::VERSION));
         for (end, want) in [
             ("linux-x64.deb", "deb-x64"),
             ("linux-arm64.pkg.tar.zst", "arch-arm64"),
@@ -191,7 +191,7 @@ mod tests {
             assert_eq!(kind(end).as_deref(), Some(want), "{end}");
         }
         assert_eq!(kind("linux-x64.txt"), None);
-        assert_eq!(super::kind(&format!("steels-plazma-web-{}-linux-x64.deb", super::VERSION)), None, "the web version does not update itself");
-        assert_eq!(super::kind("steels-plazma-0.0.1-linux-x64.deb"), None, "left over from another version");
+        assert_eq!(super::kind(&format!("steels-control-web-{}-linux-x64.deb", super::VERSION)), None, "the web version does not update itself");
+        assert_eq!(super::kind("steels-control-0.0.1-linux-x64.deb"), None, "left over from another version");
     }
 }

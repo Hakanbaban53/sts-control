@@ -1,12 +1,12 @@
 # The app as DEB, RPM, Arch package and MSI. `cargo sts package` puts the files together in target/package/app and runs, from the
 # repository root:  VERSION=<version> ARCH=<amd64|arm64> nfpm package -f packaging/desktop/nfpm.yaml -p <deb|rpm|archlinux|msi>
-name: steels-plazma # `sts_core::updater` asks the package manager for this name
+name: steels-control # `sts_core::updater` asks the package manager for this name
 arch: ${ARCH}
 version: ${VERSION}
 release: "1"
 section: misc
 maintainer: Hakanbaban53 <https://github.com/Hakanbaban53>
-vendor: Steel's Plazma
+vendor: Steels Control
 homepage: https://github.com/Hakanbaban53/sts-plazma
 license: GPL-3.0-or-later
 description: |-
@@ -16,10 +16,10 @@ contents:
   - src: target/package/app/
     dst: /
     type: tree
-  - src: /usr/lib/steels-plazma/steels-plazma
-    dst: /usr/bin/steels-plazma
+  - src: /usr/lib/steels-control/steels-control
+    dst: /usr/bin/steels-control
     type: symlink
-  - src: /usr/lib/steels-plazma/sts
+  - src: /usr/lib/steels-control/sts
     dst: /usr/bin/sts
     type: symlink
 # The window system's libraries are opened when the app starts, so no tool finds them in the program
@@ -53,17 +53,17 @@ overrides:
   msi:
     contents:
       - src: target/package/app/
-        dst: /Program Files/Steels Plazma/
+        dst: /Program Files/Steels Control/
         type: tree
       # Tells the app which installer to use for a new version
       - src: packaging/desktop/installed-by-msi.txt
-        dst: /Program Files/Steels Plazma/installed-by.txt
+        dst: /Program Files/Steels Control/installed-by.txt
 archlinux:
   packager: Hakanbaban53
 msi:
-  product_name: Steel's Plazma
-  manufacturer: Steel's Plazma
-  install_dir: Steels Plazma
+  product_name: Steels Control
+  manufacturer: Steels Control
+  install_dir: Steels Control
   # Never changes: it is how Windows knows that a new version replaces the old one
   upgrade_code: "{9C15A922-3F17-4FC0-A292-E5F7DCAFD84A}"
   minimal_ui: true
@@ -73,6 +73,6 @@ msi:
   properties:
     REINSTALLMODE: amus # and its files are replaced then too
   shortcuts:
-    - name: Steels Plazma
-      target: /Program Files/Steels Plazma/Steels-Plazma.exe
-      icon: target/package/app/Steels-Plazma.exe
+    - name: Steels Control
+      target: /Program Files/Steels Control/Steels-Control.exe
+      icon: target/package/app/Steels-Control.exe

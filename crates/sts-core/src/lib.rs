@@ -1,4 +1,4 @@
-//! Core of Steel's Plazma ST-S.
+//! Core of Steels Control.
 //!
 //! - Reading files: ESSI/MPG, AJAN G-code (.CAM/.NC), general G-code → [`Program`]
 //! - [`export::to_grbl`]: plain G-code for grblHAL (M3/M5 torch, G4 pierce delay)
@@ -30,6 +30,7 @@ pub use sts_gate::auth;
 pub use sts_gate::web::WS_PATH;
 pub use sts_gate::{Card, Device, DeviceId, Net, Paired, Refusal, Role, Secret, Take, Update, Why};
 pub use sts_package;
+pub use sts_package::app::{ID, NAME};
 
 /// The machine can be connected with a USB cable. A browser reaches it only over the network.
 pub const USB: bool = !cfg!(target_arch = "wasm32");
@@ -45,11 +46,11 @@ pub fn data_dir() -> Option<std::path::PathBuf> {
     DATA_DIR.get().cloned().or_else(|| {
         let env = |k: &str| std::env::var_os(k).map(std::path::PathBuf::from);
         if cfg!(windows) {
-            env("APPDATA").map(|p| p.join("sts-plazma"))
+            env("APPDATA").map(|p| p.join(ID))
         } else if cfg!(target_os = "macos") {
-            env("HOME").map(|p| p.join("Library/Application Support/sts-plazma"))
+            env("HOME").map(|p| p.join("Library/Application Support").join(ID))
         } else {
-            env("XDG_DATA_HOME").map(|p| p.join("sts-plazma")).or_else(|| env("HOME").map(|p| p.join(".local/share/sts-plazma")))
+            env("XDG_DATA_HOME").map(|p| p.join(ID)).or_else(|| env("HOME").map(|p| p.join(".local/share").join(ID)))
         }
     })
 }

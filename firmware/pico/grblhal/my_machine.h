@@ -1,5 +1,5 @@
 /*
-  my_machine.h - grblHAL configuration of the Steel's Plazma ST-S (STS17)
+  my_machine.h - grblHAL configuration of Steels Control (STS17)
 
   firmware/pico/build.sh puts this file in place of the my_machine.h of the grblHAL RP2040 driver.
   Only build options are here. Defaults of the $ settings are in sts17_defaults.h;

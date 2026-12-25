@@ -7,7 +7,7 @@
 //!
 //! Passwords, pairing codes, keys and the PIN must never get here: `tests/applog.rs` looks for them.
 
-use crate::{held, t};
+use crate::{NAME, held, t};
 use chrono::{DateTime, Local};
 use log::{Level, Log, Metadata, Record};
 use std::collections::VecDeque;
@@ -93,7 +93,7 @@ pub fn start(program: &str) {
         return;
     }
     log::set_max_level(log::LevelFilter::Debug);
-    let about = format!("Steel's Plazma ST-S {} ({}), {program}", env!("CARGO_PKG_VERSION"), env!("STS_COMMIT"));
+    let about = format!("{NAME} {} ({}), {program}", env!("CARGO_PKG_VERSION"), env!("STS_COMMIT"));
     if let Some(path) = file() {
         let (tx, rx) = channel();
         let _ = OUT.set(Mutex::new(tx));

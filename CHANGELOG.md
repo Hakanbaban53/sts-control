@@ -4,8 +4,8 @@
 
 ### Eklendi
 - **Uygulama kendini günceller:** günde bir kez yeni sürüme bakar; çıkınca haber verir ve Sistem sayfasının en üstüne koyar. İndirme ve kurma düğmeyle olur, yarıda kesilen indirme kaldığı yerden sürer. Yalnızca bizim imzaladığımız ve daha yeni olan sürüm kurulur; makine hareket ederken kurulmaz, kurulurken makine hareket ettirilemez. AppImage, deb, rpm, Arch paketi, Windows kurulumları ve Android. İnternet yoksa sessizce geçer; "Yeni sürümlere bak" ile kapatılır. Deneme sürümü "Deneme" etiketiyle görünür. İmza anahtarı konana kadar kapalıdır ([docs/releasing.md](docs/releasing.md)).
-- **Kurulum paketleri:** Linux için deb, rpm, Arch paketi ve AppImage, Windows için kurulum ve MSI; hem uygulama hem tarayıcı sürümü (`steels-plazma-web`), x64 ve arm64. Taşınabilir (kurulmayan) paketler kalktı. Hepsi elle başlatılan tek bir GitHub işinden çıkar (`release.yml`).
-- **Tarayıcı sürümünün servisi:** ekransız bir bilgisayara (ör. Raspberry Pi) kurulunca makineyi ağdaki tarayıcılara açar, kart takılınca bağlanır. Eşleştirme: `sudo steels-plazma-web pair`.
+- **Kurulum paketleri:** Linux için deb, rpm, Arch paketi ve AppImage, Windows için kurulum ve MSI; hem uygulama hem tarayıcı sürümü (`steels-control-web`), x64 ve arm64. Taşınabilir (kurulmayan) paketler kalktı. Hepsi elle başlatılan tek bir GitHub işinden çıkar (`release.yml`).
+- **Tarayıcı sürümünün servisi:** ekransız bir bilgisayara (ör. Raspberry Pi) kurulunca makineyi ağdaki tarayıcılara açar, kart takılınca bağlanır. Eşleştirme: `sudo steels-control-web pair`.
 - **Yapıştır simgesi ve menüsü:** dokunmatik ekranda eşleştirme kodu kutusunun içinde simge, her yazı kutusunda sağ tık ya da uzun basma. Telefonun tarayıcısı panoyu uygulamaya vermediği için orada küçük bir pencere açılır; kutusuna yapıştırılınca kendisi kapanır. Bilgisayarda Ctrl+V vardır, simge çıkmaz.
 - **Android arka planda bağlı kalır:** bağlıyken kalıcı bir bildirim durur; makinenin durumunu, iş sürüyorsa ilerlemesini ve kalan süreyi gösterir. Başka uygulamaya geçince ya da ekran kapanınca bağlantı kopmaz. Bağlantı kesilince bildirim kalkar, kopan bağlantı 2 dakika aranır. Arkaya geçince elle hareket durur, satır satır giden kesim ve yarıda kalan "şuraya git" bekletilir; karta yazılmakta olan kesim kendiliğinden başlamaz.
 - **Android'de çıkış:** bildirimdeki "Çık" ve Sistem > Uygulama'daki "Uygulamadan çık". Uygulamadaki her zaman, bildirimdeki iş sürerken önce sorar.
@@ -221,6 +221,7 @@
 - Bağlantı penceresi iş sürerken açılmaz (DURDUR'un üstünü örtmez).
 
 ### Değişti (büyük: yeni mimari)
+- **Uygulamanın adı Steels Control:** pencere, telefon, paketler ve kartın kendini tanıttığı ad değişti. Eski adlı deneme sürümünün yanına ayrı bir uygulama olarak kurulur; ayarlar ve eşleştirme baştan yapılır.
 - **Kodun dili İngilizce:** adlar, yorumlar, dosya ve klasörler, kartlar arası komutlar, ayar dosyalarının anahtarları. Ekrandaki yazılar yine üç dilde. Uygulama ve kartların yazılımı aynı derlemeden olmalı: eski firmware'li kart yeni uygulamayla konuşamaz. Eski Türkçe komut ve seçenek adları (`sts bilgi`, `--delme`) kalktı.
 - **Gereksiz platform ayrımları kalktı:** çekirdek her yerde aynı özelliklerle derlenir (`serial` ve `serde` seçenekleri yok). Hareket kaydı ve son açılan dosyalar artık Android'de de var.
 - **Makine artık sıradan bir CNC denetleyicisi gibi çalışır:** hazır dosya yüklenir, önizlenir, kesilir. Arayüzdeki CAD/nesting yok (o iş SteelsCAM'de).

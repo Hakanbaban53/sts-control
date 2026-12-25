@@ -97,7 +97,7 @@ fn show(android: AndroidApp, bench: Option<OpenInside>, dir: Option<std::path::P
         *ours.0.borrow_mut() = app;
         Ok(Box::new(ours) as Box<dyn App>)
     };
-    let inner = eframe::create_native("sts-plazma", options, Box::new(create), &events);
+    let inner = eframe::create_native(sts_core::ID, options, Box::new(create), &events);
     events.run_app(&mut Loop { inner, app: app.clone(), away: true })?;
     // A page that ended before it had a window has not taken the app
     Ok(lock(&KEPT).is_none().then(|| app.0.take()))

@@ -3,7 +3,7 @@
 //! ```text
 //! sts-app 1
 //! version 0.2.0
-//! file deb-x64 steels-plazma-0.2.0-linux-x64.deb 24117248 <sha256>
+//! file deb-x64 steels-control-0.2.0-linux-x64.deb 24117248 <sha256>
 //! signature <hex>
 //! ```
 //! The signature covers every line above it. The first line keeps it apart from what the same kind of key signs for the machine's boards.
@@ -20,8 +20,12 @@ pub use ed25519_dalek::VerifyingKey;
 
 const FIRST: &str = "sts-app 1\n";
 const LAST: &str = "signature ";
+/// What the app is called.
+pub const NAME: &str = "Steels Control";
+/// The same in the names of packages, files and folders.
+pub const ID: &str = "steels-control";
 /// Name of the list among the files of a release.
-pub const LIST: &str = "steels-plazma.sig";
+pub const LIST: &str = "steels-control.sig";
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct File {
