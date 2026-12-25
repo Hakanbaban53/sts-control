@@ -3,7 +3,7 @@
 ## Yayımlanmadı
 
 ### Eklendi
-- **Uygulama kendini günceller:** günde bir kez yeni sürüme bakar; çıkınca haber verir ve Sistem sayfasının en üstüne koyar. İndirme ve kurma düğmeyle olur, yarıda kesilen indirme kaldığı yerden sürer. Yalnızca bizim imzaladığımız ve daha yeni olan sürüm kurulur; makine hareket ederken kurulmaz, kurulurken makine hareket ettirilemez. AppImage, deb, rpm, Arch paketi, Windows kurulumları ve Android. İnternet yoksa sessizce geçer; "Yeni sürümlere bak" ile kapatılır. Deneme sürümü "Deneme" etiketiyle görünür. İmza anahtarı konana kadar kapalıdır ([docs/releasing.md](docs/releasing.md)).
+- **Uygulama kendini günceller:** günde bir kez yeni sürüme bakar; çıkınca haber verir ve Sistem sayfasının en üstüne koyar. İndirme ve kurma düğmeyle olur, yarıda kesilen indirme kaldığı yerden sürer. Yalnızca bizim imzaladığımız ve daha yeni olan sürüm kurulur; makine hareket ederken kurulmaz, kurulurken makine hareket ettirilemez. AppImage, deb, rpm, Arch paketi, Windows kurulumları ve Android. İnternet yoksa sessizce geçer; "Yeni sürümlere bak" ile kapatılır. Deneme sürümü "Deneme" etiketiyle görünür.
 - **Kurulum paketleri:** Linux için deb, rpm, Arch paketi ve AppImage, Windows için kurulum ve MSI; hem uygulama hem tarayıcı sürümü (`steels-control-web`), x64 ve arm64. Taşınabilir (kurulmayan) paketler kalktı. Hepsi elle başlatılan tek bir GitHub işinden çıkar (`release.yml`).
 - **Tarayıcı sürümünün servisi:** ekransız bir bilgisayara (ör. Raspberry Pi) kurulunca makineyi ağdaki tarayıcılara açar, kart takılınca bağlanır. Eşleştirme: `sudo steels-control-web pair`.
 - **Yapıştır simgesi ve menüsü:** dokunmatik ekranda eşleştirme kodu kutusunun içinde simge, her yazı kutusunda sağ tık ya da uzun basma. Telefonun tarayıcısı panoyu uygulamaya vermediği için orada küçük bir pencere açılır; kutusuna yapıştırılınca kendisi kapanır. Bilgisayarda Ctrl+V vardır, simge çıkmaz.
@@ -242,22 +242,3 @@
 - Tarayıcıdan makineye yalnızca ağ kartıyla bağlanılır, USB ile bağlanılamaz.
 - Kesim sırasında ark gerilimiyle yükseklik ayarı (THC) yok. Kafa kartı torcu yalnızca delme ve kesim yüksekliğine getirir.
 - Otomatik gönye için 2. X sürücüsünün adım kablosunun GPIO18'e taşınması ve switch'ler gerekir.
-
-## Eski arayüz ve C firmware (yayımlanmadı, artık geçerli değil)
-
-### Eklendi
-- **Parça arası geçiş hızı (`g0_hiz`):** `G0` (torç kapalı boşta hareket) artık ayrı bir ayarla gider; eskiden `maks_hiz` (5000 mm/dk) ile gidiyordu ve kesim hızı da aynı ayarla sınırlıydı. Pico derlemesinde varsayılan **3000 mm/dk** (ölçülmedi, makinede ayarla); `0` ya da `maks_hiz`'dan büyük değer = `maks_hiz` (eski davranış). Ayarlar > Hareket'te alan var, süre tahmini ve önizleme bu hızı kullanır, yedeğe girer, Demo da uyar. Firmware `0` iken `AYAR` çıktısında göstermez (Python'dan kayıtlı çıktılar bozulmasın). Sürüm dizgesi `2.0-c` kaldı: eski ve yeni derleme `surum=`'dan ayırt edilmez; eski derleme `ayar g0_hiz` için `E510` verir. **Yükleme için firmware'i yeniden derleyip yüklemek gerekir** (`firmware-c/README.md` "Hızlı başlangıç"). Gerçek makinede denenmedi.
-
-### Değişti
-- İş sayfası > Yerleşim: **otomatik yerleştirme** (tercih "Eklenen parçaları kendiliğinden yerleştir", varsayılan açık). Adet artınca, "Başka çizim ekle" ile çizim eklenince parçalar 0,6 sn sonra, **mod (Hızlı/En optimize) ya da "Parçalar dönebilsin" değişince** hemen levhaya yeniden yerleşir (ızgaradan da; eskiden mod değişimi yerleştirme düğmesine basılana dek hiçbir şey yapmıyordu). Mantık `CamService`'te (`setNestMode`, `setTurn`, `setQuantity`, `addDrawing`); iş çalışırken çalışmaz, kapatılırsa eski gibi levhanın sağında bekler. Elle taşınan konumlar yeniden yerleşimde gider (Geri al getirir). Yerleştirme seçenekleri açık bir kutuda (mod düğmesi + kısa açıklama + kutular); alttaki iki düğme eşit genişlikte yan yana: "Başka çizim ekle" ve "Yeniden yerleştir" (bekleyen parça varsa dolu). Tarayıcıda elle denenmedi.
-
-- C firmware sürüm dizgesi `2.2-c` → `2.0-c` (yalnızca etiket; kod ve davranış aynı). Arayüz artık `2.0-c` ve yenisini kabul eder, çapraz jog'u `2.0-c` ve `2.2-c+` için açar (eski `2.1-c` derlemesinde kapalı). Demo `2.0-c-demo` bildirir.
-
-### Düzeltildi
-- İş sayfası önizlemesi: "Şuradan başla" makine orijininden başka bir noktadayken kesim yolu kaymış, ama parça kutuları, levha, şekil işaretleri ve vurgu çizimde kalıyordu (mor kutu dairenin üstüne oturmuyordu). Bu katmanlar artık programla aynı kaymayla çizilir (`core/cam/frame.ts`). Sürüklemede parça etiketi makine koordinatını gösterir. Tarayıcıda elle denenmedi.
-- **Basılı tutma, Kontrol sayfasındaki hız alanını kullanmıyordu:** firmware hold'u eksen başına 5000 adım/sn'de (~1100 mm/dk) kesiyordu, 1500/3000/6000 aynı hızda gidiyordu. Pico derlemesinde tavan artık 10000 adım/sn (~2200 mm/dk; 20000'de switch'e basınca duruş ~2,6 mm öteler, bu yüzden seçilmedi); bilgisayar testleri Python kayıtları için 5000 ile derlenir (`tests/scenarios_hizli/` yeni tavanı sınar). Arayüzdeki ok tahmini ve Demo aynı tavanı kullanır. **Yükleme için firmware'i yeniden derleyip yüklemek gerekir** (sürüm dizgesi aynı); eski derlemede eski sınır sürer. Gerçek motorda 10000 adım/sn'de adım kaybı denenmedi: gerekirse hızı düşür.
-- Kontrol sayfası: "bağlanın / makine meşgul" bilgi kutusu adım satırının üstüne çıkıp tuşları aşağı itiyordu; artık tuş takımının altında; ayrıca tuşla başlatılan adım/basılı tutma sırasında kısa süre "makine meşgul" yanıp ardından "hareket ediyor" çıkıyordu (kendi hareketimiz meşgul sayılıyordu), artık çıkmıyor.
-- Gerçek C firmware'e iş yüklenemiyordu (`E703 neden=zaman`): firmware `PROGRAM yukle=bekliyor kapasite=N` diyor, arayüz yalnızca `PROGRAM yukle=bekliyor` bekliyordu ve satırları hiç göndermiyordu. Demo bu yüzden sorunu göstermiyordu; artık gerçek firmware gibi `kapasite=` ekliyor.
-
-### Bilinen sınırlar
-- Geçmişteki gerçek `2.0-c` derlemesi (saklanan programdan önceki, git `db5fa55`) artık güncel sanılır: o derleme yüklüyse arayüz iş başlatmaya çalışır ve firmware `program` komutlarını tanımaz. O derlemeyi kullanma.

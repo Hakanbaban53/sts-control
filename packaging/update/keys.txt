@@ -6,4 +6,4 @@ backup -
 test -
 # Releases of the app itself (desktop, phone). A key of its own: it is used on GitHub, and no board believes it. How it is made and where
 # it goes: docs/releasing.md. While a key is being replaced there may be several `app` lines.
-app -
+app baafa21bc9d8afc4e2ccd4b5c53b872d4eb68c1737ef367503cc7ae00d2f8b0c
