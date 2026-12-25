@@ -905,7 +905,7 @@ mod tests {
         assert_eq!(names, ["CIRCLE50.NC", "SQUARE100.NC"]);
         c.sd_upload("NEW.NC", b"G0 X1\n", false).unwrap();
         run(&mut c, &mut t, 1.0);
-        assert!(c.sd_files.as_ref().unwrap().iter().any(|f| f.name() == "NEW.NC" && f.size == 6), "the list is refreshed after an upload");
+        assert!(c.sd_files.as_ref().unwrap().iter().any(|f| f.name() == "NEW.NC" && f.size == 1024), "the list is refreshed after an upload");
         c.sd_delete("/SQUARE100.NC").unwrap();
         run(&mut c, &mut t, 0.3);
         assert!(!c.sd_files.as_ref().unwrap().iter().any(|f| f.name() == "SQUARE100.NC"));

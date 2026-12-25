@@ -1,10 +1,11 @@
 //! Network card, end to end: app → rules of the network card (`sts_core::host`, the same `sts-gate` as on the card) → two phone
 //! → the real firmware (`sts17_net.c`). Skipped if the native firmware has not been built.
 
+use std::io::Write;
 use std::sync::{Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 use sts_core::P;
-use sts_core::controller::Controller;
+use sts_core::controller::{Controller, UploadStage};
 use sts_core::desk::Desk;
 use sts_core::grbl::State;
 use sts_core::remote::{Me, Remote, random};
@@ -27,13 +28,17 @@ struct Trial {
 
 impl Trial {
     fn new() -> Option<Self> {
+        Self::fitted(true)
+    }
+
+    fn fitted(net: bool) -> Option<Self> {
         let order = TURN.lock().unwrap_or_else(|e| e.into_inner());
         let firmware = find_firmware();
         if !firmware.exists() {
             eprintln!("skipped: {} is missing", firmware.display());
             return None;
         }
-        let s = Options { firmware, address: "127.0.0.1:0".into(), speed: 1.0, sd: true, net: Some("127.0.0.1:0".into()) };
+        let s = Options { firmware, address: "127.0.0.1:0".into(), speed: 1.0, sd: true, net: net.then(|| "127.0.0.1:0".into()) };
         Some(Self { t: Bench::new(Spec::cldmstr1(), s).unwrap(), t0: Instant::now(), timeout_s: 12, _turn: order })
     }
 
@@ -127,6 +132,45 @@ fn a_file_written_to_the_card_over_the_network_is_in_the_list() {
     d.wait("connected", &mut [&mut phone], |c, _| ready(c[0]) && c[0].sd_ready());
     phone.sd_upload("PLATE.NC", b"G21 G90\nG0 X10\n", false).unwrap();
     d.wait("listed", &mut [&mut phone], |c, _| !c[0].uploading() && !c[0].sd_busy() && c[0].sd_files.as_ref().is_some_and(|f| f.iter().any(|f| f.name() == "PLATE.NC")));
+}
+
+/// The receiver of grblHAL does not know a packet it already has.
+#[test]
+fn a_packet_that_reaches_the_card_twice_does_not_move_the_machine() {
+    let Some(mut d) = Trial::new() else { return };
+    let mut pc = Controller::new(Box::new(Tcp::connect(&d.t.address().to_string()).unwrap()));
+    d.wait("connected", &mut [&mut pc], |c, _| ready(c[0]));
+    drop(pc);
+    let mut usb = std::net::TcpStream::connect(d.t.address()).unwrap();
+    let packets = sts_core::ymodem::packets("A.NC", "G1 X9 F900\n".repeat(350).as_bytes());
+    assert_eq!(packets.last().unwrap()[1], 4, "the number that is also the end of a file");
+    for p in packets.iter().chain(packets.last()) {
+        usb.write_all(p).unwrap();
+        let sent = Instant::now();
+        d.wait("taken", &mut [], |_, _| sent.elapsed() > Duration::from_millis(300));
+    }
+    assert_eq!(d.t.d.x, 0.0);
+}
+
+#[test]
+fn a_slow_card_gets_the_whole_file_and_half_a_file_does_not_lock_the_board() {
+    let Some(mut d) = Trial::fitted(false) else { return };
+    let connect = |d: &Trial| Controller::new(Box::new(Tcp::connect(&d.t.address().to_string()).unwrap()));
+    let file = "G1 X9 F900\n".repeat(900);
+    let mut pc = connect(&d);
+    d.wait("connected", &mut [&mut pc], |c, _| ready(c[0]) && c[0].sd_ready());
+    d.t.set_speed(0.2);
+    pc.sd_upload("A.NC", file.as_bytes(), false).unwrap();
+    d.wait("written", &mut [&mut pc], |c, _| c[0].upload.as_ref().is_some_and(|u| u.stage == UploadStage::Done));
+    d.t.set_speed(1.0);
+
+    // The app is closed halfway and opened again at once
+    d.wait("ready again", &mut [&mut pc], |c, _| ready(c[0]) && !c[0].sd_busy());
+    pc.sd_upload("B.NC", file.as_bytes(), false).unwrap();
+    d.wait("halfway", &mut [&mut pc], |c, _| c[0].upload.as_ref().is_some_and(|u| u.progress() > 0.3));
+    drop(pc);
+    let mut pc = connect(&d);
+    d.wait("answers", &mut [&mut pc], |c, _| ready(c[0]));
 }
 
 fn frame() -> Vec<String> {
