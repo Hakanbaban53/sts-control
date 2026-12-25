@@ -251,8 +251,7 @@ impl Gate {
     pub fn set_net(&mut self, net: Net) {
         if self.net != net {
             self.net = net;
-            let m = FromGate::Net(self.net.clone());
-            self.greeted().into_iter().for_each(|id| self.send(id, &m));
+            self.tell_all(&FromGate::Net(self.net.clone()));
         }
     }
 
@@ -400,8 +399,7 @@ impl Gate {
     }
 
     fn tell_devices(&mut self) {
-        let m = FromGate::Devices(self.devices.iter().map(|d| (d.id, d.name.clone())).collect());
-        self.greeted().into_iter().for_each(|id| self.send(id, &m));
+        self.tell_all(&FromGate::Devices(self.devices.iter().map(|d| (d.id, d.name.clone())).collect()));
     }
 
     fn take(&mut self, id: Id, how: Take) {
@@ -461,10 +459,8 @@ impl Gate {
             self.raw = false;
         }
         self.board(&[RESET]);
-        self.waiting.clear();
         self.typed.clear();
-        self.stale = 0;
-        self.cancel = false;
+        self.forget_answers();
         self.torch = false;
         self.seen_torch = Torch::default();
         if !self.up.state.busy() && self.main_heard.is_some_and(|t| self.now - t > NO_ANSWER_S) {
@@ -472,10 +468,17 @@ impl Gate {
         }
     }
 
+    /// The board drops what it was given: no more answers will come to it, and a job that is being cancelled is over.
+    fn forget_answers(&mut self) {
+        self.waiting.clear();
+        self.stale = 0;
+        self.cancel = false;
+    }
+
     fn restart_main(&mut self) {
         self.main_heard = None; // not tried again until it speaks
         self.out.push(Out::Reset(Card::Main));
-        self.tell_all(FROZEN_MSG.to_vec());
+        self.tell_all(&FromGate::Data(FROZEN_MSG.to_vec()));
     }
 
     /// Restarts a frozen Pico. A board that never spoke is not fitted or is in upload mode; and while controlled from USB
@@ -510,9 +513,7 @@ impl Gate {
                 RESET => {
                     out.push(b);
                     self.typed.clear();
-                    self.waiting.clear();
-                    self.stale = 0;
-                    self.cancel = false;
+                    self.forget_answers();
                 }
                 STATUS => {
                     out.push(b);
@@ -577,7 +578,7 @@ impl Gate {
         }
         if t == "ok" || t.starts_with("error:") {
             if self.waiting.pop_front().is_none() && self.sd && t != "ok" {
-                return self.tell_all(line); // a line of the file on the SD card: that was the end of the cut
+                return self.tell_all(&FromGate::Data(line)); // a line of the file on the SD card: that was the end of the cut
             }
             if self.stale > 0 {
                 self.stale -= 1;
@@ -588,7 +589,7 @@ impl Gate {
         if let Some(s) = t.strip_prefix('<') {
             self.status(s.trim_end_matches('>'));
             self.last_status.clone_from(&line);
-            return self.tell_all(line);
+            return self.tell_all(&FromGate::Data(line));
         }
         if let Some(on) = t.strip_prefix("[USB:") {
             return self.usb(on.starts_with('1'));
@@ -596,20 +597,18 @@ impl Gate {
         if let Some(parts) = t.strip_prefix("[STS17:") {
             self.sensor = parts.trim_end_matches(']').split('|').any(|p| p == "SENSOR:1");
             self.parts = Some(line.clone());
-            return self.tell_all(line);
+            return self.tell_all(&FromGate::Data(line));
         }
         if t.starts_with("GrblHAL") || t.starts_with("Grbl ") {
             // The board restarted: the pending answers will not come
-            self.waiting.clear();
-            self.stale = 0;
-            self.cancel = false;
+            self.forget_answers();
             self.sd = false;
             self.parts = None;
             self.asked_parts = false;
-            return self.tell_all(line);
+            return self.tell_all(&FromGate::Data(line));
         }
         if t.starts_with("ALARM:") || t.starts_with("[MSG:") {
-            return self.tell_all(line);
+            return self.tell_all(&FromGate::Data(line));
         }
         self.tell_owner(line)
     }
@@ -622,10 +621,8 @@ impl Gate {
         self.usb = on.then_some(self.now);
         // The Pico switches in either direction only while the machine is idle: no job is running and no pending answer will come
         self.owner = None;
-        self.waiting.clear();
         self.typed.clear();
-        self.stale = 0;
-        self.cancel = false;
+        self.forget_answers();
         self.tell_roles();
     }
 
@@ -658,9 +655,7 @@ impl Gate {
         self.torch = self.seen_torch.report(r);
         self.idle_seen = if self.motion == Motion::Idle { self.idle_seen.saturating_add(1) } else { 0 };
         if self.cancel && (self.motion == (Motion::Hold { done: true }) || self.idle_seen >= 2) {
-            self.cancel = false;
-            self.waiting.clear();
-            self.stale = 0;
+            self.forget_answers();
             self.board(&[RESET]);
         }
         if self.owner.is_none() && self.sd && self.orphan_since.is_none() {
@@ -740,8 +735,7 @@ impl Gate {
         }
         if self.told.as_ref() != Some(&self.up.state) {
             self.told = Some(self.up.state.clone());
-            let m = FromGate::Update(self.up.state.clone());
-            self.greeted().into_iter().for_each(|id| self.send(id, &m));
+            self.tell_all(&FromGate::Update(self.up.state.clone()));
         }
     }
 
@@ -761,9 +755,8 @@ impl Gate {
         }
     }
 
-    fn tell_all(&mut self, line: Vec<u8>) {
-        let m = FromGate::Data(line);
-        self.greeted().into_iter().for_each(|id| self.send(id, &m));
+    fn tell_all(&mut self, m: &FromGate) {
+        self.greeted().into_iter().for_each(|id| self.send(id, m));
     }
 
     fn greeted(&self) -> Vec<Id> {

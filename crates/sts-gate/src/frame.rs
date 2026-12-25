@@ -137,6 +137,9 @@ pub enum FromGate {
 }
 
 const WIFI: u8 = 0x0D;
+/// In the order of their numbers in a message, from 1.
+const REFUSALS: [Refusal; 10] =
+    [Refusal::Version, Refusal::NotOwner, Refusal::Uploading, Refusal::Streaming, Refusal::UsbOnly, Refusal::NotPaired, Refusal::PairClosed, Refusal::WrongCode, Refusal::Updating, Refusal::UsbOwner];
 
 /// A length as it goes on the wire. Callers cut their data to the limit first; one that did not would send the largest number.
 pub(crate) fn len8(n: usize) -> u8 {
@@ -273,22 +276,7 @@ impl FromGate {
                     frame(0x83, part, out);
                 }
             }
-            FromGate::Refused(r) => frame(
-                0x84,
-                &[match r {
-                    Refusal::Version => 1,
-                    Refusal::NotOwner => 2,
-                    Refusal::Uploading => 3,
-                    Refusal::Streaming => 4,
-                    Refusal::UsbOnly => 5,
-                    Refusal::NotPaired => 6,
-                    Refusal::PairClosed => 7,
-                    Refusal::WrongCode => 8,
-                    Refusal::Updating => 9,
-                    Refusal::UsbOwner => 10,
-                }],
-                out,
-            ),
+            FromGate::Refused(r) => frame(0x84, &[REFUSALS.iter().position(|x| x == r).map_or(0, |i| len8(i + 1))], out),
         }
     }
 
@@ -318,19 +306,7 @@ impl FromGate {
                 _ => return None,
             }),
             0x83 => FromGate::Data(b.into()),
-            0x84 => FromGate::Refused(match b.first()? {
-                1 => Refusal::Version,
-                2 => Refusal::NotOwner,
-                3 => Refusal::Uploading,
-                4 => Refusal::Streaming,
-                5 => Refusal::UsbOnly,
-                6 => Refusal::NotPaired,
-                7 => Refusal::PairClosed,
-                8 => Refusal::WrongCode,
-                9 => Refusal::Updating,
-                10 => Refusal::UsbOwner,
-                _ => return None,
-            }),
+            0x84 => FromGate::Refused(*REFUSALS.get(usize::from(b.first()?.checked_sub(1)?))?),
             _ => return None,
         })
     }
