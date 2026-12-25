@@ -6,7 +6,7 @@ Every machine in this folder is one `.toml` file; if it has a drawing, that is i
 |---|---|
 | `new-machine.toml.example` | the start to copy |
 | `cldmstr-1.toml` | explanation and default of every dimension; other models write only what differs |
-| `sts17.toml` | the real machine by its dimensions |
+| `sts17.toml`, `sts17/` | the real machine with its drawing: only the parts drawn for it, plain shapes stand in for the bought ones (motors, rails, torch, plasma source) |
 | `*.local.toml`, `*.local/` | a machine whose drawing may not be published; git leaves them out. Do not give away a package built with one (`--machines` chooses) |
 | `template.toml` | part names that hold for every model (motor, torch, gantry, screw) |
 | `<drawing>.marks.toml` | parts marked by clicking on screen; written by the program |

@@ -346,8 +346,14 @@ fn part(o: &CpuMesh, names: &[Arc<str>], m: Mat4, material_of: Option<&CpuMateri
             n.into_iter().map(plain).collect()
         }
     };
-    let (color, metal, rough) = material_of.map_or((Srgba::new_opaque(168, 172, 178), METAL, ROUGHNESS), |m| (m.albedo, m.metallic.min(0.85), m.roughness.max(0.3)));
+    let (color, metal, rough) = material_of.map_or((Srgba::new_opaque(168, 172, 178), METAL, ROUGHNESS), |m| (from_linear(m.albedo), m.metallic.min(0.85), m.roughness.max(0.3)));
     Some(Geo { names: names.to_vec(), bbox: AxisAlignedBoundingBox::EMPTY, points, normal, triangles, color, metal, rough })
+}
+
+/// glTF gives colours in linear light and the loader leaves them so; on the screen they would come out too dark.
+fn from_linear(c: Srgba) -> Srgba {
+    let screen = |v: u8| ((f32::from(v) / 255.0).powf(1.0 / 2.2) * 255.0).round() as u8;
+    Srgba::new(screen(c.r), screen(c.g), screen(c.b), c.a)
 }
 
 fn bounds_of(g: &[Geo]) -> AxisAlignedBoundingBox {

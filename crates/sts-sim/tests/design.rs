@@ -130,17 +130,16 @@ fn the_clicked_part_is_found() {
     assert_eq!(from_above(3000.0, 0.0), None);
 }
 
-/// A real drawing: the SolidWorks file is read directly and every moving part is recognised.
+/// The drawing of the real machine: every moving part is recognised.
 #[test]
-#[ignore = "needs sim/machines/sts17.local.toml and its drawing, which are not in the repository"]
 fn the_sts17_drawing_is_read() {
-    let route = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../sim/machines/sts17.local.toml");
+    let route = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../sim/machines/sts17.toml");
     let z = Design::read_from(&Spec::read_from(&route).unwrap()).unwrap().unwrap();
-    for g in [Duty::MotorX, Duty::MotorX2, Duty::MotorY, Duty::MotorZ, Duty::Torch] {
-        assert!(z.traits.iter().any(|r| r.duty == Some(g)), "no {g:?}");
+    assert!(z.warnings.is_empty(), "{:?}", z.warnings);
+    for (name, duty) in [("X motor", Duty::MotorX), ("X2 motor", Duty::MotorX2), ("Y motor", Duty::MotorY), ("Z motor", Duty::MotorZ), ("torch", Duty::Torch)] {
+        assert_eq!(traits(&z, name).duty, Some(duty));
     }
-    // No triangle sticks out of the drawing: names and places were matched correctly
-    let limit = to_world(2500.0, -1300.0, 600.0);
-    assert!(z.geo.iter().flat_map(|g| &g.points).map(|p| *p + z.offset).all(|p| p.x > -0.1 && p.x < limit.x && p.z.abs() < limit.z && p.y.abs() < limit.y));
-    assert!(z.geo.iter().flat_map(|g| g.triangles.iter().flatten().map(|i| (*i as usize) < g.points.len())).all(|v| v));
+    for (name, motion) in [("side-1", Motion::Fixed), ("sheet metal-1", Motion::Gantry), ("plate-1", Motion::Carriage), ("front plate-1", Motion::Head)] {
+        assert_eq!(traits(&z, name).motion, motion, "{name}");
+    }
 }
