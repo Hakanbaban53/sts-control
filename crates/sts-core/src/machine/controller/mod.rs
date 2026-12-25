@@ -534,8 +534,14 @@ impl Controller {
             self.control_changed();
         }
         if self.upload.as_ref().is_some_and(|u| u.raw()) {
-            self.upload_step(now);
+            self.upload_step();
             return;
+        }
+        if self.status.is_none() && self.rx.contains(&crate::ymodem::NAK) {
+            // It still waits for the rest of a file: the app was closed while writing to the card. Only before the first status: to a board that
+            // does not wait for one this is a reset
+            self.rx.clear();
+            self.raw(&[crate::ymodem::CAN, crate::ymodem::CAN]);
         }
         while let Some(i) = self.rx.iter().position(|&b| b == b'\n') {
             let line: Vec<u8> = self.rx.drain(..=i).collect();
@@ -551,7 +557,8 @@ impl Controller {
             return;
         }
 
-        if now - self.last_status_req >= self.status_interval {
+        // A board that waits for the rest of a file says so (NAK) only after a second without a byte
+        if now - self.last_status_req >= if self.silent_for() > SILENT_WARN { 1.5 } else { self.status_interval } {
             self.last_status_req = now;
             self.realtime(rt::STATUS);
         }
@@ -573,7 +580,7 @@ impl Controller {
             }
             self.rx.clear();
             self.set_raw(true);
-            self.send_packet(now);
+            self.send_packet();
             return;
         }
         self.pump();

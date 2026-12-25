@@ -80,6 +80,8 @@
 - **Akış durursa torç söner:** makine duruyorken torç 4 sn açık kalırsa söner ve reset atılır. Delme beklemesi en çok 3.5 sn.
 
 ### Düzeltildi
+- **SD karta yazarken kendiliğinden hareket:** kart son paketi 2 saniyeden geç alırsa uygulama onu yineliyordu. O paket 4 numaraysa (3-4 KB'lık dosya) kart, numarayı dosya sonu sanıp paketin kalanını komut olarak yürütüyordu. Artık paket yalnız kart isteyince yinelenir, dosya boş satırlarla tam pakete tamamlanır.
+- **SD karta yazmanın takılması:** yavaş kartta yinelenen paketler kartı susturuyor, yazma yarıda kalıyor ve kart yeniden bağlanınca da cevap vermiyordu.
 - **Android'de açılırken kapanma:** uygulama açılırken, ilk ekranı gelmeden telefon döner ya da teması değişirse uygulama sessizce kapanıyordu.
 - **SteelsCAM V0.1.3'ün kimi MPG dosyaları kesilemiyordu:** program eksi sıfırı `+-0` diye yazıyor, okuyucu o hareketi okunamadı sayıp işi başlatmıyordu. Artık sıfır olarak okunur.
 - **Parça adı `X9` gibi başlayan ESSI, `.nc` ya da `.txt` uzantısıyla açılınca G-code sanılıyordu.**

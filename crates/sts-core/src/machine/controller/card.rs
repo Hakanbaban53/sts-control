@@ -58,13 +58,15 @@ pub struct Upload {
     next: usize,
     pub stage: UploadStage,
     tries: u32,
-    sent_at: f64,
     can_seen: bool,
     /// Cut the file from the SD card when the upload ends.
     pub run_after: bool,
     /// Total path of the `run_after` job (mm).
     pub(super) total_mm: f64,
 }
+
+/// An upload is given up after this much silence (s): a card may take long to write.
+const UPLOAD_SILENT: f64 = 20.0;
 
 impl Upload {
     pub fn progress(&self) -> f32 {
@@ -163,8 +165,7 @@ impl Controller {
         self.sd_job = None; // do not mix up the previous finished job with the new one
         self.sd_error = None;
         self.send("$FM");
-        self.upload =
-            Some(Upload { name: name.into(), packets: crate::ymodem::packets(name, data), next: 0, stage: UploadStage::Mount, tries: 0, sent_at: self.now, can_seen: false, run_after, total_mm: 0.0 });
+        self.upload = Some(Upload { name: name.into(), packets: crate::ymodem::packets(name, data), next: 0, stage: UploadStage::Mount, tries: 0, can_seen: false, run_after, total_mm: 0.0 });
         Ok(())
     }
 
@@ -227,7 +228,7 @@ impl Controller {
         self.upload.as_mut().filter(|_| busy).is_some_and(|u| std::mem::replace(&mut u.run_after, yes))
     }
 
-    pub(super) fn send_packet(&mut self, now: f64) {
+    pub(super) fn send_packet(&mut self) {
         let Some(u) = self.upload.as_mut() else { return };
         let data = match u.stage {
             UploadStage::Packets => u.packets[u.next].clone(),
@@ -235,16 +236,17 @@ impl Controller {
             UploadStage::Closing => crate::ymodem::closing_packet(),
             _ => return,
         };
-        u.sent_at = now;
         self.raw(&data);
     }
 
-    /// YMODEM: sends the next packet according to the ACK/NAK/CAN bytes received.
-    pub(super) fn upload_step(&mut self, now: f64) {
+    /// YMODEM: sends the next packet according to the ACK/NAK/CAN bytes received. None goes out again unless the board asks (NAK, after a
+    /// second of silence): it does not know a packet it already has, and falls silent for as long as more come.
+    pub(super) fn upload_step(&mut self) {
         use crate::ymodem::{ACK, CAN, NAK};
         let bytes = std::mem::take(&mut self.rx);
+        let silent = self.silent_for() > UPLOAD_SILENT;
         let Some(u) = self.upload.as_mut() else { return };
-        let (mut on, mut again) = (false, now - u.sent_at > 2.0);
+        let (mut on, mut again) = (false, false);
         for b in bytes {
             match b {
                 ACK => {
@@ -262,17 +264,17 @@ impl Controller {
         if u.stage == UploadStage::Done {
             return self.finish_upload(Ok(()));
         }
-        if !on && !again {
+        if !on && !again && !silent {
             return;
         }
         u.tries += u32::from(again);
         if again {
             log::warn!(target: "board", "upload: packet {} of {} goes out again (try {})", u.next + 1, u.packets.len(), u.tries);
         }
-        if u.tries > 10 {
+        if silent || u.tries > 10 {
             self.finish_upload(Err(t!("The board does not answer (YMODEM timeout)").into()));
         } else {
-            self.send_packet(now);
+            self.send_packet();
         }
     }
 

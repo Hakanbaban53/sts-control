@@ -11,7 +11,6 @@ pub const EOT: u8 = 0x04;
 pub const ACK: u8 = 0x06;
 pub const NAK: u8 = 0x15;
 pub const CAN: u8 = 0x18;
-pub const PAD: u8 = 0x1A;
 
 pub fn crc16(data: &[u8]) -> u16 {
     let mut crc: u16 = 0;
@@ -24,9 +23,10 @@ pub fn crc16(data: &[u8]) -> u16 {
     crc
 }
 
-fn packet(num: u8, payload: &[u8], size: usize, fill: u8) -> Vec<u8> {
+fn packet(num: u8, payload: &[u8]) -> Vec<u8> {
+    let size = if payload.len() <= 128 { 128 } else { 1024 };
     let mut data = payload.to_vec();
-    data.resize(size, fill);
+    data.resize(size, 0);
     let mut p = Vec::with_capacity(size + 5);
     p.push(if size == 128 { SOH } else { STX });
     p.push(num);
@@ -38,23 +38,19 @@ fn packet(num: u8, payload: &[u8], size: usize, fill: u8) -> Vec<u8> {
 }
 
 /// Packets to send, in order: header, data packets. EOT and the closing packet are sent separately.
+/// The file is filled up with empty lines to whole packets. Otherwise the board waits for EOT (4) alone after the last packet: if that one
+/// goes out twice and is number 4, the board takes its number for the end and runs the rest of it as commands.
 pub fn packets(name: &str, data: &[u8]) -> Vec<Vec<u8>> {
-    let mut head = Vec::new();
-    head.extend_from_slice(name.as_bytes());
-    head.push(0);
-    head.extend_from_slice(data.len().to_string().as_bytes());
-    head.push(0);
-    let mut out = vec![packet(0, &head, if head.len() > 128 { 1024 } else { 128 }, 0)];
-    for (i, chunk) in data.chunks(1024).enumerate() {
-        let size = if chunk.len() <= 128 { 128 } else { 1024 };
-        out.push(packet((i + 1).to_le_bytes()[0], chunk, size, PAD));
-    }
+    let mut data = data.to_vec();
+    data.resize(data.len().next_multiple_of(1024), b'\n');
+    let mut out = vec![packet(0, format!("{name}\0{}\0", data.len()).as_bytes())];
+    out.extend(data.chunks(1024).enumerate().map(|(i, chunk)| packet((i + 1).to_le_bytes()[0], chunk)));
     out
 }
 
 /// The empty header packet that ends the batch transfer.
 pub fn closing_packet() -> Vec<u8> {
-    packet(0, &[], 128, 0)
+    packet(0, &[])
 }
 
 /// Temporary file on the card for a job started from the app: overwritten by every cut and not shown in the file list.
@@ -81,13 +77,13 @@ mod tests {
         let p = packets("A.NC", &data);
         assert_eq!(p.len(), 3);
         assert_eq!(&p[0][..3], &[SOH, 0, 0xFF]);
-        assert_eq!(&p[0][3..13], b"A.NC\x001500\x00");
+        assert_eq!(&p[0][3..13], b"A.NC\x002048\x00");
         assert_eq!(p[0].len(), 128 + 5);
         assert_eq!(&p[1][..3], &[STX, 1, 0xFE]);
         assert_eq!(p[1].len(), 1024 + 5);
-        // The last piece is 476 bytes: padded to a 1024 packet
+        // The last piece is 476 bytes: filled up with empty lines
         assert_eq!(p[2][0], STX);
-        assert_eq!(p[2][3 + 476], PAD);
+        assert_eq!(p[2][3 + 476], b'\n');
         let crc = u16::from_be_bytes([p[2][1027], p[2][1028]]);
         assert_eq!(crc, crc16(&p[2][3..1027]));
         assert_eq!(sd_name("flange-plate (2).mpg"), "FLANGEPL.NC");
