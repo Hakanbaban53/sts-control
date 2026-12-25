@@ -28,11 +28,6 @@ jobs:
           grep -q '^app [0-9a-f]\{64\}$' packaging/update/keys.txt || fail "packaging/update/keys.txt has no app key yet: docs/releasing.md"
           ! gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$version" --silent 2> /dev/null || fail "v$version is out already: raise the version in Cargo.toml"
 
-  tests:
-    name: Tests
-    needs: ready
-    uses: ./.github/workflows/ci.yml
-
   android:
     name: Android APK (${{ matrix.name }})
     needs: ready
@@ -101,8 +96,6 @@ jobs:
       - uses: swatinem/rust-cache@v2
         with:
           key: "${{ matrix.name }}"
-      - name: Tests (on this operating system)
-        run: cargo test --workspace
       - run: cargo sts package
       - name: Do they install and start (Linux)
         if: runner.os == 'Linux'
@@ -136,7 +129,7 @@ jobs:
   # The only job with secrets (environment `release`, main only): no action of others runs here
   release:
     name: Sign and make a draft release
-    needs: [ready, tests, android, package]
+    needs: [ready, android, package]
     runs-on: ubuntu-24.04
     environment: release
     permissions:
