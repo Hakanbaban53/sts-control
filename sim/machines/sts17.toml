@@ -1,0 +1,18 @@
+# ST'S 17: dimensions of the real machine. Its SolidWorks drawing is not in the repository: it holds parts downloaded from others.
+# Whoever has the drawing puts it here as sts17.local.toml and sts17.local/ (see AGENTS.md); git leaves both out.
+base = "cldmstr-1.toml"
+name = "ST'S 17"
+
+[travel]            # from the drawing: travel left when the carriages are taken off the rail length
+x = 2170.0
+y = 970.0
+
+[sheet]
+x = 2000.0
+y = 950.0
+corner = [110.0, 10.0]
+
+[chassis]
+table = [60.0, -10.0, 2385.0, 980.0]   # between the two side profiles
+slats = { first = 98.4, gap = 74.93, height = 33.0 } # from the drawing: 31 slats
+tank = 0.0          # no tank in the drawing: cut parts fall to the floor

@@ -1,0 +1,37 @@
+[package]
+name = "head-card"
+description = "Software of the head Pico. The logic is in crates/sts-head; only pins, serial line and clock are here."
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[workspace]
+
+[features]
+# Pico (RP2040) instead of Pico 2: only for trying it on the virtual Pico
+rp2040 = ["dep:rp2040-hal", "dep:rp2040-boot2"]
+rp2350 = ["dep:rp235x-hal"]
+# A build that can be installed with an update package: an unconfirmed version goes back to the old one
+package = ["rp2350"]
+default = ["rp2350"]
+
+[dependencies]
+sts-head = { path = "../../crates/sts-head" }
+cortex-m = "0.7"
+cortex-m-rt = "0.7"
+embedded-hal = "1"
+panic-halt = "1"
+rp235x-hal = { version = "0.4", features = ["rt", "critical-section-impl"], optional = true }
+rp2040-hal = { version = "0.12", features = ["rt", "critical-section-impl"], optional = true }
+rp2040-boot2 = { version = "0.3", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+# As in the main crates: a narrowing conversion of a number needs its reason written next to it
+[lints.clippy]
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+cast_possible_wrap = "warn"

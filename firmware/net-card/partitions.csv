@@ -1,0 +1,8 @@
+# 16 MB flash. Two software slots: an update is written to the idle one. package: the update file being received.
+# Name,  Type, SubType, Offset,   Size
+settings, data, nvs,     0x9000,   0x2000
+otadata, data, ota,     0xb000,   0x2000
+phy,     data, phy,     0xd000,   0x1000
+ota_0,   app,  ota_0,   0x10000,  0x500000
+ota_1,   app,  ota_1,   0x510000, 0x500000
+package,data, undefined, 0xa10000, 0x5f0000

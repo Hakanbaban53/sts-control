@@ -1,0 +1,54 @@
+# Part template: looks at the name of a part in the drawing and says what it is. Used by every model.
+# `*` stands for anything; case and Turkish letters are ignored, and `_ - . :` count as spaces ("TORÇ_1" = "torc 1"). The first matching rule wins.
+# If the part's own name does not match, the name of the assembly it is in is tried: marking an assembly marks everything inside.
+#
+# duty:    motor-x, motor-x2, motor-y, motor-z, torch, estop, nothing
+# motion:  fixed, gantry (moves in X), carriage (on the gantry, moves in Y), head (goes up and down in Z). Follows from the duty if omitted.
+# hide:    not drawn if true (hundreds of small parts such as screws and nuts slow the screen down)
+#
+# A rule for one model goes into its [design] section, and marks made on screen into <drawing name>.marks.toml;
+# both come before this file.
+
+[[rule]]             # has "vida" (screw) in its name but should be visible
+name = ["*vidali*", "*lead*screw*", "*ball*screw*"]
+hide = false
+
+[[rule]]
+name = ["*civata*", "*vida*", "*somun*", "pul *", "* pul *", "*bolt*", "*screw*", "nut *", "* nut*", "*washer*", "din 9*", "iso 4*", "iso 7*"]
+hide = true
+
+[[rule]]
+name = ["*torch*", "*torc*"]
+duty = "torch"
+
+[[rule]]
+name = ["x2 motor*", "* x2 motor*", "*motor x2*"]
+duty = "motor-x2"
+
+[[rule]]
+name = ["x motor*", "* x motor*", "*motor x*"]
+duty = "motor-x"
+
+[[rule]]
+name = ["y motor*", "* y motor*", "*motor y*"]
+duty = "motor-y"
+
+[[rule]]
+name = ["z motor*", "* z motor*", "*motor z*"]
+duty = "motor-z"
+
+[[rule]]
+name = ["*acil*", "*emergency*", "*e stop*", "*estop*"]
+duty = "estop"
+
+[[rule]]
+name = ["*kopru*", "*gantry*", "*bridge*"]
+motion = "gantry"
+
+[[rule]]
+name = ["*araba*", "*carriage*"]
+motion = "carriage"
+
+[[rule]]
+name = ["*z ekseni*", "*z axis*"]
+motion = "head"

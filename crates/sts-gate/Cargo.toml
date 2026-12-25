@@ -1,0 +1,20 @@
+[package]
+name = "sts-gate"
+description = "Board-independent core of the Steel's Plazma ST-S network card: turns in control and the network message format"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# no_std: the same code builds for the ESP32, the Pico, a browser or a computer. Only hash libraries are used.
+[dependencies]
+num-traits = { workspace = true }
+sts-package = { workspace = true }
+sha2 = { workspace = true }
+hmac = { version = "0.13", default-features = false }
+sha1 = { version = "0.11", default-features = false }
+
+# A narrowing conversion of a number needs its reason written next to it: these crates carry coordinates and bytes on the wire
+[lints.clippy]
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+cast_possible_wrap = "warn"

@@ -1,0 +1,78 @@
+# The app as DEB, RPM, Arch package and MSI. `cargo sts package` puts the files together in target/package/app and runs, from the
+# repository root:  VERSION=<version> ARCH=<amd64|arm64> nfpm package -f packaging/desktop/nfpm.yaml -p <deb|rpm|archlinux|msi>
+name: steels-plazma # `sts_core::updater` asks the package manager for this name
+arch: ${ARCH}
+version: ${VERSION}
+release: "1"
+section: misc
+maintainer: Hakanbaban53 <https://github.com/Hakanbaban53>
+vendor: Steel's Plazma
+homepage: https://github.com/Hakanbaban53/sts-plazma
+license: GPL-3.0-or-later
+description: |-
+  Control for X/Y plasma cutting tables with a grblHAL board.
+  Opens cutting files, shows them, runs the machine over USB or the network.
+contents:
+  - src: target/package/app/
+    dst: /
+    type: tree
+  - src: /usr/lib/steels-plazma/steels-plazma
+    dst: /usr/bin/steels-plazma
+    type: symlink
+  - src: /usr/lib/steels-plazma/sts
+    dst: /usr/bin/sts
+    type: symlink
+# The window system's libraries are opened when the app starts, so no tool finds them in the program
+overrides:
+  deb:
+    depends: ["libc6 (>= 2.35)", libgcc-s1, libegl1, libgl1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6]
+    recommends: ["pkexec | policykit-1", xdg-desktop-portal]
+    scripts:
+      postinstall: packaging/desktop/postinstall.sh
+  rpm:
+    # By library: the packages have other names in Fedora and in openSUSE
+    depends:
+      - libc.so.6(GLIBC_2.35)(64bit)
+      - libEGL.so.1()(64bit)
+      - libGL.so.1()(64bit)
+      - libxkbcommon.so.0()(64bit)
+      - libxkbcommon-x11.so.0()(64bit)
+      - libwayland-client.so.0()(64bit)
+      - libX11.so.6()(64bit)
+      - libX11-xcb.so.1()(64bit)
+      - libXcursor.so.1()(64bit)
+      - libXi.so.6()(64bit)
+    recommends: [polkit, xdg-desktop-portal]
+    scripts:
+      postinstall: packaging/desktop/postinstall.sh
+  archlinux:
+    depends: [glibc, gcc-libs, libglvnd, libxkbcommon, libxkbcommon-x11, wayland, libx11, libxcursor, libxi, hicolor-icon-theme]
+    recommends: ["polkit: updates from within the app"]
+    scripts:
+      postinstall: packaging/desktop/postinstall.sh
+  msi:
+    contents:
+      - src: target/package/app/
+        dst: /Program Files/Steels Plazma/
+        type: tree
+      # Tells the app which installer to use for a new version
+      - src: packaging/desktop/installed-by-msi.txt
+        dst: /Program Files/Steels Plazma/installed-by.txt
+archlinux:
+  packager: Hakanbaban53
+msi:
+  product_name: Steel's Plazma
+  manufacturer: Steel's Plazma
+  install_dir: Steels Plazma
+  # Never changes: it is how Windows knows that a new version replaces the old one
+  upgrade_code: "{9C15A922-3F17-4FC0-A292-E5F7DCAFD84A}"
+  minimal_ui: true
+  upgrade:
+    # An MSI version has no word for a trial: 0.2.0-beta.1 and 0.2.0 are both 0.2.0
+    allow_same_version: true
+  properties:
+    REINSTALLMODE: amus # and its files are replaced then too
+  shortcuts:
+    - name: Steels Plazma
+      target: /Program Files/Steels Plazma/Steels-Plazma.exe
+      icon: target/package/app/Steels-Plazma.exe

@@ -1,0 +1,46 @@
+[package]
+name = "sts-core"
+description = "Steel's Plazma ST-S: reading files (G-code, ESSI/MPG, AJAN), preview, time estimate and the grblHAL connection"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+num-traits = { workspace = true }
+sts-head = { workspace = true }
+sts-gate = { workspace = true }
+sts-package = { workspace = true }
+chrono = { version = "0.4", default-features = false, features = ["clock", "wasmbind"] }
+getrandom = { workspace = true }
+log = { workspace = true }
+sys-locale = "0.3"
+serde = { workspace = true }
+
+[target.'cfg(not(any(target_arch = "wasm32", target_os = "android")))'.dependencies]
+serialport = { version = "4.10", default-features = false }
+
+# Looking for a new version of the app, with its own list of authorities: nothing of the system is needed for it.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+semver = "1"
+serde_json = { workspace = true }
+ureq = { version = "3.6", default-features = false, features = ["rustls"] }
+
+# The USB cable on a phone: Android's USB service finds the board, nusb talks to it
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.22"
+ndk-context = "0.1"
+nusb = "0.2"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { workspace = true, features = ["wasm_js"] }
+sys-locale = { version = "0.3", features = ["js"] }
+
+[dev-dependencies]
+sts-package = { workspace = true, features = ["sign"] }
+
+# A narrowing conversion of a number needs its reason written next to it: these crates carry coordinates and bytes on the wire
+[lints.clippy]
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+cast_possible_wrap = "warn"

@@ -1,0 +1,20 @@
+[package]
+name = "sts-cli"
+description = "Steel's Plazma ST-S commands: file check, conversion, update packages, network card's twin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "sts"
+path = "src/main.rs"
+
+[dependencies]
+sts-core = { workspace = true }
+sts-package = { workspace = true, features = ["sign"] }
+rpassword = "7"
+qrcodegen = "1.8"
+clap = { workspace = true }
+
+[build-dependencies]
+winresource = { workspace = true }

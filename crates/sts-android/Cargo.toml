@@ -1,0 +1,74 @@
+[package]
+name = "sts-android"
+description = "Steel's Plazma ST-S: Android app (Android entry point of sts-ui)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[features]
+# The virtual bench inside the app, as in the desktop packages made with --bench
+bench = ["dep:sts-sim"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+sts-sim = { workspace = true, optional = true }
+sts-ui = { workspace = true }
+winit = { workspace = true }
+log = { workspace = true }
+android_logger = "0.15"
+
+# For `cargo apk build -p sts-android --release` (cargo-apk)
+[package.metadata.android]
+package = "com.steelsplazma.sts"
+apk_name = "sts-plazma"
+# Phones of the last years. Not tried: "armv7-linux-androideabi" (old 32-bit ARM), "x86_64-linux-android" and "i686-linux-android"
+# (emulators, a few tablets). The updater already knows them apart (`sts_core::updater::How::key`)
+build_targets = ["aarch64-linux-android"]
+resources = "res"
+# Firmware of the virtual bench (`sim/native/build.sh android`); empty without --bench
+runtime_libs = "libs"
+# Network permission to reach the machine over Wi-Fi. Storage permission to read the cutting files in Downloads: since Android 11 only
+# "all files" covers them, and the user switches it on in the phone's settings (`sts_core::files::ask` opens the page)
+uses_permission = [
+    { name = "android.permission.INTERNET" },
+    { name = "android.permission.ACCESS_NETWORK_STATE" },
+    { name = "android.permission.READ_EXTERNAL_STORAGE", max_sdk_version = 29 },
+    { name = "android.permission.MANAGE_EXTERNAL_STORAGE" },
+    # Staying connected behind other apps and with the screen off (`Stay.java`). Android lets a service for a connected device run only
+    # with one of a few permissions that such an app would have; changing the network is the one that fits, it is not used
+    { name = "android.permission.FOREGROUND_SERVICE" },
+    { name = "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" },
+    { name = "android.permission.CHANGE_NETWORK_STATE" },
+    { name = "android.permission.WAKE_LOCK" },
+    { name = "android.permission.POST_NOTIFICATIONS" },
+    { name = "android.permission.POST_PROMOTED_NOTIFICATIONS" },
+    # Handing a new version of the app to the system's installer, which asks the user (`Update.java`)
+    { name = "android.permission.REQUEST_INSTALL_PACKAGES" },
+]
+# The USB cable; phones that cannot be a USB host install the app too
+uses_feature = [{ name = "android.hardware.usb.host", required = false }]
+
+[package.metadata.android.sdk]
+min_sdk_version = 26
+target_sdk_version = 34
+
+# Its services and Java classes are added by `cargo sts apk`: cargo-apk knows neither (`java/manifest.xml`)
+[package.metadata.android.application]
+has_code = true
+label = "Steel's Plazma"
+icon = "@mipmap/ic_launcher"
+# Without this the window keeps room for a title bar that is never drawn: a black band under the clock
+theme = "@android:style/Theme.DeviceDefault.NoActionBar"
+# The firmware is a program of its own; the system starts only files that were unpacked at installation
+extract_native_libs = true
+
+[package.metadata.android.application.activity]
+orientation = "unspecified"
+# A tap on the notification comes back to the page that is there; a second one would find the app's main loop taken
+launch_mode = "singleTask"
+# Everything the app follows by itself. For a change that is missing here (the dark theme was) Android closes the page and opens it again:
+# the connection and the open job would be gone
+config_changes = "mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|density|screenSize|smallestScreenSize|layoutDirection|colorMode|fontWeightAdjustment|grammaticalGender"

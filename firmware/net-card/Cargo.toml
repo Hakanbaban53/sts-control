@@ -1,0 +1,42 @@
+[package]
+name = "sts-net-card"
+description = "Steel's Plazma ST-S network card (ESP32-C6): connects Ethernet and Wi-Fi to the board; the rules are in sts-gate"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+sts-gate = { path = "../../crates/sts-gate" }
+sts-package = { path = "../../crates/sts-package" }
+esp-hal = { version = "1.3", features = ["esp32c6", "unstable"] }
+esp-rtos = { version = "0.5", features = ["esp32c6", "embassy", "esp-alloc", "esp-radio"] }
+esp-radio = { version = "=1.0.0-rc.0", features = ["esp32c6", "wifi", "unstable", "esp-alloc"] }
+esp-alloc = "0.12"
+esp-backtrace = { version = "0.21", features = ["esp32c6", "panic-handler", "println"] }
+esp-println = { version = "0.19", features = ["esp32c6"] }
+esp-bootloader-esp-idf = { version = "0.7", features = ["esp32c6", "unstable-hal"] }
+embassy-executor = "0.10"
+embassy-net = { version = "0.9", features = ["tcp", "udp", "dhcpv4", "dhcpv4-hostname", "medium-ethernet", "proto-ipv4", "multicast"] }
+embassy-net-wiznet = "0.3"
+embassy-time = "0.5"
+embassy-futures = "0.1"
+embassy-sync = "0.8"
+embedded-hal-bus = { version = "0.3", features = ["async"] }
+static_cell = "2"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+debug = 1
+
+[profile.dev]
+opt-level = "s"
+
+[workspace]
+
+# As in the main crates: a narrowing conversion of a number needs its reason written next to it
+[lints.clippy]
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+cast_possible_wrap = "warn"

@@ -1,0 +1,43 @@
+# CLDMSTR-1 (Claude Master 1): built-in model of the virtual bench. Dimensions are those of the STS17; the program draws it to fit them. All in mm.
+# New model: put a file starting with `base = "cldmstr-1.toml"` in this folder and write only what differs (see AGENTS.md).
+# Values marked "not measured" are guesses: correct them here once the real machine has been measured.
+
+name = "CLDMSTR-1"
+
+[travel]            # area the torch can reach (mechanical end to end)
+x = 1500.0           # travel of the gantry (AREA_MAX_MM of the old firmware)
+y = 1500.0           # travel of the head along the gantry
+
+[motor]              # true steps of the machine: if the firmware setting ($100, $101) is wrong the part comes out the wrong size here
+x_steps_mm = 271.186  # measured on the real machine
+y_steps_mm = 263.1578947
+z_steps_mm = 400.0
+
+[sheet]
+x = 1400.0           # the sheet at start-up; can be changed on screen
+y = 1400.0
+thickness = 6.0
+corner = [50.0, 50.0] # lower left corner, in machine coordinates
+angle = 0.0            # degrees; for trying a sheet that lies at an angle
+
+[torch]               # plasma behaviour, not measured
+kerf = 1.5              # width of the kerf
+pilot_ms = 150.0         # from the torch output to the pilot arc
+transfer_height = 8.0   # above this the arc does not transfer to the sheet
+pierce_s_mm = 0.05        # pierce time per thickness (s/mm)
+break_ms = 60.0          # the arc goes out this long after there is no metal left under it
+power_factor = 24000.0            # top speed = power_factor / thickness (mm/min); faster does not cut through
+
+[head]               # torch height above the sheet (mm)
+manual_z = 2.0             # fixed height set by hand without a head card; the start-up position with one
+top_z = 60.0            # where the upper limit switch is (not measured)
+touch_z = 0.4          # below this counts as touching the sheet
+
+[sensor]             # area watched around the bench
+margin = 600.0              # outside the travel area
+
+[chassis]               # looks only, not measured
+table_z = 750.0           # height of the underside of the sheet above the floor
+slats = { first = -10.0, gap = 60.0, height = 100.0 } # slats under the sheet: x of the first, spacing, height
+tank = 218.0            # from the top of the slats to the bottom of the water tank; 0: no tank, the part falls to the floor
+gantry_z = 260.0          # height of the lower edge of the gantry above the sheet

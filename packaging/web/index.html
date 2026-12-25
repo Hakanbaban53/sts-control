@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <!-- resizes-content: the page gets smaller when the keyboard of a phone opens, instead of lying under it -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+  <link rel="icon" href="icon.png" />
+  <title>Steel's Plazma ST-S</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0e1115; overflow: hidden; overscroll-behavior: none; }
+    /* 100% is measured once, with the address bar of the phone on the screen. When the bar went away a black band was left */
+    #screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; height: 100dvh; }
+    canvas { width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+    dialog { margin: 12px auto auto; box-sizing: border-box; width: min(420px, calc(100% - 24px)); padding: 16px; border: 0; border-radius: 20px;
+      font: 16px system-ui, sans-serif; background: #fff; color: #16181d; box-shadow: 0 0 0 1px #0002, 0 12px 40px #0006; }
+    dialog::backdrop { background: #0009; }
+    dialog label { font-weight: 600; line-height: 1.4; }
+    dialog input { box-sizing: border-box; width: 100%; height: 48px; margin: 12px 0; padding: 0 12px; border: 0; border-radius: 10px; font: inherit;
+      background: #eceef2; color: inherit; outline: 2px solid #ff8a1f; }
+    dialog div { display: flex; gap: 8px; }
+    dialog button { flex: 1; height: 44px; border: 0; border-radius: 10px; font: inherit; background: #eceef2; color: inherit; }
+    dialog button[value=ok] { background: #ff8a1f; color: #16181d; font-weight: 600; }
+    dialog.dark { background: #171a21; color: #eef0f4; box-shadow: 0 0 0 1px #fff2, 0 12px 40px #000a; }
+    dialog.dark input, dialog.dark button:not([value=ok]) { background: #252a33; }
+  </style>
+</head>
+<body>
+  <div id="screen"><canvas id="sts"></canvas></div>
+  <dialog id="paste">
+    <form method="dialog">
+      <label for="text"></label>
+      <input id="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <div><button type="button"></button><button value="ok"></button></div>
+    </form>
+  </dialog>
+  <script>
+    // The drawing covers exactly the part of the page that can be seen. Browsers that do not know `resizes-content` only move the page behind the
+    // keyboard. Some of them say nothing when the keyboard or the address bar has gone, so it is looked at now and then as well
+    {
+      const screen = document.getElementById('screen').style, seen = window.visualViewport;
+      const set = (name, value) => { if (screen[name] !== value) screen[name] = value; };
+      const fit = () => {
+        if (!seen || seen.scale > 1.01) return; // zoomed in with two fingers: a part of the page is meant to be out of sight
+        set('height', `${seen.height}px`);
+        set('top', `${seen.offsetTop}px`);
+      };
+      for (const name of ['resize', 'scroll']) seen?.addEventListener(name, fit);
+      window.addEventListener('resize', fit);
+      setInterval(fit, 500);
+      fit();
+    }
+
+    // Called by the app (`ask_paste` in web.rs)
+    window.stsPaste = (title, ok, cancel, dark) => new Promise(done => {
+      const box = document.getElementById('paste'), text = document.getElementById('text'), [no, yes] = box.querySelectorAll('button');
+      box.querySelector('label').textContent = title;
+      [no.textContent, yes.textContent] = [cancel, ok];
+      box.classList.toggle('dark', dark);
+      text.value = box.returnValue = '';
+      no.onclick = () => box.close('');
+      // Nothing more to do once it is pasted. A keyboard that pastes from its own list only types very fast
+      text.onpaste = e => {
+        e.preventDefault();
+        text.value = e.clipboardData.getData('text');
+        box.close('ok');
+      };
+      let long = 0;
+      text.oninput = e => {
+        if (e.inputType === 'insertFromPaste' || text.value.length > long + 7) box.close('ok');
+        long = text.value.length;
+      };
+      box.onclose = () => {
+        document.getElementById('sts').focus({ preventScroll: true });
+        done(box.returnValue ? text.value : null);
+      };
+      box.showModal();
+      text.focus();
+    });
+  </script>
+  <script type="module">
+    import init from './sts-ui.js';
+    init();
+  </script>
+</body>
+</html>

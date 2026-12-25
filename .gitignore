@@ -1,0 +1,29 @@
+# Rust
+/target/
+/packaging/web/dist/
+/packaging/out/
+
+# grblHAL build (firmware/pico/build.sh): downloaded sources and output
+/firmware/.cache/
+/firmware/out/
+
+# Virtual Pico tests
+/sim/pico/node_modules/
+
+# System
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Virtual bench. *.local.*: machine drawings that are not ours to publish
+/sim/machines/*.local.toml
+/sim/machines/*.local/
+/sim/native/.cache/
+/sim/native/out/
+
+# Signing keys and keystores never go into the repository
+*.pem
+*.jks
+*.p12*
+*.keystore

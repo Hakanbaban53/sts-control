@@ -1,0 +1,46 @@
+[package]
+name = "sts-sim"
+description = "Virtual bench of the Steel's Plazma ST-S: runs the real firmware, shows the cut in 3D, tries faults"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "sts-bench"
+path = "src/main.rs"
+
+[features]
+default = ["window"]
+# 3D window. When off, only the headless mode is built (fast, needs no GPU).
+window = ["dep:eframe", "dep:egui", "dep:three-d", "dep:three-d-asset", "dep:sts-ui", "dep:rfd", "dep:flate2", "dep:meshopt", "dep:cpal"]
+
+[dependencies]
+sts-head = { workspace = true }
+sts-core = { workspace = true }
+clap = { workspace = true }
+cpal = { version = "0.18", optional = true }
+serde = { workspace = true }
+toml = "0.9"
+eframe = { workspace = true, optional = true }
+egui = { workspace = true, optional = true }
+flate2 = { version = "1", optional = true }
+meshopt = { version = "0.7", optional = true }
+sts-ui = { workspace = true, optional = true }
+three-d = { version = "0.19", optional = true, default-features = false }
+three-d-asset = { version = "0.10", optional = true, features = ["gltf", "data-url", "png", "jpeg"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+eframe = { workspace = true, optional = true, features = ["wayland", "x11"] }
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+rfd = { workspace = true, optional = true }
+
+[dev-dependencies]
+sts-gate = { workspace = true }
+sts-package = { workspace = true, features = ["sign"] }
+serde_json = { workspace = true }
+
+# Opens a window of its own, so it needs the window too (`--no-default-features` builds skip it)
+[[example]]
+name = "inside"
+required-features = ["window"]

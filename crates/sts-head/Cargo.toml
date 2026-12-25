@@ -1,0 +1,16 @@
+[package]
+name = "sts-head"
+description = "Logic of the head card: finds the sheet, fires the torch, sets the height. Independent of the hardware."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+num-traits = { workspace = true }
+sha2 = { workspace = true }
+
+# A narrowing conversion of a number needs its reason written next to it: these crates carry coordinates and bytes on the wire
+[lints.clippy]
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+cast_possible_wrap = "warn"

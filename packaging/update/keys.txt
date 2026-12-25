@@ -1,0 +1,9 @@
+# Public halves of the keys that sign update packages. The machine knows only these; nothing can be signed with them.
+# New key: copy the line printed by `sts package key release` here. "-": none yet.
+# What they mean and where to keep them: docs/remote-control-plan.md, section "İmzalar" (in Turkish).
+release -
+backup -
+test -
+# Releases of the app itself (desktop, phone). A key of its own: it is used on GitHub, and no board believes it. How it is made and where
+# it goes: docs/releasing.md. While a key is being replaced there may be several `app` lines.
+app -

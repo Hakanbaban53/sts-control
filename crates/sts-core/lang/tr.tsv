@@ -1,0 +1,986 @@
+  DAMAGED	  BOZUK
+ (from the SD card)	 (SD karttan)
+ (too much: take the corners again)	 (fazla: köşeleri yeniden alın)
+ mm/min	 mm/dk
+ s	 sn
+"x,y" points: lower left, lower right, optionally upper right and upper left	"x,y" noktaları: sol alt, sağ alt, isteğe bağlı sağ üst ve sol üst
+$ command while the machine is not idle	Makine boşta değilken $ komutu
+${} = {} written to the board	${} = {} karta yazıldı
+'{}{}' is not a number	'{}{}' sayı değil
+, pairing open (2 minutes)	, eşleştirme açık (2 dakika)
+3D test machine	3B deneme makinesi
+4 to 8 digits	4-8 rakam
+A DXF is a drawing, not a cutting path: open it in SteelsCAM and save it as MPG.	DXF çizimdir, kesim yolu değildir: SteelsCAM'de açıp MPG olarak kaydedin.
+A file is being uploaded to the SD card	SD karta dosya yükleniyor
+A finished recording is waiting to be saved	Biten kayıt dosyaya yazılmayı bekliyor
+A job is running	İş sürüyor
+A part dropped ({:.0} cm²)	Parça düştü ({:.0} cm²)
+ALARM	ALARM
+Add row	Satır ekle
+Address to listen on. Use 0.0.0.0:7717 for other devices on the network	Dinlenecek adres. Ağdaki diğer cihazlar için 0.0.0.0:7717
+After the torch lights, before moving, at most {} s	Torç yanınca hareketten önce, en çok {} sn
+Alarm	Alarm
+Alarm {}	Alarm {}
+Alarm {}: {}	Alarm {}: {}
+Allow file access	Dosya erişimine izin ver
+Allow the app to use the USB cable. It connects by itself after that.	USB kablosunu kullanmaya izin ver, sonra kendisi bağlanır.
+An update is being installed, try again when it finishes	Güncelleme kuruluyor, bitince yeniden deneyin
+An update is being installed.	Güncelleme kuruluyor.
+Android did not take the file: {}	Android dosyayı almadı: {}
+Angle	Açı
+Another device has control	Kontrol başka cihazda
+Another device took control	Kontrolü başka cihaz aldı
+App	Uygulama
+Apply now	Şimdi uygula
+Apply when a file opens	Dosya açılınca uygula
+Arc OK input fitted	Ark tamam girişi takılı
+Arc time	Ark süresi
+Arc tolerance	Yay doğruluğu
+Area sensor	Alan sensörü
+Asked for	İstenen
+At least two corners are needed.	En az iki köşe gerekli.
+At most four corners can be taken.	En çok dört köşe alınır.
+At most {:.0} x {:.0}	En çok {:.0} x {:.0}
+At most {:.1}° for a sheet of this size	Bu boydaki sac için en çok {:.1}°
+Auto-square failed	Gönye (auto-square) başarısız
+Axis	Eksen
+Bad arc radius	Yay yarıçapı hatalı
+Bad jog command	Elle hareket komutu hatalı
+Bad number format	Sayı biçimi hatalı
+Before cutting	Kesmeden önce
+Bench	Sanal
+Board	Kart
+Board information appears here once connected over USB.	USB ile takınca kart bilgileri burada görünür.
+Board is in update mode	Kart yükleme modunda
+Board revision	Kart sürümü
+Board, firmware update, counters and app.	Kart, firmware güncelleme, sayaçlar ve uygulama.
+Browser	Tarayıcı
+Build, sign and inspect an update package	Güncelleme paketi hazırla, imzala, incele
+Builds an unsigned package from the board firmware. Version and counter come from packaging/update/version.txt	Kart yazılımlarından imzasız paket hazırlar. Sürüm ve sayaç packaging/update/version.txt'den gelir
+Button pressed or not fitted, the machine will not move	Buton basılı ya da takılı değil, makine hareket etmez
+Cable unplugged or board switched off	Kablo çıktı ya da kart kapandı
+Calibration	Kalibrasyon
+Cancel	Vazgeç
+Cannot be changed while a job is running.	İş sürerken değiştirilemez.
+Carriage	Araba
+Caution	Dikkat
+Changing it starts with a new sheet	Değişince yeni sacla başlar
+Check before starting	Başlamadan önce bakın
+Check mode	Kontrol modu
+Choose UF2 file	UF2 dosyası seç
+Choose a file: preview it first, then cut.	Bir dosya seçin: önce önizleyip sonra kesebilirsiniz.
+Choose another file	Başka dosya seç
+Choose package	Paket seç
+Choose the file	Dosyayı seçin
+Choose the firmware	Firmware seçin
+Choose the firmware file (.uf2). The app puts the board into update mode and copies the file itself.	Firmware dosyasını (.uf2) seçin. Uygulama kartı güncelleme moduna alır ve dosyayı kendisi kopyalar.
+Clears the saved points	Alınan noktaları siler
+Click a part in the picture or pick one from the list. Picking an assembly marks everything inside it.	Resimde bir parçaya tıklayın ya da listeden seçin. Bir grup seçilirse içindekilerin hepsi işaretlenir.
+Close	Kapat
+Close anyway	Yine de kapat
+Close the app?	Uygulama kapatılsın mı?
+Close the recording	Kaydı kapat
+Code	Kod
+Command error	Komut hatası
+Command not sent: contains non-ASCII letters or a line that is too long	Komut gönderilmedi: Türkçe harf ya da çok uzun satır içeriyor
+Command not sent: {}	Komut gönderilmedi: {}
+Command: $$ or G0 X10 Y10	Komut: $$ ya da G0 X10 Y10
+Commands: Enter opens pairing, list shows the paired devices, remove 2 removes the second one, Ctrl+C quits.	Komutlar: Enter eşleştirmeyi açar, list eşleşmiş cihazları gösterir, remove 2 ikincisini atar, Ctrl+C kapatır.
+Computer	Bilgisayar
+Connect	Bağlan
+Connect > Virtual bench	Bağlan > Sanal tezgah
+Connect over the network	Ağdan bağlan
+Connect the card slot and load the sts17-pico2 firmware to see files here.	Kart yuvasını bağlayıp sts17-pico2 firmware'ini yükleyince dosyalar burada görünür.
+Connect to Wi-Fi	Wi-Fi'a bağla
+Connect to the board automatically	Karta kendiliğinden bağlan
+Connect to the machine	Makineye bağlan
+Connected	Bağlı
+Connected again. This device only watches until you take control.	Yeniden bağlandı. Kontrolü siz alana kadar bu cihaz yalnızca izler.
+Connected: {}	Bağlandı: {}
+Connecting	Bağlanıyor
+Connection	Bağlantı
+Connection error: {}	Bağlantı hatası: {}
+Connection lost	Bağlantı koptu
+Connection lost.	Bağlantı koptu.
+Connection lost. {}	Bağlantı koptu. {}
+Connection lost: {}	Bağlantı koptu: {}
+Connection to the machine	Makine bağlantısı
+Connections, jobs, alarms and changed settings are listed here with their time.	Bağlantılar, işler, alarmlar ve değişen ayarlar saatiyle burada listelenir.
+Connects when plugged into USB, does not move the machine	USB'ye takılınca bağlanır, makineyi hareket ettirmez
+Console	Konsol
+Continue	Devam et
+Continues the cut from the point you choose	Kesimi seçtiğiniz noktadan sürdürür
+Contour	Kontur
+Control input invert	Kontrol girişi tersleme
+Control input pull-up off	Kontrol girişi pull-up kapalı
+Control released	Kontrol bırakıldı
+Conversation with the board, errors and crashes, to find out why something went wrong	Kartla konuşma, hatalar ve çökmeler: bir şey ters gidince nedenini bulmak için
+Coolant output invert	Soğutma çıkışı tersleme
+Corner	Köşe
+Corner "x,y" of a tilted plate; give at least two: lower left, lower right, optionally upper right and upper left. The path is rotated by this angle	Eğik plakanın köşesi "x,y"; en az iki kez yazılır: sol alt, sağ alt, isteğe bağlı sağ üst ve sol üst. Yol bu açıyla döndürülür
+Corner {}	{}. köşe
+Correct	Düzelt
+Could not connect to {}: {}	{} adresine bağlanılamadı: {}
+Could not open: {}	Açılamadı: {}
+Counters	Sayaçlar
+Current A	Akım A
+Current file	Açık dosya
+Current torch position	Torcun şu anki yeri
+Cut	Kesim
+Cut chart	Kesim tablosu
+Cut chart: {} {} mm → {:.0} mm/min, {:.1} s pierce	Kesim tablosu: {} {} mm → {:.0} mm/dk, {:.1} sn delme
+Cut from card	Karttan kes
+Cut from here	Buradan kes
+Cut from the SD card	SD karttan kes
+Cut height	Kesim yüksekliği
+Cut marking paths with the torch too (skipped if omitted)	Markalama yollarını da torçla kes (yazılmazsa atlanır)
+Cut point nearest to the torch	Torcun şu anki yerine en yakın kesim noktası
+Cut so far	Kesilen
+Cut the marking with the torch	Markalamayı torçla kes
+Cut the power	Elektriği kes
+Cut {}?	{} kesilsin mi?
+Cuts motion and torch at once (Esc)	Hareketi ve torcu hemen keser (Esc)
+Cutting	Kesiyor
+Cutting area	Kesim alanı
+Cutting does not start until the red warning is fixed.	Kırmızı uyarı giderilmeden kesim başlamaz.
+Cutting file	Kesim dosyası
+Cutting files on the card appear here once connected.	Bağlanınca karttaki kesim dosyaları burada görünür.
+Cutting from SD started: {}	SD'den kesim başladı: {}
+Cutting preferences are stored on this device, machine settings on the board.	Kesim tercihleri bu cihazda, makine ayarları kartta saklanır.
+Cutting restarts at the blue mark, with a new pierce.	Kesim mavi işaretten, yeniden delerek başlar.
+Cutting speed	Kesim hızı
+Cutting speed +10%	Kesim hızı +%10
+Cutting speed if the file gives none, mm/min	Dosyada hız yoksa kesim hızı, mm/dk
+Cutting speed override: press for 100%	Kesim hızı çarpanı: basınca %100
+Cutting speed −10%	Kesim hızı −%10
+Dark	Koyu
+Dark theme	Koyu tema
+Delete	Sil
+Delete from card	Karttan sil
+Delete row	Satırı sil
+Delete {}?	{} silinsin mi?
+Deleting from SD: {}	SD'den siliniyor: {}
+Diagonal gap	Köşegen farkı
+Direction invert	Yön tersleme
+Discard	Unut
+Discard the unfinished job?	Yarım kalan iş unutulsun mu?
+Disconnect	Bağlantıyı kes
+Disconnected	Bağlantı kapandı
+Do not let this device connect again	Bu cihaz bir daha bağlanamasın
+Do not switch the machine off while installing. Torch and motion stay locked.	Kurulurken makineyi kapatmayın. Torç ve hareket kilitli kalır.
+Done	Bitti
+Door open	Kapı açık
+Download ({:.0} MB)	İndir ({:.0} MB)
+Downloading	İndiriliyor
+Drag: turn   Shift: pan   Wheel: zoom	Sürükle: döndür   Shift: kaydır   Teker: yakınlaştır
+Drawing of the job	İşin çizimi
+Dry run	Kuru çalıştır
+Dry run: the torch never lights, the machine follows the path.	Kuru çalıştırma: torç hiç yanmaz, makine yolu dolaşır.
+Duty	Görevi
+EMERGENCY STOP	ACİL STOP
+EMERGENCY STOP pressed	ACİL STOP basıldı
+ERROR	HATA
+ESSI code {} is not supported, ignored.	ESSI kodu {} desteklenmiyor, yok sayıldı.
+Electrode counter reset	Elektrot sayacı sıfırlandı
+Electrode replaced, reset	Elektrot değişti, sıfırla
+Emergency stop	Acil stop
+Emergency stop circuit	Acil stop devresi
+Emergency stop is pressed	Acil stop basılı
+Emergency stop released	Acil stop bırakıldı
+Enable invert	Enable tersleme
+Ends at	Bitiş
+Enter the network address of the machine.	Makinenin ağdaki adresini yazın.
+Enter the values from your plasma source manual. If the material and thickness of a file match a row, speed and pierce are set automatically.	Plazma kaynağınızın kitapçığındaki değerleri girin. Dosyanın malzemesi ve kalınlığı bir satıra uyarsa hız ve delme kendiliğinden ayarlanır.
+Error {1} in line {0}: {2}	{}. satırda hata {}: {}
+Event log	Olay günlüğü
+Events	Olaylar
+Feed (F) is not set	Hız (F) tanımlı değil
+File	Dosya
+File format, size, cut length, number of pierces and estimated time	Dosyanın biçimi, ölçüsü, kesim uzunluğu, delme sayısı ve tahmini süresi
+File opened: {}	Dosya açıldı: {}
+File to write	Yazılacak dosya
+File to write; <model>-<version>.sts if omitted	Yazılacak dosya; yazılmazsa <model>-<sürüm>.sts
+Finding the sheet	Sac aranıyor
+Finish	Bitir
+Finished jobs	Biten iş
+Firmware	Firmware
+Firmware for this machine: {}	Bu makinenin firmware'i: {}
+Firmware is only loaded over the USB cable	Firmware yalnızca USB kablosuyla yüklenir
+Firmware loaded, the board is restarting	Firmware yüklendi, kart yeniden başlıyor
+Firmware page	Firmware sayfası
+Firmware update	Firmware güncelleme
+First time only	Yalnız ilk seferde
+Fit (double tap)	Sığdır (çift dokunuş)
+Fitted	Takılı
+Fixed	Sabit
+Folder of the browser interface to serve (packaging/web/dist)	Tarayıcıya verilecek arayüzün klasörü (packaging/web/dist)
+Folder with the packages	Paketlerin olduğu klasör
+Follows the whole path without lighting the torch	Torç yanmadan bütün yolu gezer
+For machine	Makine için
+For machines that are sold (test if omitted)	Satış makineleri için (yazılmazsa test)
+For safety reasons this version can no longer be installed.	Bu sürüm güvenlik nedeniyle artık kurulamaz.
+For small parts such as screws	Vida gibi küçük parçalar için
+For the first connection press the pair button on the machine and enter the code from the label within 2 minutes.	İlk bağlantıda makinedeki eşleştir düğmesine basın, 2 dakika içinde etiketteki kodu yazın.
+Forget Wi-Fi	Wi-Fi'ı unut
+Format	Biçim
+Frame	Çerçeve
+Frame margin	Çerçeve payı
+From SD card: {}	SD karttan: {}
+From the left and the front, mm	Soldan ve önden, mm
+G4 P{:.0} was read as milliseconds.	G4 P{:.0} milisaniye sayıldı.
+GP{} to GND on the board	kartta GP{} ile GND'yi birbirine
+Ganged motor direction invert	İkiz motor yön tersleme
+Gantry	Köprü
+Go to zero	Sıfıra git
+Goes around the cutting area with the torch off	Kesim alanının çevresini torç kapalı dolaşır
+Goes around with the torch off: is the sheet large enough	Torç kapalı çevreyi gezer: sac yetiyor mu
+Goes to X0 Y0 with the torch off	Torç kapalı X0 Y0'a gider
+Grid {} mm	Izgara {} mm
+G{} is not supported, ignored.	G{} desteklenmiyor, yok sayıldı.
+G{} line skipped: zero and position are set at the machine.	G{} satırı atlandı: sıfır ve konum ayarı makineden yapılır.
+Hard limits (limit switch)	Donanım sınırı (limit switch)
+Head	Kafa
+Head Pico firmware (.bin)	Kafa Pico'sunun yazılımı (.bin)
+Head board	Kafa kartı
+Head board fault	Kafa kartı arızası
+Head board fitted	Kafa kartı takılı
+Head board: {}	Kafa kartı: {}
+Head moving up to its top limit	Kafa üst limite çıkıyor
+Head speed	Kafa hızı
+Head steps/mm	Kafa adım/mm
+Hidden	Gizli
+Hidden or suppressed in the drawing, not shown: {}	Çizimde gizli ya da kapalı, gösterilmiyor: {}
+Hide	Gizle
+Highest cutting speed is {:.0} mm/min; the machine limits it to {:.0} mm/min ($110/$111).	En yüksek kesim hızı {:.0} mm/dk; makine {:.0} mm/dk ile sınırlar ($110/$111).
+Hold	Sürekli
+Hold button	Beklet butonu
+Hold your finger on the box and tap Paste, the text then goes into the app.	Kutuya basılı tutup Yapıştır'a dokunun, metin uygulamaya kendiliğinden geçer.
+Homing	Sıfır arıyor
+Homing cycle ($H)	Sıfır arama (homing)
+Homing debounce time	Sıfır arama sıçrama süresi
+Homing direction invert	Sıfır arama yönü tersleme
+Homing failed	Sıfır arama başarısız
+Homing fast speed	Sıfır arama hızlı hız
+Homing is disabled	Sıfır arama kapalı
+Homing pull-off	Sıfır arama geri çekilme
+Homing required	Sıfır arama gerekli
+Homing slow speed	Sıfır arama yavaş hız
+Horizontal	Yatay
+Idle	Boşta
+If the board is new, load the firmware on the System page. If it is the right device, unplug and replug the cable.	Kart yeniyse Sistem sayfasından firmware yükleyin. Doğru aygıtsa kabloyu çıkarıp takın.
+If the button is not fitted yet, connect {} to try it on the desk. Keep torch and motor power off.	Buton henüz takılı değilse masada denemek için {} bağlayın. Torç ve motor gücü kapalı olsun.
+If the sheet lies at an angle, move the torch to its corners and save them in any order. Two corners (bottom or left edge) give the angle; a third also measures the sheet. Job zero is the sheet's lower left corner.	Sac eğik duruyorsa torcu köşelerine götürüp kaydedin, sıra önemli değil. İki köşe (alt ya da sol kenar) açıyı bulur; üçüncüsü sacı da ölçer. İşin sıfırı sacın sol alt köşesidir.
+In control for {} hours.	{} saattir o yönetiyor.
+In control for {} minutes.	{} dakikadır o yönetiyor.
+Install	Kur
+Install and reopen the app	Kur ve uygulamayı yeniden aç
+Installed version	Kurulu sürüm
+Installing. The machine cannot be moved until the app is open again.	Kuruluyor. Uygulama yeniden açılana kadar makine hareket ettirilemez.
+Invalid arc target	Yay hedefi geçersiz
+Invalid signature, the package was not installed. Download the file again.	İmza geçersiz, paket kurulmadı. Dosyayı yeniden indirin.
+Jam the motor	Motoru sıkıştır
+Job	İş
+Job finished: {}	İş bitti: {}
+Job started: {}	İş başladı: {}
+Job started: {} ({} lines)	İş başladı: {} ({} satır)
+Job stopped before the end: {}	İş bitmeden durdu: {}
+Job stopped: {}	İş durdu: {}
+Jog	Elle
+Jog leaves the work area	Elle hareket çalışma alanının dışına çıkıyor
+Jog speed	Elle hareket hızı
+Jog the axis a long way, at least 500 mm, measure how far it really went and enter both.	Ekseni elle uzun bir yol yürütün, en az 500 mm. Gerçekte ne kadar gittiğini ölçüp ikisini de girin.
+Jogging	Elle hareket
+Junction deviation	Köşe sapması
+Key password: 	Anahtarın parolası: 
+Keyboard: arrows jog, space pauses, Esc stops	Klavye: ok tuşları hareket, boşluk beklet, Esc durdur
+Keys that check the update signature; the built-in ones if omitted	Güncelleme imzasını denetleyecek anahtarlar; yazılmazsa programla gelenler
+Language	Dil
+Language: tr, en, de; the system language if omitted	Dil: tr, en, de; yazılmazsa sistemin dili
+Laser mode	Lazer modu
+Leave empty if there is none	Parolasızsa boş bırakın
+Leave the app?	Uygulamadan çıkılsın mı?
+Left	Kalan
+Length cut	Kesilen yol
+Length x width	Boy x en
+Light	Açık
+Light theme	Açık tema
+Lighting the torch	Torç yakılıyor
+Limit input invert	Limit girişi tersleme
+Limit input pull-up off	Limit girişi pull-up kapalı
+Limit switch hit	Sınır anahtarına çarpıldı
+Limit switch is pressed	Sınır anahtarı basılı
+Line in the file rejected by the board: {}	Dosyada kartın reddettiği satır: {}
+Line too long	Satır çok uzun
+Line {} cannot be sent to the board (too long or contains non-ASCII characters)	{}. satır karta gönderilemez (çok uzun ya da ASCII dışı harf)
+Line {} could not be read: {}	{}. satır okunamadı: {}
+Line {} not recognised: {}	{}. satır tanınmadı: {}
+Line {}: radius R is too small for the two points	{}. satır: R yarıçapı iki nokta için çok küçük
+Line {}: {}	{}. satır: {}
+Lines sent and received appear here once connected.	Makineye bağlanınca giden ve gelen satırlar burada görünür.
+Listening	Dinleniyor
+Lists the connected serial ports	Takılı seri portları listeler
+Load backup	Yedekten yükle
+Load the firmware to use it	Çalışması için firmware yükleyin
+Loaded ({}). The board is restarting, reconnect in a few seconds.	Yüklendi ({}). Kart yeniden başlıyor, birkaç saniye sonra yeniden bağlanın.
+Loading the machine	Makine yükleniyor
+Lock now	Şimdi kilitle
+Locked	Kilitli
+Locked by alarm or jog: unlock first	Alarm ya da elle hareket kilidi: önce kilidi açın
+Log	Kayıt
+Log file	Log dosyası
+Log is empty	Kayıt boş
+Look for new versions	Yeni sürümlere bak
+Look now	Şimdi bak
+Looking for a new version	Yeni sürüme bakılıyor
+Looking for {}	{} aranıyor
+Lost steps	Kaçan adım
+MPG, AJAN CAM/NC or G-code. You can also drop it here.	MPG, AJAN CAM/NC ya da G-code. Buraya da bırakabilirsiniz.
+MPG, CAM, NC or G-code	MPG, CAM, NC ya da G-code
+Machine	Tezgah
+Machine address	Makine adresi
+Machine is not ready: {}	Makine hazır değil: {}
+Machine network	Makinenin ağı
+Machine not connected	Makine bağlı değil
+Machine not connected.	Makine bağlı değil.
+Machine recording	Makine kaydı
+Machine settings	Makine ayarları
+Machine's own network	Makinenin kendi ağı
+Machine: {}	Makine: {}
+Main Pico firmware (.bin)	Ana Pico'nun yazılımı (.bin)
+Makes a new signing key: a password-protected <name>.pem file and the line for keys.txt	Yeni imza anahtarı üretir: parolalı <ad>.pem dosyası ve keys.txt'ye yazılacak satır
+Mark	Marka
+Mark parts	Parçaları işaretle
+Marking	Markalama
+Material	Malzeme
+Material (as named in the file)	Malzeme (dosyadaki adıyla)
+Maximum spindle speed	Ana mil en yüksek devir
+Measured	Ölçülen
+Minimum spindle speed	Ana mil en düşük devir
+Mirror horizontally	Yatay ayna
+Mirror vertically	Dikey ayna
+Motion recording	Hareket kaydı
+Motion started before the sheet was pierced (the pierce delay is short for {} mm)	Sac delinmeden hareket başladı (delme beklemesi {} mm için kısa)
+Motor driver fault	Motor sürücü hatası
+Motor hold time (255 = always)	Motor tutma süresi (255 = hep)
+Moving	Hareket
+M{} is not supported, ignored.	M{} desteklenmiyor, yok sayıldı.
+Name on card	Karttaki ad
+Name on the card	Karttaki adı
+Network	Ağ
+Network cable	Ağ kablosu
+Network card	Ağ kartı
+Network card firmware (.bin)	Ağ kartının yazılımı (.bin)
+Network lost or machine switched off	Ağ kesildi ya da makine kapandı
+Network {}	Ağ {}
+New version	Yeni sürüm
+New versions	Yeni sürümler
+Next	Sonraki
+No	Yok
+No G-code	G-code yok
+No machine is connected.	Bağlı makine yok.
+No MPG, CAM, NC or G-code files in this folder.	Bu klasörde MPG, CAM, NC ya da G-code dosyası bulunamadı.
+No SD card inserted	SD kart takılı değil
+No answer	Yanıt yok
+No board found on USB; give --port or try --demo	USB'de kart bulunamadı; --port verin ya da --demo ile deneyin
+No board found. It appears here when plugged in. If not, try another cable, some only charge.	Kart görünmüyor. Takınca burada kendiliğinden çıkar. Çıkmazsa başka bir kablo deneyin, bazı kablolar yalnızca şarj eder.
+No board found. Plug it in with an OTG adapter; on some phones OTG is also turned on in the settings.	Kart bulunamadı. OTG adaptörüyle tak; bazı telefonlarda OTG ayarlardan da açılır.
+No cutting files	Kesim dosyası yok
+No cutting path in {}. ESSI (MPG) and G-code files can be opened.	{} içinde kesim yolu yok. ESSI (MPG) ve G-code dosyaları açılabilir.
+No duty	Görevi yok
+No file open	Dosya açık değil
+No files on the card	Kartta dosya yok
+No machine at {}. Check that it is switched on, the address is right and this device is on the same network.	{} adresinde makine yok. Makinenin açık, adresin doğru ve bu cihazın aynı ağda olduğuna bakın.
+No paired devices.	Eşleşmiş cihaz yok.
+No permission for {}. Run this in a terminal, then log out and in again: sudo usermod -aG {} $USER	{} için izin yok. Terminalde şunu çalıştırın, sonra oturumu kapatıp açın: sudo usermod -aG {} $USER
+No serial port found. Is the Pico plugged in? On Linux the user must be in the dialout/uucp group.	Seri port bulunamadı. Pico takılı mı? Linux'ta kullanıcı dialout/uucp grubunda olmalı.
+No sheet found under the torch	Torcun altında sac bulunamadı
+No sheet left under the torch, the arc went out	Torcun altında sac kalmadı, ark söndü
+No status from the machine yet	Makineden henüz durum gelmedi
+No torch is marked in the drawing: the machine will not line up with the cut	Çizimde torç işaretli değil: makine kesimle aynı hizada durmaz
+No window for the password could be opened. The checked package can be installed in a terminal: {}	Parola penceresi açılamadı. Denetlenmiş paket terminalden kurulabilir: {}
+Nobody has control	Kontrol kimsede değil
+Nobody is controlling the machine	Makineyi kimse yönetmiyor
+Not a UF2 file (block {} is damaged)	UF2 dosyası değil ({}. blok bozuk)
+Not a UF2 file (size is not a multiple of 512)	UF2 dosyası değil (boyut 512'nin katı değil)
+Not connected	Bağlı değil
+Not fitted	Takılı değil
+Not set up	Ayarlanmadı
+Note	Not
+Nothing has happened yet	Henüz bir şey olmadı
+Nothing left to cut after this point	Bu noktadan sonra kesilecek yol yok
+Nothing newer	Daha yenisi yok
+Nothing was removed. Pick the number from this list.	Hiçbir cihaz atılmadı. Numarayı bu listeden seçin.
+Number without a letter in the line	Satırda harfsiz sayı var
+Number {} was already removed. Type list for the devices there are now.	{} numara zaten atılmış. Şimdiki cihazlar için list yazın.
+OK	Tamam
+Off	Kapalı
+On the board	Kartta
+On this device	Bu cihazda
+Once a day. Nothing is downloaded or installed without you.	Günde bir kez. Siz istemeden hiçbir şey inmez ve kurulmaz.
+One gantry motor is slipping by {} mm	Köprü motorlarından biri {} mm kaçırıyor
+One gantry motor loses 5 mm worth of steps	Köprü motorlarından biri 5 mm'lik adım kaçırır
+Only over the USB cable	Yalnızca USB kablosuyla
+Only possible over the USB cable.	Yalnızca USB kablosuyla bağlıyken yapılır.
+Open	Açık
+Open a cutting file	Kesim dosyası açın
+Open a cutting file first. It is written to the card with placement and plate alignment applied.	Önce bir kesim dosyası açın. Yerleşim ve plaka hizalaması uygulanmış hâli karta yazılır.
+Open a cutting file to see its size, time and placement here.	Kesim dosyası açınca ölçüler, süre ve yerleşim burada görünür.
+Open a file to list the lines that go to the machine.	Dosya açınca makineye gidecek satırlar burada listelenir.
+Open another file	Başka dosya aç
+Open file	Dosya aç
+Open recording	Kayıt aç
+Open the same file first: {}	Önce aynı dosyayı açın: {}
+Operator PIN	Operatör PIN'i
+Operator PIN removed	Operatör PIN'i kaldırıldı
+Operator PIN set	Operatör PIN'i kondu
+Other USB device	Başka USB aygıtı
+Other connection	Başka bağlantı
+Overview	Genel
+Overwrite	Üzerine yaz
+Overwrite?	Üzerine yazılsın mı?
+Packages for sale machines and test machines cannot be mixed.	Bu paket satış makinesi ile test makinesi arasında kullanılamaz.
+Paired devices	Eşleşmiş cihazlar
+Paired, this device now connects without a code	Eşleşti, bu cihaz artık kod istemeden bağlanır
+Pairing button	Eşleştirme düğmesi
+Pairing is closed. Press the pair button on the machine and try again	Eşleştirme kapalı. Makinedeki eşleştir düğmesine basıp yeniden deneyin
+Pairing is open	Eşleştirme açık
+Parent folder	Üst klasör
+Part {} × {} mm, machine travel {} × {} mm ($130/$131): it does not fit.	Parça {} × {} mm, makinenin yolu {} × {} mm ($130/$131): sığmaz.
+Parts	Parçalar
+Parts inside	İçindeki parça
+Password for the new key: 	Yeni anahtarın parolası: 
+Paste	Yapıştır
+Pause	Beklet
+Pause and leave	Beklet ve çık
+Paused	Bekletildi
+Phone	Telefon
+Pick the parent assembly	Üst grubu seç
+Pierce	Delme
+Pierce delay	Delme beklemesi
+Pierce delay {:.1} s: at most {} s is possible. If the torch burns longer than 4 s without moving, the firmware assumes the stream stopped and turns it off.	Delme beklemesi {:.1} sn: en çok {} sn olabilir. Firmware, torç hareketsiz 4 sn'den uzun yanarsa akış durdu sayıp söndürür.
+Pierce delay, seconds	Delme beklemesi, saniye
+Pierce height	Delme yüksekliği
+Pierce s	Delme sn
+Pierces	Delme
+Pierces / parts	Delme / parça
+Piercing	Deliyor
+Pins	Pinler
+Place an uncut sheet	Kesilmemiş sac koy
+Placement	Yerleşim
+Plain TCP instead of a serial port (e.g. 127.0.0.1:2323)	Seri port yerine düz TCP (ör. 127.0.0.1:2323)
+Planes G18/G19 are not supported; arcs were read in the XY plane.	G18/G19 düzlemleri desteklenmiyor; yaylar XY düzleminde okundu.
+Plasma board	Plazma kartı
+Plate	Plaka
+Plate alignment	Plaka hizalama
+Plate alignment: rotated by {:.2}° and moved to corner ({}, {}).	Plaka hizası: {:.2}° döndürülüp ({}, {}) köşesine taşınacak.
+Plate point {}: X {:.2} Y {:.2}	Plaka noktası {}: X {:.2} Y {:.2}
+Plate {:.0} × {:.0} mm, {:.2}°	Plaka {:.0} × {:.0} mm, {:.2}°
+Play the recording of the real machine	Gerçek makinenin kaydını oynat
+Playing a machine recording	Makine kaydı oynatılıyor
+Plug in the cable	Kabloyu tak
+Plug the board in with the USB cable or enter the machine on the network.	Kartı USB kablosuyla takın ya da ağdaki makineyi yazın.
+Points are taken from the torch position. Connect to the machine first.	Noktalar torcun yerinden alınır. Önce makineye bağlanın.
+Position	Yeri
+Possible once the machine has stopped.	Makine durunca yapılabilir.
+Possible once the machine is ready. If there is an alarm, unlock first.	Makine hazır olunca yapılabilir. Alarm varsa önce kilidi açın.
+Power cut	Elektrik kesildi
+Press Enter to pair a new device (in place of the pair button on the machine).	Yeni cihaz eşleştirmek için Enter'a basın (makinedeki eşleştir düğmesinin yerine).
+Preview	Önizle
+Previous	Önceki
+Probe input invert	Prob girişi tersleme
+Processor	İşlemci
+Pull the cable	Kabloyu çek
+Pull the panel down	Paneli aşağı çek
+Put out the arc	Arkı söndür
+Put the old zero back	Eski sıfıra dön
+Puts the lower left corner of the part on the work zero (or plate corner)	Parçanın sol alt köşesini iş sıfırına (ya da plaka köşesine) getirir
+Quit	Çık
+Quit anyway	Yine de çık
+Quit the app	Uygulamadan çık
+Quit the app?	Uygulamadan tamamen çıkılsın mı?
+Rapid	Boşta geçiş
+Rapid path	Boşta yol
+Read again	Yeniden oku
+Read the pins from the board	Pinleri karttan oku
+Reading	Okunuyor
+Reading settings	Ayarlar okunuyor
+Reading the card	Kart okunuyor
+Reads and draws the file from the card, does not cut	Karttaki dosyayı okuyup çizer, kesmez
+Ready	Hazır
+Recent files	Son dosyalar
+Reconnect	Yeniden bağlan
+Recording damaged: line {}	Kayıt bozuk: {}. satır
+Recording position, torch and alarms	Konum, torç ve alarmlar kaydediliyor
+Refresh list	Listeyi yenile
+Release control	Kontrolü bırak
+Release the emergency stop button on the machine, then unlock. If it was moving, check the zero before you go on.	Makinedeki acil stop butonunu bırakın, sonra kilidi açın. Makine hareket ediyorduysa devam etmeden önce sıfırı denetleyin.
+Remaining	Kalan
+Remove PIN	PIN'i kaldır
+Remove the mark	İşareti kaldır
+Remove this corner	Bu köşeyi sil
+Removed: {}. It cannot connect without pairing again.	Atıldı: {}. Yeniden eşleşmeden bağlanamaz.
+Report in inches	İnç ile rapor
+Reset	Sıfırla
+Restart point	Devam yeri
+Restore the power	Elektriği ver
+Restores the placement from the file	Yerleşimi dosyadaki hâline döndürür
+Resume	Devam
+Resume the cut from this distance (mm along the cutting path)	Kesimi bu mesafeden (mm, kesim yolu boyunca) sürdür
+Resume where it stopped	Kaldığı yerden devam
+Return to X0 Y0 when done	İş bitince X0 Y0'a dön
+Rotate 90°	90° döndür
+Rotation {:.0}°, offset X {:.1}, Y {:.1} mm	Dönme {:.0}°, kayma X {:.1}, Y {:.1} mm
+Running	Çalışıyor
+Running from the SD card	SD karttan çalışıyor
+SD card	SD kart
+SD card could not be mounted	SD kart takılamadı
+SD card is read-only	SD kart salt okunur
+SD card slot	SD kart yuvası
+SD file could not be read	SD dosyası okunamadı
+SD folder not found	SD klasörü bulunamadı
+SD upload failed: {}	SD yükleme başarısız: {}
+Shows a notification while connected. From Android 16 it is a live one; on a Samsung phone the developer options allow that	Bağlıyken bildirim gösterir. Android 16'dan başlayarak canlıdır; Samsung'da geliştirici seçeneklerinden izin verilir
+Signs a release of the app: writes the list of its installation packages that the app trusts when it updates itself	Uygulamanın bir sürümünü imzalar: uygulamanın kendini güncellerken güvendiği kurulum paketleri listesini yazar
+Stays connected in the background	Arka planda bağlı kalır
+STOP	DURDUR
+STOP pressed	DURDUR'a basıldı
+STOP works on every device.	DURDUR her cihazda çalışır.
+STOP: reset sent	DURDUR: reset gönderildi
+STS17 virtual bench	STS17 sanal tezgah
+Same password once more: 	Aynı parola, bir kez daha: 
+Save backup	Yedek al
+Save corner	Köşeyi kaydet
+Save to file	Dosyaya yaz
+Saved: {}	Kaydedildi: {}
+Search	Ara
+Secret key: {}  (never share it or put it in the repository, keep a backup)	Gizli anahtar: {}  (kimseye verilmez, depoya konmaz, yedeği alınır)
+Send	Gönder
+Sending to the machine	Makineye gönderiliyor
+Serial port	Seri port
+Serial port (e.g. /dev/ttyACM0, COM3); the connected Pico if omitted	Seri port (ör. /dev/ttyACM0, COM3); yazılmazsa takılı Pico
+Set PIN	PIN koy
+Set zero	Sıfır yap
+Settings	Ayarlar
+Settings are locked. Enter the operator PIN on the System page.	Ayarlar kilitli. Sistem sayfasında operatör PIN'ini girin.
+Settings are open and lock again by themselves 10 minutes after the PIN was entered.	Ayarlar açık, PIN girildikten 10 dakika sonra kendiliğinden kilitlenir.
+Settings are open for 10 minutes	Ayarlar 10 dakika açık
+Settings could not be read, defaults loaded	Ayarlar okunamadı, varsayılanlar yüklendi
+Settings restored from the backup: {}	Yedekten yazılan ayar: {}
+Settings, updates and typed commands are locked. Cutting, jogging and STOP stay open.	Ayarlar, güncelleme ve elle komut kilitli. Kesim, elle hareket ve DURDUR açık.
+Sheet	Sac
+Sheet {} × {} mm	Sac {} × {} mm
+Show the panel	Paneli göster
+Show/hide rapid moves	Boşta yolları göster/gizle
+Shows what differs before writing anything	Yazmadan önce farkları gösterir
+Shows what is in the package	Paketin içindekileri gösterir
+Signal and motor settings ({})	Sinyal ve motor ayarları ({})
+Signature	İmza
+Signed	İmzalandı
+Signs the package with a key on this computer	Paketi bu bilgisayardaki anahtarla imzalar
+Sleep	Uyku
+Soft limit exceeded	Yazılım sınırı aşıldı
+Soft limits	Yazılım sınırı
+Soft limits need homing	Yazılım sınırı için sıfır arama gerekli
+Some arc ends did not match their centre (by up to {:.2} mm) and were corrected. Check the preview.	Bazı yayların bitişi merkezine uymuyordu (en çok {:.2} mm), düzeltildi. Önizlemeye bakın.
+Someone entered the area and the machine does not know (no area sensor fitted)	Alana biri girdi ve makine bilmiyor (alan sensörü takılı değil)
+Someone is in the area	Alanda biri var
+Someone walks into where the area sensor would be	Alan sensörünün duracağı yere biri girer
+Speed	Hız
+Speed and acceleration	Hız ve ivme
+Speed mm/min	Hız mm/dk
+Speed, acceleration, step and motor settings appear here once connected.	Bağlanınca hız, ivme, adım ve motor ayarları burada görünür.
+Spindle output invert	Ana mil çıkışı tersleme
+Start	Başlat
+Start button	Başlat butonu
+Start cutting	Kesimi başlat
+Start cutting?	Kesim başlasın mı?
+Start dry run	Kuru başlat
+Start in the middle	Ortadan başlat
+Start of the next contour	Sonraki konturun başı
+Start of the previous contour	Önceki konturun başı
+Start point	Başlangıç
+Start the dry run?	Kuru çalıştırılsın mı?
+Starting	Başlıyor
+Status report contents	Durum raporu içeriği
+Steel's Plazma ST-S: commands for cutting files, update packages and the network card	Steel's Plazma ST-S: kesim dosyaları, güncelleme paketleri ve ağ kartı için komutlar
+Step pulse invert	Adım darbesi tersleme
+Step pulse time	Adım darbesi süresi
+Stop and take	Durdur ve al
+Stop the cut?	Kesim durdurulsun mu?
+Stopped	Durdu
+Stopped before the end of the file	Dosya bitmeden durdu
+Stopped by the operator	Durduruldu
+Stopped while moving: the position may have shifted. Check the zero before going on	Hareket ederken durduruldu: konum kaymış olabilir. Devam etmeden önce sıfırı denetleyin
+Stopping	Duruyor
+Stored on the board, every connected device sees the same	Kartın hafızasında durur, bağlanan her cihaz aynısını görür
+Stored only on this computer or phone	Yalnızca bu bilgisayarda ya da telefonda durur
+Switch off the motor drivers and the plasma source while updating. Machine settings are kept.	Güncellerken motor sürücülerinin ve plazma kaynağının gücünü kapatın. Makine ayarları korunur.
+System	Sistem
+Take control here	Kontrolü buraya al
+Take control to use it.	Kullanmak için kontrolü alın.
+Tap the drawing to move it.	Yerini değiştirmek için çizime dokunun.
+The .pem file made with `sts package key app`	`sts package key app` ile üretilen .pem dosyası
+The .pem file made with `sts package key`	`sts paket anahtar` ile üretilen .pem dosyası
+The 3D picture needs OpenGL	3B görüntü için OpenGL gerekiyor
+The answer of the server was not understood: {}	Sunucunun yanıtı anlaşılamadı: {}
+The app could not be replaced: {}	Uygulama değiştirilemedi: {}
+The app was updated to version {}.	Uygulama {} sürümüne güncellendi.
+The connection to the machine ends and the notification goes away.	Makineyle bağlantı kesilir, bildirim de kalkar.
+The cut did not start because the app went to the background. Press Start to cut.	Uygulama arka plana geçtiği için kesim başlamadı. Kesmek için Başlat'a basın.
+The download broke off. It goes on from here when you try again.	İndirme yarıda kesildi. Yeniden deneyince kaldığı yerden sürer.
+The download could not be saved: {}	İndirilen dosya kaydedilemedi: {}
+The downloaded file is not the signed one, it was deleted. Try again.	İnen dosya imzalı dosya değil, silindi. Yeniden deneyin.
+The folder of the app cannot be written to ({}). Move the file to a folder of your own.	Uygulamanın klasörüne yazılamıyor ({}). Dosyayı kendi klasörlerinizden birine taşıyın.
+The installer could not be started: {}	Kurucu başlatılamadı: {}
+The list of version {} belongs to another version, nothing was downloaded.	{} sürümünün listesi başka bir sürüme ait, hiçbir şey indirilmedi.
+The machine was paused because the app went to the background. Press Resume to go on.	Uygulama arka plana geçtiği için makine bekletildi. Sürdürmek için Devam'a basın.
+The PIN has 4 to 8 digits	PIN 4-8 rakam olmalı
+The SD card is not used, this device will send the lines. If the connection drops, the machine only cuts the lines it already has. If another device takes control, the job stops.	SD kart kullanılmıyor, satırları bu cihaz gönderecek. Bağlantı koparsa makine yalnız elindeki satırları keser. Kontrol başka cihaza geçerse iş durur.
+The UF2 file has no processor information	UF2 dosyasında işlemci bilgisi yok
+The USB cable was plugged in	USB kablosu takıldı
+The USB cable was pulled out	USB kablosu çekildi
+The app and the machine software are not the same version, update both	Uygulama ile makinenin yazılımı aynı sürümde değil, ikisini de güncelleyin
+The app closed unexpectedly.	Uygulama beklenmedik biçimde kapandı.
+The app was closed or not connected when it ended. The torch is where the job ends, so it has probably finished: look at the sheet.	Biterken uygulama kapalıydı ya da bağlantı yoktu. Torç işin bittiği yerde, kesim büyük olasılıkla tamamlandı: saca bakın.
+The app window could not be opened. Update the graphics driver and try again.	Uygulama penceresi açılamadı. Ekran kartı sürücüsünü güncelleyip yeniden deneyin.
+The arc did not transfer to the sheet	Ark saca geçmedi
+The arc did not transfer to the sheet: {}	Ark saca geçmedi: {}
+The arc went out (fault)	Ark söndü (arıza)
+The arc went out (fault), the torch output is still on	Ark söndü (arıza), torç çıkışı hâlâ açık
+The arc went out while cutting	Kesim sırasında ark söndü
+The area is clear again	Alan boşaldı
+The board already has the settings in this backup	Karttaki ayarlar bu yedekle zaten aynı
+The board could not open the file (is the SD card inserted and writable?)	Kart dosyayı açamadı (SD kart takılı ve yazılabilir mi?)
+The board cuts the file by itself: the job continues even if the app closes. Pause and STOP work.	Dosyayı kart kendisi keser: uygulama kapansa da iş sürer. Beklet ve DURDUR çalışır.
+The board did not appear as an update drive. Hold BOOTSEL while plugging in USB, then try again.	Kart güncelleme sürücüsü olarak görünmedi. BOOTSEL düğmesine basılı tutup USB'yi takın, sonra yeniden deneyin.
+The board did not take these settings: {}	Kart şu ayarları almadı: {}
+The board does not answer	Karttan yanıt gelmiyor
+The board does not answer (YMODEM timeout)	Kart yanıt vermiyor (YMODEM zaman aşımı)
+The board enters update mode	Kart güncelleme moduna geçer
+The board has read the whole file, how much is cut is known on the device that started it	Kart dosyanın tamamını okudu. Ne kadarının kesildiğini işi başlatan cihaz bilir
+The board memory could not be written. The old version is running.	Kartın belleğine yazılamadı. Eski sürüm çalışıyor.
+The board refused: {}	Kart kabul etmedi: {}
+The board restarted and does not know its position. Set the work zero again before cutting.	Kart yeniden başlamış, konumunu bilmiyor. Kesmeden önce iş sıfırını yeniden alın.
+The board started	Kart açıldı
+The board started with its default settings: its memory was empty or could not be read. Load your settings backup, or check steps/mm before cutting.	Kart varsayılan ayarlarla açıldı: hafızası boştu ya da okunamadı. Ayar yedeğinizi yükleyin ya da kesmeden önce adım/mm'yi denetleyin.
+The boards run different versions. Install the update package again on the System page.	Kartların sürümü farklı. Sistem sayfasından güncelleme paketini yeniden kurun.
+The button on the machine: one new device can pair within 2 minutes	Makinedeki düğme: 2 dakika içinde bir yeni cihaz eşleşebilir
+The card has a file with this name. Uploading replaces it.	Kartta bu adla bir dosya var. Yüklerseniz eskisi gider.
+The code has 16 letters and digits, enter the one on the label	Kod 16 harf ve rakamdan oluşur, etikettekini yazın
+The computer on the USB cable controls the machine. Close the app there to control it from here.	Makine USB kablosundaki bilgisayardan yönetiliyor. Oradaki uygulama kapanınca buradan yönetilir.
+The computer sends the file line by line, the cable must stay plugged in during the job	Dosya bilgisayardan satır satır gönderilir, kablo iş boyunca takılı kalmalı
+The connection broke during this cut and the machine went on with the lines it already had. Check on the sheet where the cut really ends before going on.	Bu kesimde bağlantı koptu, makine elindeki satırlarla sürdü. Devam etmeden önce kesimin gerçekten nerede bittiğine sacda bakın.
+The cut fits the plate.	Kesim plakaya sığıyor.
+The cut goes outside the {} × {} mm sheet given in the file.	Kesim, dosyadaki {} × {} mm sacın dışına çıkıyor.
+The cut is running from the SD card. The machine keeps cutting even if the app is closed.	Kesim SD karttan sürüyor, uygulama kapansa da makine kesmeye devam eder.
+The cutting area ({} × {} mm from the corner) does not fit the measured plate ({} × {} mm).	Kesim alanı ({} × {} mm, köşeden) ölçülen plakaya ({} × {} mm) sığmıyor.
+The device at this address is not an STS network card	Bu adresteki aygıt STS ağ kartı değil
+The diagonals differ by {:.1} mm: the plate may not be square or a corner was taken wrong.	Köşegenler {:.1} mm farklı: plaka dik kesilmemiş ya da bir köşe yanlış alınmış olabilir.
+The drawing came out {:.2} m long: unit_mm may be wrong	Çizim {:.2} m uzunlukta çıktı: unit_mm yanlış olabilir
+The drawing could not be read	Çizim okunamadı
+The emergency stop is within reach	Acil stop butonu elinizin altında
+The emergency stop was pressed	Acil stopa basıldı
+The emergency stop was released	Acil stop bırakıldı
+The file contains a bevel angle; ignored because this machine has no bevel head.	Dosyada pah (bevel) açısı var; bu makinede pah kafası olmadığı için yok sayıldı.
+The file contains no movement.	Dosyada hareket yok.
+The file ends with the torch on; torch off was added at the end.	Dosya torç açıkken bitiyor; sonuna torç kapatma eklendi.
+The file has an invalid cutting speed (0, negative or far too high).	Dosyada geçersiz kesim hızı var (0, eksi ya da çok büyük).
+The file has no torch command: G1/G2/G3 were read as cuts, G0 as rapid moves.	Dosyada torç komutu yok: G1/G2/G3 kesim, G0 boşta geçiş sayıldı.
+The file has {} broken arcs (start and end are not equally far from the centre). The board stops the job at that line; export the file again from the drawing program.	Dosyada {} bozuk yay var (başı ve sonu merkeze eşit uzaklıkta değil). Kart o satırda işi durdurur; dosyayı çizim programından yeniden verin.
+The file is being read from the card.	Dosya karttan okunuyor.
+The file is copied, the board restarts	Dosya kopyalanır, kart yeniden başlar
+The file is permanently deleted from the SD card. The file on your computer is not touched.	Dosya SD karttan kalıcı olarak silinir. Bilgisayardaki dosyanıza dokunulmaz.
+The file list appears shortly.	Dosya listesi birazdan görünür.
+The file never turns the torch on: the machine follows the path without cutting.	Dosyada torcu yakan komut yok: makine yolu kesmeden dolaşır.
+The file window opens once the machine has stopped.	Dosya penceresi makine durunca açılır.
+The firmware closed by itself	Firmware kendiliğinden kapandı
+The frame runs this far outside the part	Çevre turu parçanın bu kadar dışından geçer
+The gantry (X)	Köprü (X)
+The head (Y)	Kafa (Y)
+The head board could not be updated ({}). The old version is running.	Kafa kartı güncellenemedi ({}). Eski sürüm çalışıyor.
+The head board does not answer	Kafa kartı cevap vermiyor
+The head's top limit switch was not found	Kafanın üst limit switch'i bulunamadı
+The job shown in the preview will be cut.	Önizlemede gördüğünüz iş kesilecek.
+The log cannot be written: {}	Log yazılamıyor: {}
+The machine cuts the lines it already has and may still be moving with the torch on. To stop it, press the red emergency stop button.	Makine elindeki satırları keser, torç yanık hareket ediyor olabilir. Durdurmak için kırmızı acil stop butonuna basın.
+The machine does not notice people entering, stay with it while cutting	Alana gireni makine fark etmez, kesimde başında durun
+The machine is cutting from the SD card and goes on without this device. To stop it, press the red emergency stop button.	Makine SD karttan kesiyor, bu cihaz olmadan da sürer. Durdurmak için kırmızı acil stop butonuna basın.
+The machine restarted	Makine yeniden başladı
+The machine was not idle, nothing was written.	Makine boşta değildi, hiçbir şey yazılmadı.
+The machine went into alarm	Makine alarma geçti
+The main board fires the torch directly, height is set by hand	Torcu ana kart doğrudan yakar, yükseklik elle ayarlanır
+The main board refused the package ({}). The old version is running.	Ana kart paketi kabul etmedi ({}). Eski sürüm çalışıyor.
+The main board was frozen and restarted by itself. The position was reset: set the job zero again before cutting.	Ana kart donmuştu, kendiliğinden yeniden başladı. Konum sıfırlandı: kesmeden önce iş sıfırını yeniden alın.
+The network card on this computer: connects to the board over USB and shares it over the network (for testing)	Ağ kartının bilgisayardaki eşi: karta USB'den bağlanır, uygulamalara ağdan açar (deneme için)
+The network card restarted the main Pico	Ağ kartı ana Pico'yu yeniden başlattı
+The network card stopped: {}	Ağ kartı durdu: {}
+The network card went silent	Ağ kartı sustu
+The new version did not start, the old one was restored.	Yeni sürüm açılmadı, eskisine dönüldü.
+The new version does not start on this computer. The one that is open goes on working.	Yeni sürüm bu bilgisayarda açılmıyor. Açık olan çalışmaya devam ediyor.
+The new version is signed with another key than this one, so Android refuses it. Remove the app once and install the new one by hand; its settings are lost with it.	Yeni sürüm bundan farklı bir anahtarla imzalı, Android kabul etmez. Uygulamayı bir kez kaldırıp yenisini elle kurun; ayarları da silinir.
+The open file was read from the card. Its placement is already applied, so the plate angle is not added.	Açık dosya karttan okundu. Yerleşimi zaten uygulanmış olduğundan plaka açısı ona eklenmez.
+The other device	Diğer cihaz
+The other device is cutting line by line: taking control stops the cut	Diğer cihaz satır satır kesiyor: kontrolü almak kesimi durdurur
+The other device is uploading a file, you can take control when it finishes	Diğer cihaz karta dosya yüklüyor, bitince alabilirsiniz
+The package arrived damaged. Send it again.	Paket bozuk geldi. Yeniden gönderin.
+The package could not be installed: {}	Paket kurulamadı: {}
+The package is for this machine and its signature is valid: {}	Paket bu makinenin, imzası doğru: {}
+The package updates all boards of the machine together. If the new version does not work, the machine returns to the old one by itself.	Paket makinenin bütün kartlarını birlikte günceller. Yeni sürüm çalışmazsa makine kendiliğinden eskisine döner.
+The package {} is missing from the release.	Yayında {} paketi eksik.
+The page with the versions could not be found.	Sürümlerin sayfası bulunamadı.
+The part extends past the plate corner. Align the part to zero.	Parça plakanın köşesinin dışına taşıyor. Parçayı sıfıra yaslayın.
+The part extends {} the work zero (smallest X {} mm, Y {} mm). Set the zero accordingly or align the part to zero.	Parça iş sıfırının {} taşıyor (en küçük X {} mm, Y {} mm). Sıfırı buna göre alın ya da parçayı sıfıra yaslayın.
+The part follows the template again	Parça yine şablona uyar
+The password was not given, nothing was changed.	Parola verilmedi, hiçbir şey değişmedi.
+The phone shows this app only folders, not the files in them. Allow access to all files on the page that opens, then come back.	Telefon bu uygulamaya yalnız klasörleri gösteriyor, içindeki dosyaları göstermiyor. Açılan sayfada tüm dosyalara erişim izni verip geri dönün.
+The position shown is the last known one. If the machine is still moving, press the red emergency stop button.	Ekrandaki konum son bilinen yerdir. Makine hâlâ hareket ediyorsa kırmızı acil stop butonuna basın.
+The real emergency stop is the red button on the machine	Asıl acil stop, makinedeki kırmızı butondur
+The recording has no position	Kayıtta konum yok
+The server answered with error {}. Try again later.	Sunucu {} hatası verdi. Daha sonra yeniden deneyin.
+The server could not be reached. Check the internet connection.	Sunucuya ulaşılamadı. İnternet bağlantısına bakın.
+The settings could not be read, the app starts with the default ones. The old file was kept: {}	Ayarlar okunamadı, uygulama varsayılan ayarlarla açıldı. Eski dosya saklandı: {}
+The settings of the phone could not be opened: {}	Telefonun ayarları açılamadı: {}
+The sheet is on the table and fixed	Sac tezgahta ve sabit
+The torch did not light	Torç yanmadı
+The torch fired but went off before the arc transferred to the sheet	Torç yandı ama ark saca geçmeden söndü
+The torch goes out on pause and lights again on resume	Bekletmede torç söner, devamda yeniden yanar
+The torch hit something	Torç bir yere çarptı
+The torch is touching the sheet	Torç saca değiyor
+The torch position becomes the work zero (X0 Y0)	Torcun şu anki yeri iş sıfırı (X0 Y0) olur
+The torch stays off, the machine follows the whole path	Torç yanmaz, makine bütün yolu dolaşır
+The two distances are too far apart, check them	İki mesafe birbirinden çok farklı, kontrol edin
+The virtual bench is not running. Start sts-bench first.	Sanal tezgah açık değil. Önce sts-bench programını başlatın.
+The window could not be opened: {}	Pencere açılamadı: {}
+The work zero was moved by X {:.1}, Y {:.1} mm since this job was cut: the rest is cut that far off. If that was not on purpose, put the old zero back.	Bu iş kesildiğinden beri iş sıfırı X {:.1}, Y {:.1} mm kaydı: kalanı da o kadar kayık kesilir. Bilerek yapmadıysanız eski sıfıra dönün.
+Theme	Tema
+There is no number {} in the last list. Type list to see it again.	Son listede {} numara yok. Yeniden görmek için list yazın.
+These points are not the corners of a rectangle. Delete the wrong corner and take it again.	Bu noktalar bir dikdörtgenin köşeleri değil. Yanlış köşeyi yeniden almak için Sil'e basın.
+These values differ from the backup. The others stay as they are.	Bu değerler yedektekinden farklı. Diğerleri olduğu gibi kalır.
+They come earlier and can have faults	Daha erken gelir, hatalı olabilir
+Thickness	Kalınlık
+Thickness mm	Kalınlık mm
+This app is sending the lines. If it closes, the cut stops halfway and the torch goes out.	Satırları bu uygulama gönderiyor. Kapanırsa kesim yarıda kalır ve torç söner.
+This app is sending the lines. If you leave it, the cut pauses and the torch goes out. You can resume when you come back.	Satırları bu uygulama gönderiyor. Çıkarsanız kesim bekletilir ve torç söner. Geri gelince devam ettirebilirsiniz.
+This copy was not installed from one of our packages, so it cannot update itself.	Bu kopya bizim paketlerimizden kurulmamış, kendini güncelleyemez.
+This device	Bu cihaz
+This device did not answer, STS17 firmware may not be installed	Bu aygıt yanıt vermedi, STS17 firmware'i yüklü olmayabilir
+This device does not have control, take control first	Kontrol bu cihazda değil, önce kontrolü alın
+This device does not have control. Take control on the Machine page to change this.	Kontrol bu cihazda değil. Değiştirmek için Tezgah sayfasından kontrolü alın.
+This device has control	Kontrol bu cihazda
+This device is not paired with the machine	Bu cihaz makineyle eşleşmemiş
+This device no longer has control, watching only	Kontrol bu cihazdan çıktı, yalnızca izleniyor
+This device now has control	Kontrol artık bu cihazda
+This device sends the lines, keep it open	Satırları bu cihaz gönderiyor, açık kalsın
+This electrode	Bu elektrot
+This file has no STS17 board name: it may be firmware for another machine.	Bu dosyada STS17 kart adı yok: başka bir makinenin firmware'i olabilir.
+This file is for another processor (family {})	Bu dosya başka bir işlemci için (aile {})
+This file is not an update package.	Bu dosya güncelleme paketi değil.
+This firmware has no SD card support	Bu firmware'de SD kart yok
+This is not a machine recording	Bu bir makine kaydı değil
+This job was stopped halfway ({}). It will start again from the beginning; to go on, cancel and choose Continue.	Bu iş yarım kalmıştı ({}). Şimdi baştan başlar; kaldığı yerden kesmek için vazgeçip Devam et'i seçin.
+This machine has no Z or rotary axes; ignored.	Z ve döner eksenler bu makinede yok; yok sayıldı.
+This package is for another system.	Bu paket başka bir sistem için.
+This package is not for this machine.	Bu paket bu makineye ait değil.
+This version cannot update the firmware. Use the desktop app, or plug in the Pico while holding BOOTSEL and copy the .uf2 file to the RP2350 drive.	Bu sürümden güncelleme yapılamaz. Masaüstü uygulamasını kullanın ya da BOOTSEL'e basılı tutarak Pico'yu bilgisayara takıp .uf2 dosyasını RP2350 sürücüsüne kopyalayın.
+This version has no package for this device ({}).	Bu sürümün bu cihaz için paketi yok ({}).
+Time	Süre
+To zero	Yasla
+Took control just now.	Kontrolü az önce aldı.
+Took {}	{} sürdü
+Tool change	Takım değişimi
+Top	Üst
+Torch	Torç
+Torch off	Torç kapalı
+Torch on	Torç yanıyor
+Torch unknown	Torç bilinmiyor
+Total	Toplam
+Trace the frame	Çerçeveyi dolaş
+Travel along the finished cut	Kesilmiş yolu izleyerek git
+Travel height	Boşta yükseklik
+Travels with	Neyle gezer
+Travels with the torch off and avoids tipped-up parts	Torç kapalı gider, devrilmiş parçaya çarpmaz
+Trial versions too	Deneme sürümleri de
+Try a fault	Arıza dene
+Try a newly built firmware (output of sim/native/build.sh)	Yeni derlenen firmware'i dene (sim/native/build.sh çıktısı)
+Try everything without a board	Kart olmadan her şeyi deneyin
+Trying the new version. The machine is restarting and will reconnect by itself.	Yeni sürüm deneniyor. Makine yeniden başlıyor, bağlantı kendiliğinden kurulacak.
+Turn the sound off	Sesi kapat
+Turn the sound on	Sesi aç
+Twist to release the emergency stop	Acil stopu çevirip bırak
+Two conflicting commands in one line	Aynı satırda birbirine ters iki komut
+Two corners are too close: at least {} mm apart.	İki köşe birbirine çok yakın: en az {} mm ara olmalı.
+USB cable	USB kablosu
+Unfinished job	Yarım kalan iş
+Unknown $ command	Bilinmeyen $ komutu
+Unlock	Kilidi aç
+Unsupported G-code command	Desteklenmeyen G-code komutu
+Unused word in the line	Satırda kullanılmayan sözcük
+Update	Güncelle
+Update mode is only possible while the machine is idle	Makine boşta değilken güncellemeye geçilemez
+Updated: {}	Güncellendi: {}
+Updates	Güncelleme
+Upload the open file below, or copy NC files to the card on a computer.	Açık dosyayı aşağıdan yükleyin ya da NC dosyalarını bilgisayarda karta kopyalayın.
+Upload to card	Karta yükle
+Uploaded to SD card: {}	SD karta yüklendi: {}
+Uploading to SD card	SD karta yükleniyor
+Uploading to SD card: {} ({} bytes)	SD karta yükleniyor: {} ({} bayt)
+Used only with the USB cable	Yalnızca USB kablosuyla kullanılır
+Used when the file gives no speed	Dosyada hız yazmıyorsa kullanılır
+Values appear here once the board answers.	Kart yanıt verince değerler burada görünür.
+Values are written to the board memory. Save a backup before changing them.	Değerler kartın hafızasına yazılır. Değiştirmeden önce yedek alın.
+Version	Sürüm
+Version {} is available. It can be downloaded on the System page.	{} sürümü çıktı. Sistem sayfasından indirilebilir.
+Version {} is downloaded and can be installed.	{} sürümü indi, kurulabilir.
+Version {} is not signed by us, it was not downloaded.	{} sürümünü biz imzalamadık, indirilmedi.
+Version {} was not installed, this is still the old one.	{} sürümü kurulmadı, bu hâlâ eskisi.
+Vertical	Dikey
+Virtual bench	Sanal tezgah
+Virtual machine	Sanal makine
+Virtual machine instead of a board	Kart yerine sanal makine
+Waiting for the board to appear as a USB drive. If it is not connected, plug it in while holding BOOTSEL.	Kartın USB sürücüsü olarak görünmesi bekleniyor. Bağlı değilse BOOTSEL'e basılı tutup takın.
+Waiting for the board…	Kart bekleniyor…
+Waiting for the pair button on the machine. This device connects by itself as soon as it is pressed.	Makinedeki eşleştir düğmesine basılması bekleniyor. Basılınca bu cihaz kendiliğinden bağlanır.
+Warning	Uyarı
+Warnings in the file: {}	Dosyada {} uyarı
+Was run from the SD card	SD karttan çalıştı
+What is new	Yenilikler
+When off, marking paths are skipped	Kapalıyken markalama yolları atlanır
+Where the cut stopped is lost. The file stays.	Kesimin kaldığı yer silinir. Dosyanıza dokunulmaz.
+Which part is a motor, which one is the torch	Hangi parça motor, hangisi torç
+Wi-Fi	Wi-Fi
+Wi-Fi name	Wi-Fi adı
+Wi-Fi password	Wi-Fi parolası
+Wi-Fi setting sent to the machine	Wi-Fi ayarı makineye gönderildi
+With a PIN, settings, updates and typed commands are locked on this device. Cutting, jogging and STOP stay open.	PIN konursa bu cihazda ayarlar, güncelleme ve elle komut kilitlenir. Kesim, elle hareket ve DURDUR açık kalır.
+Word {} not recognised, ignored.	{} sözcüğü tanınmadı, yok sayıldı.
+Work area	Çalışma alanı
+Work zero or plate corner is correct	İş sıfırı ya da plaka köşesi doğru
+Works out the angle and size of a tilted plate from points taken with the torch	Eğik konmuş plakanın açısını ve ölçüsünü torçla alınan noktalardan hesaplar
+Workshop PC	Atölye PC
+Write	Yaz
+Write {} settings to the board?	Karta {} ayar yazılsın mı?
+Writes all machine settings to a file	Bütün makine ayarlarını dosyaya yazar
+Writes position, torch and alarms to a file	Konum, torç ve alarmları dosyaya yazar
+Writes the G-code to send to grblHAL (to the screen if no output is given)	grblHAL'a gönderilecek G-code'u yazar (çıktı verilmezse ekrana)
+Writing to SD card: {}	SD karta yazılıyor: {}
+Writing to the boards	Kartlara yazılıyor
+Written	Yazıldı
+Written to the card first, then the machine cuts on its own. Continues even if the app closes	Önce karta yazılır, sonra makine kendisi keser. Uygulama kapansa da sürer
+Wrong PIN	PIN yanlış
+Wrong code, compare it with the label	Kod yanlış, etikettekiyle karşılaştırın
+X acceleration	X ivme
+X maximum speed	X en yüksek hız
+X maximum travel	X en uzun yol
+X motor	X motoru
+X steps/mm	X adım/mm
+X2 motor	X2 motoru
+Y acceleration	Y ivme
+Y maximum speed	Y en yüksek hız
+Y maximum travel	Y en uzun yol
+Y motor	Y motoru
+Y steps/mm	Y adım/mm
+Yes	Var
+Your workshop network	Atölyenin ağı
+Z acceleration	Z ivme
+Z maximum speed	Z en yüksek hız
+Z maximum travel	Z en uzun yol
+Z motor	Z motoru
+Z steps/mm	Z adım/mm
+Zero changed: plate points were cleared, take them again	Sıfır değişti: plaka noktaları silindi, yeniden alın
+Zero corner	Sıfır köşesi
+address could not be resolved	adres çözülemedi
+arc fault	ark arızası
+asked at {}	bakıldı: {}
+at GND	GND'de
+below	altına
+connected	bağlı
+connected, in control	bağlı, kontrol onda
+connection closed	bağlantı kapandı
+could not open the key: wrong password or damaged file	anahtar açılamadı: parola yanlış ya da dosya bozuk
+devices connected: {}, control: {}{}	{} cihaz bağlı, kontrol: {}{}
+error	hata
+firmware for at least one board is needed: --main, --head, --net	en az bir kartın yazılımı gerekli: --ana, --kafa, --ag
+free	boşta
+give a number that is not below zero	sıfırdan küçük olmayan bir sayı yazın
+left of	soluna
+left of and below	soluna ve altına
+line for packaging/update/keys.txt:	packaging/update/keys.txt içindeki satır:
+list: paired devices, remove 2: removes the second one.	list: eşleşmiş cihazlar, remove 2: ikincisini atar.
+lost the connection to the board: {}	kartla bağlantı koptu: {}
+mask	maske
+mm/min	mm/dk
+no installation package of version {} in {}	{1} içinde {0} sürümünün kurulum paketi yok
+no sheet under it	altında sac yok
+none	yok
+not a number: {}	sayı değil: {}
+not an update package	güncelleme paketi değil
+not connected	bağlı değil
+not signed: {}	imzalanmadı: {}
+open	boşta
+packaging/update/keys.txt has no line for this key: app {}	packaging/update/keys.txt içinde bu anahtarın satırı yok: app {}
+sale	satış
+steps/mm	adım/mm
+the emergency stop input to GND	acil stop girişini GND'ye
+the key file is not text	anahtar dosyası metin değil
+the key name must be release, backup, test or app	anahtarın adı release, backup, test ya da app olmalı
+the password must have at least 8 characters	parola en az 8 karakter olmalı
+the passwords do not match	parolalar aynı değil
+the torch is too high	torç çok yüksekte
+two packages of the same kind: {} and {}	aynı türden iki paket var: {} ve {}
+unexpected character '{}'	beklenmeyen karakter '{}'
+will be cut	kesilecek
+will be skipped	atlanacak
+write the point as "x,y"	nokta "x,y" biçiminde olmalı
+write tr, en or de	tr, en ya da de yazın
+yes	var
+{:.0} mm, pierces: {}	{:.0} mm, {} delme
+{:.0} mm/min is too fast for this sheet, it does not cut through (at most {:.0})	{:.0} mm/dk bu sac için hızlı, tam kesmiyor (en çok {:.0})
+{:.0}%	%{:.0}
+{}  (in the app: Connect > Network > {})	{}  (uygulamada Bağlan > Ağ > {})
+{}  (security counter {})	{}  (güvenlik sayacı {})
+{}  (unsigned: sts package sign)	{}  (imzasız: sts paket imzala)
+{}  Move the torch here	{}  Torcu buraya götür
+{}  Resume from the nearest cut point	{}  En yakın kesim yerinden devam
+{} (dry)	{} (kuru)
+{} (from {:.0} mm)	{} ({:.0} mm'den)
+{} (resumed)	{} (devam)
+{} The packages are on this page: {}	{} Paketler bu sayfada: {}
+{} You are only watching.	{} Siz yalnızca izliyorsunuz.
+{} already exists and is not overwritten	{} zaten var; üzerine yazılmaz
+{} bytes	{} bayt
+{} could not be loaded: {}	{} yüklenemedi: {}
+{} could not be opened: {}	{} açılamadı: {}
+{} could not be uploaded to the card: {}	{} karta yüklenemedi: {}
+{} could not be written: {}	{} yazılamadı: {}
+{} direction	{} yön
+{} driver enable	{} sürücü enable
+{} files	{} dosya
+{} h {} min	{} sa {} dk
+{} has control	Kontrol {} cihazında
+{} hit the end of its travel, the motor is losing steps	{} yolun sonuna dayandı, motor adım kaçırıyor
+{} is cutting right now. If you take control, the cut stops and the torch goes out.	{} şu anda kesiyor. Kontrolü alırsanız kesim durur ve torç söner.
+{} is moving the machine or uploading to it. Removing it stops that, with the torch off. To go ahead type remove {} again.	{} şu an makineyi hareket ettiriyor ya da karta dosya yüklüyor. Atılırsa bu iş torç kapalı durur. Yine de atmak için yeniden remove {} yazın.
+{} is open in another program. Close that program and try again.	{} başka bir programda açık. O programı kapatıp yeniden deneyin.
+{} limit switch	{} limit switch
+{} lines in the file could not be read, so the part would be cut wrong. Export the file again from the drawing program.	Dosyadaki {} satır okunamadı, parça yanlış kesilir. Dosyayı çizim programından yeniden kaydedin.
+{} min {} s	{} dk {} sn
+{} mm is at or past the end of the cut	{} mm kesimin sonunda ya da ötesinde
+{} mm of marking path will be skipped (no marking head).	{} mm markalama yolu atlanacak (markalama kafası yok).
+{} mm/min	{} mm/dk
+{} must be a number above 0, not {}	{} 0'dan büyük bir sayı olmalı, {} olamaz
+{} not found. The cable may be unplugged, plug it in and search again.	{} bulunamadı. Kablo çıkmış olabilir, takıp yeniden arayın.
+{} parts	{} parça
+{} parts dropped	{} parça düştü
+{} read from the card, shown in the preview	{} karttan okundu, önizlemede
+{} s	{} sn
+{} sheets	{} sac
+{} step	{} adım
+{} took control	Kontrolü {} aldı
+{} uploaded to the card	{} karta yüklendi
+{} {} mm applied	{} {} mm uygulandı
+{}%	%{}
+{}, this name cannot be run	{}, bu ad çalıştırılamaz
+{}. Allow file access on Android or put the file in the Downloads folder.	{}. Android'de dosyalara erişim izni verin ya da dosyayı İndirilenler klasörüne koyun.
+{}: the graphics driver crashed	{}: çizim sürücüsü çöktü
+{}: {} cut{}.	{}: {} kesildi{}.
+~{} (cut {}, rapid {}, pierce {})	~{} (kesim {}, boşta {}, delme {})
