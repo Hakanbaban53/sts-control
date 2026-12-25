@@ -160,6 +160,7 @@ fn a_slow_card_gets_the_whole_file_and_half_a_file_does_not_lock_the_board() {
     let mut pc = connect(&d);
     d.wait("connected", &mut [&mut pc], |c, _| ready(c[0]) && c[0].sd_ready());
     d.t.set_speed(0.2);
+    d.timeout_s = 40; // a few seconds here, more than twice that on a small CI machine
     pc.sd_upload("A.NC", file.as_bytes(), false).unwrap();
     d.wait("written", &mut [&mut pc], |c, _| c[0].upload.as_ref().is_some_and(|u| u.stage == UploadStage::Done));
     d.t.set_speed(1.0);
