@@ -714,7 +714,6 @@ The main board was frozen and restarted by itself. The position was reset: set t
 The network card on this computer: connects to the board over USB and shares it over the network (for testing)	Ağ kartının bilgisayardaki eşi: karta USB'den bağlanır, uygulamalara ağdan açar (deneme için)
 The network card restarted the main Pico	Ağ kartı ana Pico'yu yeniden başlattı
 The network card stopped: {}	Ağ kartı durdu: {}
-The network card went silent	Ağ kartı sustu
 The new version did not start, the old one was restored.	Yeni sürüm açılmadı, eskisine dönüldü.
 The new version does not start on this computer. The one that is open goes on working.	Yeni sürüm bu bilgisayarda açılmıyor. Açık olan çalışmaya devam ediyor.
 The new version is signed with another key than this one, so Android refuses it. Remove the app once and install the new one by hand; its settings are lost with it.	Yeni sürüm bundan farklı bir anahtarla imzalı, Android kabul etmez. Uygulamayı bir kez kaldırıp yenisini elle kurun; ayarları da silinir.

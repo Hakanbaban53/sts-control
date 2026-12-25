@@ -207,7 +207,6 @@ impl Bench {
     /// Removes the network card (as if it froze: its wire goes silent).
     pub fn set_net_cable(&mut self) {
         self.net = None;
-        self.d.event(Severity::Warning, t!("The network card went silent"));
     }
     /// Pairing button of the network card.
     pub fn pair(&mut self) {

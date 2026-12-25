@@ -60,7 +60,6 @@ pub struct Upload {
     tries: u32,
     sent_at: f64,
     can_seen: bool,
-    pub total_bytes: usize,
     /// Cut the file from the SD card when the upload ends.
     pub run_after: bool,
     /// Total path of the `run_after` job (mm).
@@ -172,7 +171,6 @@ impl Controller {
             tries: 0,
             sent_at: self.now,
             can_seen: false,
-            total_bytes: data.len(),
             run_after,
             total_mm: 0.0,
         });

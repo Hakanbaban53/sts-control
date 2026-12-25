@@ -30,7 +30,6 @@ impl Chip {
 #[derive(Clone, Debug, PartialEq)]
 pub struct Uf2Info {
     pub chip: Chip,
-    pub blocks: usize,
     /// Space the firmware takes in flash (bytes).
     pub payload: usize,
     /// grblHAL board name (if it is in the file), e.g. "Steel's Plazma ST-S (STS17)".
@@ -74,7 +73,7 @@ pub fn inspect(bytes: &[u8]) -> Result<Uf2Info, String> {
         String::from_utf8_lossy(rest.split(|&b| b == 0 || b == b'"').next().unwrap_or_default()).into_owned()
     });
     let board = names.max_by_key(String::len);
-    Ok(Uf2Info { chip, blocks: bytes.len() / 512, payload, board })
+    Ok(Uf2Info { chip, payload, board })
 }
 
 #[cfg(test)]
@@ -98,7 +97,6 @@ mod tests {
         f.extend(block(FAMILY_RP2350_ARM_S, FLAG_FAMILY));
         let info = inspect(&f).unwrap();
         assert_eq!(info.chip, Chip::Rp2350);
-        assert_eq!(info.blocks, 2);
         assert_eq!(inspect(&block(FAMILY_RP2040, FLAG_FAMILY)).unwrap().chip, Chip::Rp2040);
         // The board name may be split over two blocks
         let (mut a, mut b) = (block(FAMILY_RP2350_ARM_S, FLAG_FAMILY), block(FAMILY_RP2350_ARM_S, FLAG_FAMILY));

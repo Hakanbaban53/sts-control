@@ -9,7 +9,7 @@
 //! - [`Plate`]: aligning a tilted plate from 2 points (lower edge) or 4 corners.
 //! - [`check`]: checks dimensions, speed, limits and plate before cutting.
 
-use crate::export::{ExportOptions, MarkMode};
+use crate::export::{ExportOptions, after_ignition, pierce_time};
 use crate::grbl::positive;
 use crate::program::{Bounds, Kind, Op, P, Program, arc_at, arc_points};
 use crate::t;
@@ -109,7 +109,7 @@ pub(crate) fn burns(kind: Kind, marks: bool) -> bool {
 }
 
 impl CutIndex {
-    /// `marks`: if markings are cut with the torch (MarkMode::Cut) marking paths count too.
+    /// `marks`: if markings are cut with the torch marking paths count too.
     pub fn new(prog: &Program, marks: bool) -> Self {
         let mut ix = CutIndex::default();
         let mut pos = P::default();
@@ -343,23 +343,25 @@ pub fn box_corners(b: Bounds, margin: f64) -> [P; 4] {
 
 /// G-code that goes round the given corners with the torch off and returns to job zero. With an aligned plate the corners
 /// are given turned, and the frame is traced tilted too.
-pub fn frame(corners: &[P], feed: f64) -> Vec<String> {
+pub fn frame(corners: &[P; 4], feed: f64) -> Vec<String> {
     let f = crate::export::num;
-    let mut out: Vec<String> = vec!["(STS17 | frame)".into(), "G21 G90 G17 G94".into(), "M5".into()];
-    let Some(first) = corners.first() else { return out };
-    out.push(format!("G0 X{} Y{}", f(first.x), f(first.y)));
-    for (i, c) in corners.iter().chain(std::iter::once(first)).skip(1).enumerate() {
-        out.push(if i == 0 { format!("G1 X{} Y{} F{}", f(c.x), f(c.y), f(feed)) } else { format!("G1 X{} Y{}", f(c.x), f(c.y)) });
-    }
-    out.push("G0 X0 Y0".into());
-    out
+    let [a, b, c, d] = corners.map(|p| format!("X{} Y{}", f(p.x), f(p.y)));
+    vec![
+        "(STS17 | frame)".into(),
+        "G21 G90 G17 G94".into(),
+        "M5".into(),
+        format!("G0 {a}"),
+        format!("G1 {b} F{}", f(feed)),
+        format!("G1 {c}"),
+        format!("G1 {d}"),
+        format!("G1 {a}"),
+        "G0 X0 Y0".into(),
+    ]
 }
 
 /// Path length of [`frame`] (for the progress bar).
-pub fn frame_length(corners: &[P]) -> f64 {
-    let Some(first) = corners.first() else { return 0.0 };
-    let around: f64 = corners.iter().zip(corners.iter().cycle().skip(1)).map(|(a, b)| a.dist(*b)).sum();
-    2.0 * first.dist(P::default()) + around
+pub fn frame_length(&[a, b, c, d]: &[P; 4]) -> f64 {
+    2.0 * a.dist(P::default()) + a.dist(b) + b.dist(c) + c.dist(d) + d.dist(a)
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -420,7 +422,7 @@ pub fn check(part: &Program, plate: Option<&Plate>, opt: &ExportOptions, mi: &Ma
     }
     check_place(prog, plate.is_some(), mi, &mut add);
     check_speed(prog, opt, mi, &mut add);
-    if st.mark_mm > 0.0 && opt.mark == MarkMode::Skip {
+    if st.mark_mm > 0.0 && !opt.cut_marks {
         add(Level::Info, t!("{} mm of marking path will be skipped (no marking head).", mm(st.mark_mm)));
     }
     let burn = if opt.dry_run { 0.0 } else { longest_burn(prog, opt) };
@@ -489,14 +491,12 @@ pub struct CutValues {
 impl CutValues {
     /// Nothing if the torch never burns.
     pub fn new(prog: &Program, opt: &ExportOptions) -> Option<Self> {
-        let marks = opt.mark == MarkMode::Cut;
         let widen = |r: &mut Option<[f64; 2]>, v: f64| *r = Some(r.map_or([v; 2], |[a, b]| [a.min(v), b.max(v)]));
         let (mut pierce, mut speed) = (None, None);
         for (i, op) in prog.ops.iter().enumerate() {
             match op {
-                Op::TorchOn => widen(&mut pierce, crate::export::pierce_time(prog, i, opt.pierce_s)),
-                Op::MarkOn if marks => widen(&mut pierce, crate::export::pierce_time(prog, i, opt.pierce_s)),
-                Op::Line { feed, kind, .. } | Op::Arc { feed, kind, .. } if *kind == Kind::Cut || (marks && *kind == Kind::Mark) => {
+                _ if op.lights(opt.cut_marks) => widen(&mut pierce, pierce_time(prog, i, opt.pierce_s)),
+                Op::Line { feed, kind, .. } | Op::Arc { feed, kind, .. } if burns(*kind, opt.cut_marks) => {
                     widen(&mut speed, feed.unwrap_or(opt.default_feed));
                 }
                 _ => {}
@@ -517,16 +517,15 @@ impl CutValues {
 
 /// Longest wait without motion while the torch burns (pierce, and G4s in the file).
 fn longest_burn(prog: &Program, opt: &ExportOptions) -> f64 {
-    let marks = opt.mark == MarkMode::Cut;
     let (mut torch, mut wait, mut longest) = (false, 0.0f64, 0.0f64);
     for (i, op) in prog.ops.iter().enumerate() {
         match op {
-            Op::TorchOn | Op::MarkOn if *op == Op::TorchOn || marks => {
+            _ if op.lights(opt.cut_marks) => {
                 torch = true;
-                wait = crate::export::pierce_time(prog, i, opt.pierce_s);
+                wait = pierce_time(prog, i, opt.pierce_s);
             }
             Op::TorchOff | Op::MarkOff => torch = false,
-            Op::Dwell(s) if torch && !crate::export::after_ignition(prog, i, marks) => wait += s,
+            Op::Dwell(s) if torch && !after_ignition(prog, i, opt.cut_marks) => wait += s,
             Op::Line { .. } | Op::Arc { .. } => wait = 0.0,
             _ => {}
         }

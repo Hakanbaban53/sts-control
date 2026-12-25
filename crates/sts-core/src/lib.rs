@@ -22,7 +22,7 @@ pub use machine::*;
 pub use work::*;
 
 pub use controller::Controller;
-pub use export::{ExportOptions, MarkMode};
+pub use export::ExportOptions;
 pub use lang::Lang;
 pub use load::load;
 pub use program::{Bounds, Format, Kind, Op, P, Path, Program, Stats};

@@ -7,11 +7,11 @@ use crate::job::{self, CutIndex, CutValues, Plate, Transform};
 use crate::journal::fnv64;
 use crate::rules::Act;
 use crate::shop::{CutRow, find_row};
-use crate::{ExportOptions, MarkMode, Stats, export, t};
+use crate::{ExportOptions, export, t};
 
 impl Desk {
     pub fn opts(&self) -> ExportOptions {
-        ExportOptions { pierce_s: self.set.pierce_s, default_feed: self.set.feed, mark: if self.set.mark_cut { MarkMode::Cut } else { MarkMode::Skip }, return_home: false, dry_run: false }
+        ExportOptions { pierce_s: self.set.pierce_s, default_feed: self.set.feed, cut_marks: self.set.mark_cut, return_home: false, dry_run: false }
     }
 
     /// Opens a cutting file. Something else (a drawing, a photo) is refused and the file that was open stays.
@@ -69,19 +69,7 @@ impl Desk {
             self.sd_match = None;
         }
         self.upload_is_current = false;
-        let Some(base) = &self.base else {
-            self.placed = None;
-            self.program = None;
-            self.paths.clear();
-            self.lines.clear();
-            self.issues.clear();
-            self.cut_ix = CutIndex::default();
-            self.stats = Stats::default();
-            self.values = None;
-            self.part_bounds = None;
-            self.bounds = None;
-            return;
-        };
+        let Some(base) = &self.base else { return };
         let placed = base.transformed(&self.part_t);
         let program = match self.active_plate() {
             Some(pl) => placed.transformed(&pl.transform()),
@@ -95,7 +83,6 @@ impl Desk {
         self.stats = program.stats();
         self.values = CutValues::new(&program, &opts);
         self.part_bounds = placed.bounds();
-        self.bounds = program.bounds();
         self.cut_ix = CutIndex::new(&program, self.set.mark_cut);
         self.placed = Some(placed);
         self.program = Some(program);

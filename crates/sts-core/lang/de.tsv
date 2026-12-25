@@ -714,7 +714,6 @@ The main board was frozen and restarted by itself. The position was reset: set t
 The network card on this computer: connects to the board over USB and shares it over the network (for testing)	Die Netzwerkkarte auf diesem Computer: verbindet sich per USB mit der Platine und gibt sie im Netzwerk frei (zum Testen)
 The network card restarted the main Pico	Die Netzwerkkarte hat den Haupt-Pico neu gestartet
 The network card stopped: {}	Die Netzwerkkarte hat angehalten: {}
-The network card went silent	Die Netzwerkkarte ist verstummt
 The new version did not start, the old one was restored.	Die neue Version startete nicht, die alte wurde wiederhergestellt.
 The new version does not start on this computer. The one that is open goes on working.	Die neue Version startet auf diesem Computer nicht. Die offene läuft weiter.
 The new version is signed with another key than this one, so Android refuses it. Remove the app once and install the new one by hand; its settings are lost with it.	Die neue Version ist mit einem anderen Schlüssel signiert als diese, deshalb lehnt Android sie ab. Entfernen Sie die App einmal und installieren Sie die neue von Hand; die Einstellungen gehen dabei verloren.

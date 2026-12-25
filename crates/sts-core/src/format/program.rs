@@ -72,6 +72,13 @@ pub enum Op {
     Dwell(f64),
 }
 
+impl Op {
+    /// Whether this fires the torch (`marks`: markings are cut with the torch, so they too start with their own pierce).
+    pub fn lights(&self, marks: bool) -> bool {
+        *self == Op::TorchOn || (marks && *self == Op::MarkOn)
+    }
+}
+
 /// Format of the file.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Format {
