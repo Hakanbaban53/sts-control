@@ -570,7 +570,15 @@ fn cargo(arg: &[&str]) -> bool {
 
 /// Scripts need bash; on Windows it comes with Git.
 fn script(path: &str, arg: &[&str]) -> bool {
-    exec(Command::new("bash").arg(path).args(arg))
+    exec(Command::new(bash()).arg(path).args(arg))
+}
+
+/// On Windows a bare "bash" is the one of WSL in System32, which is looked at before PATH: the one of Git is taken from PATH by hand.
+fn bash() -> PathBuf {
+    let wsl = |folder: &PathBuf| ["system32", "windowsapps"].iter().any(|w| folder.to_string_lossy().to_lowercase().contains(w));
+    let folders = std::env::var_os("PATH").unwrap_or_default();
+    let git = cfg!(windows).then(|| std::env::split_paths(&folders).filter(|f| !wsl(f)).map(|f| f.join("bash.exe")).find(|b| b.is_file())).flatten();
+    git.unwrap_or_else(|| "bash".into())
 }
 
 fn exec(c: &mut Command) -> bool {
