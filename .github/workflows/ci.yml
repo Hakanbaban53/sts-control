@@ -23,8 +23,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
-        with: { components: "clippy, rustfmt", targets: "wasm32-unknown-unknown, x86_64-pc-windows-gnu, aarch64-linux-android" }
+        with:
+          components: "clippy, rustfmt"
+          targets: "wasm32-unknown-unknown, x86_64-pc-windows-gnu, aarch64-linux-android"
       - uses: swatinem/rust-cache@v2
       # The virtual bench plays its sounds through ALSA; mingw compiles the C parts of the check for Windows
       - run: sudo apt-get update && sudo apt-get install -y libasound2-dev gcc-mingw-w64-x86-64
@@ -42,9 +46,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
       - uses: swatinem/rust-cache@v2
-        with: { workspaces: ". -> target\nfirmware/net-card -> ../.cache/net" }
+        with:
+          workspaces: ". -> target\nfirmware/net-card -> ../.cache/net"
       - run: cargo sts firmware net
       - uses: actions/upload-artifact@v7
         with:
@@ -56,6 +63,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib ninja-build
       - uses: actions/cache@v6
         with:
@@ -64,7 +73,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: swatinem/rust-cache@v2
       - uses: actions/setup-node@v7
-        with: { node-version: 22 }
+        with:
+          node-version: 22
       - run: cargo sts firmware
       - run: cargo sts firmware pico2-package
       - run: cargo sts firmware head

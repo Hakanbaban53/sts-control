@@ -59,8 +59,7 @@ Bunları **Settings > Secrets and variables > Actions** altına (depo geneline) 
 1. `Cargo.toml` içinde `[workspace.package]` altındaki `version` yükseltilir. Deneme sürümü için `0.3.0-beta.1` gibi yazılır; onu yalnızca
    "Deneme sürümleri de" seçeneğini açanlar görür.
 2. `CHANGELOG.md` içinde "Yayımlanmadı" başlığı `## v0.3.0` olur. O bölüm sürümün notu olarak GitHub'a gider ve uygulamada "Yenilikler" altında çıkar.
-3. İkisi `main`'e girince **Actions > Release > Run workflow**, "draft" kutusu işaretli gelir. Testler geçer, bütün paketler derlenir, imzalanır, bir taslak çıkar.
-   Kutunun işaretini kaldırırsanız yalnızca paketler derlenir; çalışmanın altından indirilip denenir, anahtar gerekmez.
+3. İkisi `main`'e girince **Actions > Release > Run workflow**. Testler geçer, bütün paketler derlenir, imzalanır, bir taslak çıkar.
 4. **Releases** altındaki taslağa bakın, bir paketi kurup deneyin, **Publish release**'e basın. Uygulamalar günde bir baktığı için bir gün içinde görür.
 
 Yayımlanan sürümün dosyaları sonradan değiştirilmez: imzalı liste onları tanımaz. Hatalı çıkan sürüm GitHub'da silinir ya da yeniden taslağa çevrilir,
