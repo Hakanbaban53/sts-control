@@ -361,6 +361,13 @@ mod tests {
             self.run(0.1, &mut [&mut c]);
             c
         }
+        /// The PC is in control, the phone watches.
+        fn pair() -> (Self, Controller, Controller) {
+            let mut r = Self::new();
+            let (mut pc, mut phone) = (r.join("PC"), r.join("Phone"));
+            r.run(1.0, &mut [&mut pc, &mut phone]);
+            (r, pc, phone)
+        }
         /// `secs` of virtual time; those in `cs` stay alive.
         fn run(&mut self, secs: f64, cs: &mut [&mut Controller]) {
             let end = self.now + secs;
@@ -418,10 +425,7 @@ mod tests {
 
     #[test]
     fn only_the_owner_sets_the_wifi() {
-        let mut r = Rig::new();
-        let mut pc = r.join("PC");
-        let mut phone = r.join("Phone");
-        r.run(0.5, &mut [&mut pc, &mut phone]);
+        let (mut r, mut pc, mut phone) = Rig::pair();
         phone.set_wifi("Neighbour".into(), "password12".into());
         r.run(0.3, &mut [&mut pc, &mut phone]);
         assert_eq!(pc.net().unwrap().ssid, "", "a watcher cannot change the network");
@@ -432,10 +436,7 @@ mod tests {
 
     #[test]
     fn streamed_job_needs_force_and_stops_with_torch_off() {
-        let mut r = Rig::new();
-        let mut pc = r.join("PC");
-        let mut phone = r.join("Phone");
-        r.run(1.0, &mut [&mut pc, &mut phone]);
+        let (mut r, mut pc, mut phone) = Rig::pair();
         pc.start_job("square", square(40), 0.0).unwrap();
         r.run(3.0, &mut [&mut pc, &mut phone]);
         assert!(phone.status.as_ref().unwrap().torch);
@@ -455,10 +456,7 @@ mod tests {
 
     #[test]
     fn watcher_can_always_stop() {
-        let mut r = Rig::new();
-        let mut pc = r.join("PC");
-        let mut phone = r.join("Phone");
-        r.run(1.0, &mut [&mut pc, &mut phone]);
+        let (mut r, mut pc, mut phone) = Rig::pair();
         pc.start_job("square", square(40), 0.0).unwrap();
         r.run(3.0, &mut [&mut pc, &mut phone]);
         assert!(phone.status.as_ref().unwrap().torch && !phone.in_control());
@@ -476,10 +474,7 @@ mod tests {
 
     #[test]
     fn vanished_owner_stops_the_streamed_job() {
-        let mut r = Rig::new();
-        let mut pc = r.join("PC");
-        let mut phone = r.join("Phone");
-        r.run(1.0, &mut [&mut pc, &mut phone]);
+        let (mut r, mut pc, mut phone) = Rig::pair();
         pc.start_job("square", square(40), 0.0).unwrap();
         r.run(3.0, &mut [&mut pc, &mut phone]);
         // The PC froze: the connection is open but silent
@@ -490,10 +485,7 @@ mod tests {
 
     #[test]
     fn upload_to_sd_works_and_cannot_be_taken_over() {
-        let mut r = Rig::new();
-        let mut pc = r.join("PC");
-        let mut phone = r.join("Phone");
-        r.run(1.0, &mut [&mut pc, &mut phone]);
+        let (mut r, mut pc, mut phone) = Rig::pair();
         pc.sd_upload("A.NC", &square(4000).join("\n").into_bytes(), true).unwrap();
         r.run(0.3, &mut [&mut pc, &mut phone]);
         assert!(pc.uploading());
@@ -560,10 +552,7 @@ mod tests {
     /// Removed at the machine, not from another device.
     #[test]
     fn a_removed_device_is_cut_off_and_its_job_stops() {
-        let mut r = Rig::new();
-        let mut pc = r.join("PC");
-        let mut phone = r.join("Phone");
-        r.run(1.0, &mut [&mut pc, &mut phone]);
+        let (mut r, mut pc, mut phone) = Rig::pair();
         let seen = |r: &Rig| r.host.paired().iter().map(|d| (d.name.clone(), d.connected, d.owner)).collect::<Vec<_>>();
         assert_eq!(seen(&r), [("PC".into(), true, true), ("Phone".into(), true, false)]);
         let [pc_id, phone_id] = [0, 1].map(|i| r.host.paired()[i].id);

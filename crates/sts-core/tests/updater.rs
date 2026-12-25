@@ -120,6 +120,15 @@ impl World {
         d
     }
 
+    /// Version 0.1.0 after it has looked and tried to download what it found.
+    fn loaded(&self) -> Desk {
+        let mut d = self.desk("0.1.0");
+        look(&mut d);
+        d.updater.load();
+        wait(&mut d);
+        d
+    }
+
     fn installed(&self) -> Vec<u8> {
         std::fs::read(&self.app).unwrap()
     }
@@ -230,19 +239,13 @@ fn what_is_not_signed_by_us_is_refused() {
     let longer = [program("0.2.0"), vec![b'#'; 200_000]].concat();
     for file in [bad, longer] {
         w.put(name, file);
-        let mut d = w.desk("0.1.0");
-        look(&mut d);
-        d.updater.load();
-        wait(&mut d);
+        let d = w.loaded();
         assert!(d.updater.step == Step::Rest && matches!(d.updater.fault, Some(Fault::Loud(_))));
         assert_eq!(std::fs::read_dir(w.dir.join("update")).unwrap().count(), 0, "it is not kept");
     }
     // Changed on this disk after the download
     w.put(name, program("0.2.0"));
-    let mut d = w.desk("0.1.0");
-    look(&mut d);
-    d.updater.load();
-    wait(&mut d);
+    let mut d = w.loaded();
     std::fs::write(w.dir.join("update/app-0.2.0.AppImage"), program("6.6.6")).unwrap();
     d.install_version();
     wait(&mut d);
@@ -254,26 +257,17 @@ fn what_is_not_signed_by_us_is_refused() {
 fn a_download_that_breaks_off_goes_on() {
     let w = World::new("cut", Web { cuts: Mutex::new(vec![50_000, 90_000, 70_000]), ..Default::default() });
     w.publish(&[("0.2.0", false, "0.2.0")]);
-    let mut d = w.desk("0.1.0");
-    look(&mut d);
-    d.updater.load();
-    wait(&mut d);
+    let d = w.loaded();
     assert_eq!((d.updater.step, w.web.ranges.load(SeqCst)), (Step::Ready, 3));
 
     // Nothing arrives any more: it is told, what is there stays, and the next try goes on from it
     std::fs::remove_dir_all(w.dir.join("update")).unwrap();
     *w.web.cuts.lock().unwrap() = vec![0, 100_000];
-    let mut d = w.desk("0.1.0");
-    look(&mut d);
-    d.updater.load();
-    wait(&mut d);
+    let d = w.loaded();
     assert!(d.updater.step == Step::Rest && matches!(d.updater.fault, Some(Fault::Quiet(_))));
     assert_eq!(w.dir.join("update/app-0.2.0.AppImage.part").metadata().unwrap().len(), 100_000);
     let before = w.web.ranges.load(SeqCst);
-    let mut d = w.desk("0.1.0"); // the app was closed meanwhile
-    look(&mut d);
-    d.updater.load();
-    wait(&mut d);
+    let d = w.loaded(); // the app was closed meanwhile
     assert_eq!((d.updater.step, w.web.ranges.load(SeqCst)), (Step::Ready, before + 1));
 }
 
@@ -281,11 +275,7 @@ fn a_download_that_breaks_off_goes_on() {
 fn a_server_that_cannot_go_on_starts_again() {
     let w = World::new("nofrom", Web { whole: true, cuts: Mutex::new(vec![100_000]), ..Default::default() });
     w.publish(&[("0.2.0", false, "0.2.0")]);
-    let mut d = w.desk("0.1.0");
-    look(&mut d);
-    d.updater.load();
-    wait(&mut d);
-    assert_eq!(d.updater.step, Step::Ready);
+    assert_eq!(w.loaded().updater.step, Step::Ready);
 }
 
 #[test]
@@ -356,10 +346,7 @@ fn nothing_is_installed_while_the_machine_works() {
 fn a_version_that_does_not_start_here_changes_nothing() {
     let w = World::new("broken", Web::default());
     w.publish(&[("0.2.0", false, "")]);
-    let mut d = w.desk("0.1.0");
-    look(&mut d);
-    d.updater.load();
-    wait(&mut d);
+    let mut d = w.loaded();
     d.install_version();
     wait(&mut d);
     assert!(!d.leaving() && d.updater.step == Step::Ready && d.updater.fault.is_some() && !d.facts().updating);

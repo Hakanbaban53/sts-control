@@ -171,36 +171,28 @@ fn an_unfinished_job_that_is_only_on_the_card_is_read_from_it() {
     demo.files.insert("/PART.NC".into(), b"(STS17 | part | G-code)\nG21 G90 G17 G94\nM5\nG0 X10 Y10\nM3 S1000\nG1 X110 F1500\nM5\nM30\n".to_vec());
     let (demo, broken) = (Rc::new(RefCell::new(demo)), Rc::new(Cell::new(false)));
     let link = || Box::new(Cable { demo: demo.clone(), broken: broken.clone() });
-    let mut now = 0.0;
-    let mut go = |d: &mut Desk, s: f64| {
-        for _ in 0..(s * 50.0).to_usize().unwrap() {
-            now += 0.02;
-            d.poll(now);
-            d.tick();
-        }
-    };
     let mut d = desk(Demo::new());
     d.connect(link());
-    go(&mut d, 2.0);
+    run(&mut d, 2.0);
     d.sd_cut("/PART.NC");
-    go(&mut d, 2.0);
+    run(&mut d, 2.0);
     let ask = d.confirm.take().unwrap();
     d.confirmed(ask);
-    go(&mut d, 2.0);
+    run(&mut d, 2.0);
     let journal = Journal::from_text(&d.running_job.as_ref().unwrap().journal.to_text()).unwrap();
     assert!(d.torch() && journal.cut_mm > 1.0);
 
     d = desk(Demo::new());
     d.pending = Some(journal.clone());
     d.connect(link());
-    go(&mut d, 1.0);
+    run(&mut d, 1.0);
     d.stop();
-    go(&mut d, 1.0);
+    run(&mut d, 1.0);
     d.ctl.as_mut().unwrap().unlock();
-    go(&mut d, 2.0);
+    run(&mut d, 2.0);
     assert!(d.program.is_none() && d.unfinished().is_some());
     d.continue_pending();
-    go(&mut d, 1.0);
+    run(&mut d, 1.0);
     let (at, stopped) = (d.resume.expect("read and ready to go on"), d.tool_pos().unwrap().x - 10.0);
     assert!((at - stopped).abs() < 6.0 && at > journal.cut_mm + 5.0, "{at} mm, stopped at {stopped}, closed at {}", journal.cut_mm);
 }
@@ -340,20 +332,12 @@ fn a_cut_from_the_card_that_went_on_without_us_is_not_an_unfinished_job() {
         d.load("part.nc", file);
         d.part_t.offset = P::new(40.0, 30.0);
         d.rebuild();
-        let mut now = 0.0;
-        let mut go = |d: &mut Desk, s: f64| {
-            for _ in 0..(s * 50.0).to_usize().unwrap() {
-                now += 0.02;
-                d.poll(now);
-                d.tick();
-            }
-        };
-        go(&mut d, 3.0);
+        run(&mut d, 3.0);
         d.start_job();
-        go(&mut d, 4.0);
+        run(&mut d, 4.0);
         assert!(d.torch() && d.ctl.as_ref().is_some_and(Controller::sd_running), "{what}");
         broken.set(true);
-        go(&mut d, away);
+        run(&mut d, away);
         assert!(d.lost_hint().contains("goes on without this device"), "{what}");
         broken.set(false);
         if reopened {
@@ -365,11 +349,11 @@ fn a_cut_from_the_card_that_went_on_without_us_is_not_an_unfinished_job() {
             d.pending = journal.map(|j| Journal { file: path.display().to_string(), ..j });
         }
         d.connect(link());
-        go(&mut d, 1.0);
+        run(&mut d, 1.0);
         if away < 5.0 {
             assert!(d.running_job.is_some() && d.pending.is_none(), "{what}: it goes on following the job");
             assert!(d.time_left().is_some_and(|s| s < d.est.unwrap().total_s), "{what}: it still knows how long");
-            go(&mut d, 20.0);
+            run(&mut d, 20.0);
             assert!(!d.running() && d.pending.is_none(), "{what}: finished");
             assert_eq!(d.sd_label(JOB_FILE), "part.nc", "{what}");
             let shown: f64 = d.trail.segments().iter().flat_map(|s| s.windows(2)).map(|w| w[0].dist(w[1])).sum();
@@ -378,7 +362,7 @@ fn a_cut_from_the_card_that_went_on_without_us_is_not_an_unfinished_job() {
             assert!(d.program.is_some() != reopened, "{what}: opened again only while it is being cut");
             assert!(d.unfinished().is_some() && d.finished_unseen(), "{what}: nobody saw the end, the user should look");
             d.ctl.as_mut().unwrap().send("G0 X0 Y0");
-            go(&mut d, 5.0);
+            run(&mut d, 5.0);
             assert!(!d.finished_unseen(), "{what}: the torch is somewhere else");
         }
     }
