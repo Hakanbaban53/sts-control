@@ -1,20 +1,18 @@
 name: CI
 
-# The tests, on every change. The installation packages and the release are in release.yml, which runs this file first.
+# The tests, on every change. The installation packages and the release are in release.yml.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
-  workflow_call:
 
 # A pull request from anyone runs its own code here: no secrets, nothing may be written
 permissions:
   contents: read
 
-# `github.workflow` is "Release" when release.yml calls this file, so a push does not get in the way of a release
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
