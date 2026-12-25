@@ -220,10 +220,10 @@ impl Controller {
         if let Some(h) = &s.head {
             s.torch = h.torch();
         }
-        let new_job = self.follow_sd(&s) || self.other_job(&s);
+        self.new_job |= self.follow_sd(&s) || self.other_job(&s);
         // Without the job zero the place on the sheet is not known yet; a board that never says it has none
         if s.wco.is_some() || self.status_count > RESTED {
-            self.track.push(Track { pos: s.wpos(), torch: s.torch, feed: s.feed, new_job });
+            self.track.push(Track { pos: s.wpos(), torch: s.torch, feed: s.feed, new_job: std::mem::take(&mut self.new_job) });
         }
         if s.state == State::Alarm && self.job_running() {
             self.abort_job(t!("The machine went into alarm").into());
