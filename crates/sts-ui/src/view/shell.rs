@@ -10,7 +10,6 @@ use sts_core::Take;
 use sts_core::controller::Tone as Mood;
 use sts_core::desk::{Ask, Confirm, Note, Question, file_name, from_card};
 use sts_core::estimate::{human, length, size_text};
-use sts_core::help::Help;
 use sts_core::job::{Issue, Level};
 use sts_core::rules::Act;
 use sts_core::settings::Theme;
@@ -532,7 +531,17 @@ impl StsApp {
                     self.desk.connect_open = false;
                 }
             } else if self.desk.ports.is_empty() {
-                w::note(ui, &pal, ic::USB, BLUE, Help::NoBoard.text());
+                w::note(
+                    ui,
+                    &pal,
+                    ic::USB,
+                    BLUE,
+                    if cfg!(target_os = "android") {
+                        t!("No board found. Plug it in with an OTG adapter; on some phones OTG is also turned on in the settings.")
+                    } else {
+                        t!("No board found. It appears here when plugged in. If not, try another cable, some only charge.")
+                    },
+                );
             } else {
                 let ports = self.desk.ports.clone();
                 let mut open = None;
@@ -558,7 +567,7 @@ impl StsApp {
         w::title_row(ui, &pal, ic::WIFI_HIGH, t!("Network"));
         if let Some(r) = self.desk.pair_why {
             if self.desk.for_the_button() {
-                w::note(ui, &pal, ic::LOCK_SIMPLE, YELLOW, Help::PairButton.text());
+                w::note(ui, &pal, ic::LOCK_SIMPLE, YELLOW, t!("Waiting for the pair button on the machine. This device connects by itself as soon as it is pressed."));
             } else {
                 w::note(ui, &pal, ic::LOCK_SIMPLE, YELLOW, sts_core::remote::refusal_text(r));
             }
@@ -589,7 +598,7 @@ impl StsApp {
                 self.desk.take_link(&link);
             }
         });
-        w::hint(ui, &pal, Help::Pairing.text());
+        w::hint(ui, &pal, t!("For the first connection press the pair button on the machine and enter the code from the label within 2 minutes."));
         if self.desk.for_the_button() {
             if Btn::new(t!("Cancel")).icon(ic::X).size(ui.available_width(), 44.0).show(ui, &pal).clicked() {
                 self.desk.stop_calling();
@@ -635,7 +644,7 @@ impl StsApp {
                 w::note(ui, &pal, ic::WARNING, YELLOW, &t!("{}. Allow file access on Android or put the file in the Downloads folder.", e));
             }
             if !self.desk.files.allowed {
-                w::note(ui, &pal, ic::WARNING, YELLOW, Help::NoFileAccess.text());
+                w::note(ui, &pal, ic::WARNING, YELLOW, t!("The phone shows this app only folders, not the files in them. Allow access to all files on the page that opens, then come back."));
                 ask = Btn::new(t!("Allow file access")).icon(ic::FOLDER_OPEN).tone(Tone::Primary).size(ui.available_width(), 44.0).show(ui, &pal).clicked();
             }
             w::list(ui, |ui| {
@@ -651,7 +660,7 @@ impl StsApp {
                 }
             });
             if self.desk.files.entries.is_empty() && self.desk.files.error.is_none() && self.desk.files.allowed {
-                w::empty(ui, &pal, ic::FOLDER_OPEN, t!("No cutting files"), Help::NoFiles.text());
+                w::empty(ui, &pal, ic::FOLDER_OPEN, t!("No cutting files"), t!("No MPG, CAM, NC or G-code files in this folder."));
             }
         });
         if close {
