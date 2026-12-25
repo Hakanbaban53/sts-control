@@ -232,9 +232,10 @@ impl Updater {
                         news
                     }
                     Err(f) => {
-                        let tell = self.asked || matches!(f, Fault::Loud(_));
-                        self.fault = tell.then(|| f.clone());
-                        tell.then(|| News::Failed(f.text().into()))
+                        if !self.asked && matches!(f, Fault::Quiet(_)) {
+                            return None;
+                        }
+                        self.failed(f)
                     }
                 }
             }
@@ -266,10 +267,10 @@ impl Updater {
     }
 
     fn failed(&mut self, f: Fault) -> Option<News> {
-        let text = f.text().to_string();
-        // Empty: the user cancelled
-        self.fault = (!text.is_empty()).then_some(f);
-        (!text.is_empty()).then_some(News::Failed(text))
+        if f.text().is_empty() {
+            return None; // the user cancelled
+        }
+        Some(News::Failed(self.fault.insert(f).text().into()))
     }
 }
 
