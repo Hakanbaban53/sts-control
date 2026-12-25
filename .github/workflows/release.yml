@@ -158,20 +158,20 @@ jobs:
       - name: Sign the APKs with the key every version has to have
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
           umask 077
           base64 -d <<< "$ANDROID_KEYSTORE_BASE64" > "$RUNNER_TEMP/android.p12"
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           for apk in out/*.apk; do
-            "$tools/apksigner" sign --ks "$RUNNER_TEMP/android.p12" --ks-pass env:ANDROID_KEYSTORE_PASSWORD "$apk"
+            "$tools/apksigner" sign --ks "$RUNNER_TEMP/android.p12" --ks-pass env:SIGNING_PASSWORD "$apk"
             "$tools/apksigner" verify --print-certs "$apk"
           done
           rm -f out/*.idsig "$RUNNER_TEMP/android.p12"
       - name: Sign the list that the app trusts
         env:
           STS_APP_KEY: ${{ secrets.STS_APP_KEY }}
-          STS_PASSWORD: ${{ secrets.STS_APP_KEY_PASSWORD }}
+          STS_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
           umask 077
           printf '%s\n' "$STS_APP_KEY" > "$RUNNER_TEMP/app.pem"

@@ -1,12 +1,15 @@
 # Sürüm yayımlama ve anahtarlar
 
 Uygulama kendini GitHub'daki sürümlerden günceller. Bir sürüm üç adımdır: `Cargo.toml`'da sürümü yükselt, GitHub'da **Release** işini
-çalıştır, çıkan taslağı yayımla. Bir kereye mahsus iki anahtar ve dört gizli değer gerekir; hepsi bu sayfada.
+çalıştır, çıkan taslağı yayımla. Bir kereye mahsus iki anahtar, ikisi için tek parola ve üç gizli değer gerekir; hepsi bu sayfada.
 
 ## Bir kez: iki anahtar
 
 Anahtarları kendi bilgisayarınızda üretin. **`.pem` ve `.p12` dosyaları ile parolaları depoya, sohbete ya da e-postaya konmaz.** İkisinin de bir
 yedeğini bilgisayardan ayrı bir yerde (USB bellek, parola yöneticisi) saklayın; GitHub'a konan gizli değer oradan geri okunamaz.
+
+İkisinin **parolası aynı** olsun (en az 8 karakter): GitHub'a tek parola konur. Anahtarların kendisi aynı olamaz: Android, uygulamanın listesini
+imzalayan anahtar türünü (Ed25519) kabul etmez.
 
 ### 1. Uygulama anahtarı
 
@@ -40,14 +43,13 @@ Depoda **Settings > Environments > New environment**, adı `release`. (Ücretsiz
 
 - **Deployment branches and tags:** "Selected branches and tags", yalnızca `main`.
 - **Required reviewers:** isteğe bağlı. Kendinizi seçerseniz imzalamadan önce GitHub size sorar.
-- **Environment secrets:** aşağıdaki dördü.
+- **Environment secrets:** aşağıdaki üçü.
 
 | Ad | İçine ne konur |
 |---|---|
 | `STS_APP_KEY` | `app.pem` dosyasının bütün metni, `-----BEGIN` ve `-----END` satırlarıyla |
-| `STS_APP_KEY_PASSWORD` | `app.pem` üretilirken yazılan parola |
 | `ANDROID_KEYSTORE_BASE64` | `android.p12.txt` dosyasının içindeki tek satır |
-| `ANDROID_KEYSTORE_PASSWORD` | `android.p12` üretilirken yazılan parola |
+| `SIGNING_PASSWORD` | iki anahtarı üretirken yazılan ortak parola |
 
 Bunları **Settings > Secrets and variables > Actions** altına (depo geneline) koymayın: oradakileri her dalın çalışması okuyabilir. Sonra
 `android.p12.txt` dosyasını silin.
@@ -84,7 +86,7 @@ Windows'un "bilgisayarınızı korudu" uyarısı çıkar: Windows'un tanıdığ�
 - **Uygulama anahtarını değiştirme:** `keys.txt` içinde birden çok `app` satırı olabilir. Yeni anahtarın satırı eskisinin altına eklenir, eskisiyle
   imzalanmış bir sürüm çıkarılır. Herkes onu kurduktan sonra GitHub'daki değerler yenisiyle değiştirilir ve eski satır silinir.
 - **Kaybolduysa:** eski anahtar olmadan kurulu uygulamalar yenisini kabul etmez, herkes yeni paketi bir kez elle kurar.
-- **Çalındıysa:** GitHub'daki dört değer silinir, bilinmeyen sürüm varsa kaldırılır, yeni anahtarlı paket elle dağıtılır.
+- **Çalındıysa:** GitHub'daki üç değer silinir, bilinmeyen sürüm varsa kaldırılır, yeni anahtarlı paket elle dağıtılır.
 - **Android anahtarı** değişirse uygulama kaldırılıp yeniden kurulur.
 
 ## Yayımlamadan deneme
