@@ -41,9 +41,9 @@ fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let a: Vec<&str> = a.iter().map(String::as_str).filter(|s| *s != "--").collect();
     match a.as_slice() {
-        ["dev", "bench" | "tezgah", "only", e @ ..] => watch(build_bench, &[("sts-bench", e)]),
-        ["dev", "bench" | "tezgah", "inside", e @ ..] => watch(|| build_fast() && cargo(&["build", "-p", "sts-sim", "--example", "inside"]), &[("examples/inside", &[&["--bench"][..], e].concat())]),
-        ["dev", "bench" | "tezgah", e @ ..] => watch(build_bench, &[("sts-bench", e), ("sts-ui", &["--bench"])]),
+        ["dev", "bench", "only", e @ ..] => watch(build_bench, &[("sts-bench", e)]),
+        ["dev", "bench", "inside", e @ ..] => watch(|| build_fast() && cargo(&["build", "-p", "sts-sim", "--example", "inside"]), &[("examples/inside", &[&["--bench"][..], e].concat())]),
+        ["dev", "bench", e @ ..] => watch(build_bench, &[("sts-bench", e), ("sts-ui", &["--bench"])]),
         ["dev", "web", e @ ..] => watch(|| web() && cargo(&["build", "-p", "sts-cli"]), &[("sts", &[&["net-card", "--demo", "--web", "packaging/web/dist"][..], e].concat())]),
         ["dev", e @ ..] => watch(|| cargo(&["build", "-p", "sts-ui"]), &[("sts-ui", e)]),
         ["test"] => finish(test()),

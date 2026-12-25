@@ -7,7 +7,7 @@
 //!   sts convert part.mpg --point 100,50 --point 900,92   turns the path to match a tilted plate
 //!   sts net-card --demo --web DIR       the browser interface on this computer
 //!
-//! Help and output are in the language of the screen (`--lang`). The commands also answer to their old Turkish names (`sts bilgi`).
+//! Help and output are in the language of the screen (`--lang`).
 
 mod devices;
 mod package;
@@ -100,13 +100,13 @@ impl Opts {
 
 #[derive(Subcommand)]
 enum Cmd {
-    #[command(alias = "bilgi", about = t!("File format, size, cut length, number of pierces and estimated time"))]
+    #[command(about = t!("File format, size, cut length, number of pierces and estimated time"))]
     Info {
         file: PathBuf,
         #[command(flatten)]
         opts: Opts,
     },
-    #[command(alias = "donustur", about = t!("Writes the G-code to send to grblHAL (to the screen if no output is given)"))]
+    #[command(about = t!("Writes the G-code to send to grblHAL (to the screen if no output is given)"))]
     Convert {
         file: PathBuf,
         #[arg(short, long, help = t!("File to write"))]
@@ -114,14 +114,14 @@ enum Cmd {
         #[command(flatten)]
         opts: Opts,
     },
-    #[command(alias = "plaka", about = t!("Works out the angle and size of a tilted plate from points taken with the torch"))]
+    #[command(about = t!("Works out the angle and size of a tilted plate from points taken with the torch"))]
     Plate {
         #[arg(value_parser = parse_point, num_args = 2..=4, required = true, allow_hyphen_values = true, help = t!("\"x,y\" points: lower left, lower right, optionally upper right and upper left"))]
         points: Vec<P>,
     },
-    #[command(alias = "portlar", about = t!("Lists the connected serial ports"))]
+    #[command(about = t!("Lists the connected serial ports"))]
     Ports,
-    #[command(alias = "ag-karti", about = t!("The network card on this computer: connects to the board over USB and shares it over the network (for testing)"))]
+    #[command(about = t!("The network card on this computer: connects to the board over USB and shares it over the network (for testing)"))]
     NetCard {
         #[arg(short, long, conflicts_with_all = ["demo", "tcp"], help = t!("Serial port (e.g. /dev/ttyACM0, COM3); the connected Pico if omitted"))]
         port: Option<String>,
@@ -136,7 +136,7 @@ enum Cmd {
         #[arg(long, help = t!("Keys that check the update signature; the built-in ones if omitted"))]
         keys: Option<PathBuf>,
     },
-    #[command(alias = "paket", about = t!("Build, sign and inspect an update package"))]
+    #[command(about = t!("Build, sign and inspect an update package"))]
     Package {
         #[command(subcommand)]
         work: package::Work,
