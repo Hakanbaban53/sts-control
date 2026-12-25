@@ -29,7 +29,6 @@ use job::InFlight;
 use std::collections::VecDeque;
 use std::io;
 use sts_gate::torch::Torch;
-use transport::Closed;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Dir {
@@ -67,6 +66,8 @@ pub struct Track {
     pub new_job: bool,
 }
 
+/// Its default is one that is connected to nothing.
+#[derive(Default)]
 pub struct Controller {
     transport: Box<dyn Transport>,
     rx: Vec<u8>,
@@ -164,57 +165,13 @@ impl Controller {
     pub fn new(transport: Box<dyn Transport>) -> Self {
         let mut c = Self {
             transport,
-            rx: Vec::new(),
-            inflight: VecDeque::new(),
-            manual: VecDeque::new(),
             rx_capacity: 128, // updated from Bf in the first status report
             last_status_req: f64::NEG_INFINITY,
-            now: 0.0,
-            status: None,
-            status_count: 0,
-            track: Vec::new(),
-            idle: 0,
-            rested: false,
-            sd_before: None,
-            torch: Torch::default(),
-            wco: None,
-            job: None,
-            alarm: None,
-            last_error: None,
-            firmware: None,
-            board: None,
-            parts: None,
-            head_fault: None,
-            was_frozen: false,
-            defaults_loaded: false,
-            log: VecDeque::new(),
-            link_error: None,
-            broken: false,
-            pins: Vec::new(),
-            settings: Default::default(),
-            feed_ov: None,
             status_interval: 0.1,
-            hold_jog: None,
-            probed: false,
-            sd_capable: false,
-            upload: None,
-            sd_job: None,
-            sd_files: None,
-            sd_collect: None,
-            sd_error: None,
-            sd_dump: None,
-            sd_text: None,
-            last_rx: None,
             last_poll: f64::NEG_INFINITY,
             last_hold_call: f64::NEG_INFINITY,
             last_jog: f64::NEG_INFINITY,
-            wait: false,
-            reset_when_stopped: None,
-            error_count: 0,
-            unlock_after_reset: false,
-            had_control: false,
-            recorder: None,
-            reported: None,
+            ..Self::default()
         };
         c.had_control = c.in_control();
         c.note(t!("Connected: {}", c.transport.name()));
@@ -259,7 +216,7 @@ impl Controller {
 
     /// Lets go of a broken connection; what is known of the machine stays on screen.
     pub fn hang_up(&mut self) {
-        self.transport = Box::new(Closed);
+        self.transport = Default::default();
     }
 
     fn lost(&mut self, e: &io::Error) {

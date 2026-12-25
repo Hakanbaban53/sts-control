@@ -86,6 +86,12 @@ pub(crate) fn write_all(w: &mut impl io::Write, mut data: &[u8]) -> io::Result<(
     Ok(())
 }
 
+impl Default for Box<dyn Transport> {
+    fn default() -> Self {
+        Box::new(Closed)
+    }
+}
+
 /// A connection that was let go.
 pub(super) struct Closed;
 
