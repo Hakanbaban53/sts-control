@@ -7,14 +7,14 @@
 //!
 //! Passwords, pairing codes, keys and the PIN must never get here: `tests/applog.rs` looks for them.
 
-use crate::t;
+use crate::{held, t};
 use chrono::{DateTime, Local};
 use log::{Level, Log, Metadata, Record};
 use std::collections::VecDeque;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering::Relaxed};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
-use std::sync::{Mutex, OnceLock, PoisonError};
+use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
 /// The file starts anew at this size; the one before it is kept, so there are at most twice as many bytes.
@@ -67,7 +67,7 @@ impl Log for AppLog {
 
 fn put(text: String) {
     let Some(out) = OUT.get() else {
-        let mut page = PAGE.lock().unwrap_or_else(PoisonError::into_inner);
+        let mut page = held(&PAGE);
         if page.len() >= PAGE_LINES {
             page.pop_front();
         }
@@ -78,7 +78,7 @@ fn put(text: String) {
         return;
     }
     WAITING.fetch_add(1, Relaxed);
-    let _ = out.lock().unwrap_or_else(PoisonError::into_inner).send(Msg::Line(Local::now(), text));
+    let _ = held(out).send(Msg::Line(Local::now(), text));
 }
 
 /// The number is the process: two windows may be open together and write to the same file.
@@ -120,7 +120,7 @@ pub fn close() {
 pub fn flush() {
     if let Some(out) = OUT.get() {
         let (tx, rx) = channel();
-        let _ = out.lock().unwrap_or_else(PoisonError::into_inner).send(Msg::Flush(tx));
+        let _ = held(out).send(Msg::Flush(tx));
         let _ = rx.recv_timeout(Duration::from_secs(2));
     }
 }
@@ -139,7 +139,7 @@ pub fn text() -> String {
     flush();
     match file() {
         Some(f) => [older(&f), f].iter().filter_map(|f| std::fs::read(f).ok()).map(|b| String::from_utf8_lossy(&b).into_owned()).collect(),
-        None => PAGE.lock().unwrap_or_else(PoisonError::into_inner).iter().map(String::as_str).collect(),
+        None => held(&PAGE).iter().map(String::as_str).collect(),
     }
 }
 
@@ -150,12 +150,12 @@ pub fn copy_name() -> String {
 
 /// Puts the lines of an earlier visit in front (browser: what a crashed page left behind).
 pub fn recall(text: &str) {
-    PAGE.lock().unwrap_or_else(PoisonError::into_inner).extend(text.split_inclusive('\n').map(String::from));
+    held(&PAGE).extend(text.split_inclusive('\n').map(String::from));
 }
 
 /// What the log is for and where it is, or why it cannot be written.
 pub fn note() -> String {
-    if let Some(e) = TROUBLE.lock().unwrap_or_else(PoisonError::into_inner).as_ref() {
+    if let Some(e) = held(&TROUBLE).as_ref() {
         return t!("The log cannot be written: {}", e);
     }
     let what = t!("Conversation with the board, errors and crashes, to find out why something went wrong");
@@ -230,7 +230,7 @@ impl File {
         }
         let r = self.write(text);
         self.missing = if r.is_ok() { 0 } else { self.missing + text.lines().count() };
-        *TROUBLE.lock().unwrap_or_else(PoisonError::into_inner) = r.err().map(|e| e.to_string());
+        *held(&TROUBLE) = r.err().map(|e| e.to_string());
     }
 
     /// Adds a line to `text`. The same line over and over (a library that warns in every frame) is only counted.

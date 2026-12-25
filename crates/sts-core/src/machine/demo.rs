@@ -10,6 +10,7 @@ use num_traits::ToPrimitive;
 use std::collections::VecDeque;
 use std::io;
 
+const GREETING: &str = "GrblHAL 1.1f ['$' or '$HELP' for help] (virtual machine)";
 const QUEUE: usize = 16;
 const RAPID: f64 = crate::estimate::MAX_RATE;
 
@@ -154,7 +155,7 @@ impl Demo {
             gcode_error: None,
             slots: Slots::default(),
         };
-        d.say("GrblHAL 1.1f ['$' or '$HELP' for help] (virtual machine)");
+        d.say(GREETING);
         d
     }
 
@@ -166,7 +167,7 @@ impl Demo {
         self.pending.clear();
         self.state = St::Idle;
         if !self.slots.mute() {
-            self.say("GrblHAL 1.1f ['$' or '$HELP' for help] (virtual machine)");
+            self.say(GREETING);
         }
     }
 
@@ -614,7 +615,7 @@ impl Transport for Demo {
                     self.gcode_error = None;
                     self.estop_latched = self.estop;
                     self.state = if moving || self.estop || self.state == St::Alarm { St::Alarm } else { St::Idle };
-                    self.say("GrblHAL 1.1f ['$' or '$HELP' for help] (virtual machine)");
+                    self.say(GREETING);
                     if moving {
                         self.say("ALARM:3");
                     }

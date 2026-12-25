@@ -22,7 +22,7 @@ use std::path::PathBuf;
 use std::process::Command;
 use std::sync::atomic::Ordering::Relaxed;
 use std::sync::mpsc::{Receiver, TryRecvError, channel};
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Mutex};
 
 /// Marks the process that `sts-ui` opens to try the other way of drawing. A new version starts from the beginning.
 pub const SECOND_RENDERER: &str = "STS_SECOND_RENDERER";
@@ -254,7 +254,7 @@ impl Updater {
             Done::Installed(Ok(after)) => {
                 self.step = Step::Leaving;
                 if let After::Reopen(exe) = after {
-                    *REOPEN.lock().unwrap_or_else(PoisonError::into_inner) = Some(exe);
+                    *crate::held(&REOPEN) = Some(exe);
                 }
                 None
             }
@@ -281,7 +281,7 @@ static REOPEN: Mutex<Option<PathBuf>> = Mutex::new(None);
 
 /// Called last in `main`: opens the new version if one was installed, with what this one was started with.
 pub fn reopen() {
-    if let Some(exe) = REOPEN.lock().unwrap_or_else(PoisonError::into_inner).take() {
+    if let Some(exe) = crate::held(&REOPEN).take() {
         let opened = Command::new(&exe).args(args()).env_remove(SECOND_RENDERER).spawn();
         if let Err(e) = opened {
             log::error!("{} could not be opened: {e}", exe.display());

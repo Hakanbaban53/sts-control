@@ -20,8 +20,9 @@ impl Firmware {
     }
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub enum Step {
+    #[default]
     Idle,
     /// Waiting for the board to show up as a USB drive.
     WaitingDrive {
@@ -33,14 +34,9 @@ pub enum Step {
     Failed(String),
 }
 
+#[derive(Default)]
 pub struct Flasher {
     pub step: Step,
-}
-
-impl Default for Flasher {
-    fn default() -> Self {
-        Self { step: Step::Idle }
-    }
 }
 
 const TIMEOUT: Duration = Duration::from_secs(30);
