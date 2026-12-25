@@ -267,7 +267,7 @@ pub fn setting_groups() -> [(&'static str, &'static [u32]); 4] {
 
 /// Steps per mm that make the axis go as far as it was told, from a move measured with a ruler.
 pub fn calibrated(steps: f64, told: f64, measured: f64) -> Option<f64> {
-    (told > 0.0 && (0.1..=10.0).contains(&(told / measured))).then(|| steps * told / measured)
+    (told > 0.0 && (0.1..=10.0).contains(&(told / measured))).then_some(steps * told / measured)
 }
 
 /// Job of a pin in plain words, from the name grblHAL gives it in `$PINS`. None: a pin of the unused Z axis.
