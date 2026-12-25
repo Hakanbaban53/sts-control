@@ -10,7 +10,7 @@ use egui::vec2;
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
 use sts_core::settings::Settings;
-use sts_core::updater::{Fault, How, Newer, Source};
+use sts_core::updater::{Fault, How, Newer, Source, Version};
 use sts_core::{Lang, t};
 use sts_ui::app::StsApp;
 
@@ -59,7 +59,7 @@ fn every_language_fits_and_is_complete() {
                             a.desk.files.cd("/storage/emulated/0/Download".into());
                         }
                         "new version" => {
-                            let version = sts_core::updater::ours();
+                            let version: Version = "9.0.0-beta.1".parse().unwrap();
                             a.desk.set.look_for_versions = false; // nothing goes over the network here
                             a.desk.watch_versions(Some(Source { url: "http://127.0.0.1:9".into(), keys: vec![], version: version.clone() }), Some(How::Deb));
                             let why = t!("This version has no package for this device ({}).", "deb-x64");
