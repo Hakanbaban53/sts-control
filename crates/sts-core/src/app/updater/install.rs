@@ -93,17 +93,6 @@ impl How {
         None
     }
 
-    /// The program that installs a Linux package and its options. apt and pacman also fetch what a new version needs more. rpm 6 refuses a package that is not signed the rpm way; ours is
-    /// checked with our own signed list before.
-    fn tool(&self) -> Option<(&'static str, &'static [&'static str])> {
-        match self {
-            How::Deb => Some(("/usr/bin/apt-get", &["install", "-y"])),
-            How::Rpm => Some(("/usr/bin/rpm", &["-U", "--nosignature"])),
-            How::Arch => Some(("/usr/bin/pacman", &["-U", "--noconfirm"])),
-            _ => None,
-        }
-    }
-
     /// Why this copy cannot be replaced.
     pub fn blocked(&self) -> Option<String> {
         match self {
@@ -133,27 +122,32 @@ pub fn install(how: &How, file: &Path, version: &str) -> Result<After, String> {
             Ok(After::Reopen(image.clone()))
         }
         How::Setup | How::Msi => super::windows::install(file).map(|()| After::End),
-        How::Deb | How::Rpm | How::Arch => {
-            let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-            let (tool, options) = how.tool().ok_or("no installer")?;
-            let by_hand =
-                || t!("No window for the password could be opened. The checked package can be installed in a terminal: {}", format!("sudo {tool} {} '{}'", options.join(" "), file.display()));
-            // The password is asked for by the system, this app never sees it
-            let out = Command::new("/usr/bin/pkexec").arg(tool).args(options).arg(file).stdin(std::process::Stdio::null()).output().map_err(|_| by_hand())?;
-            match out.status.code() {
-                Some(0) => {}
-                Some(126) => return Err(t!("The password was not given, nothing was changed.").into()),
-                Some(127) => return Err(by_hand()),
-                _ => {
-                    let why = String::from_utf8_lossy(&out.stderr);
-                    log::warn!("{tool}: {why}");
-                    return Err(t!("The package could not be installed: {}", why.trim().lines().last().unwrap_or_default().trim()));
-                }
-            }
-            opens(&exe, version)?;
-            Ok(After::Reopen(exe))
+        // apt and pacman also fetch what a new version needs more
+        How::Deb => by_system(file, version, "/usr/bin/apt-get", &["install", "-y"]),
+        // rpm 6 refuses a package that is not signed the rpm way; ours was checked with our own signed list
+        How::Rpm => by_system(file, version, "/usr/bin/rpm", &["-U", "--nosignature"]),
+        How::Arch => by_system(file, version, "/usr/bin/pacman", &["-U", "--noconfirm"]),
+    }
+}
+
+/// The package manager of the system installs it, as administrator.
+fn by_system(file: &Path, version: &str, tool: &str, options: &[&str]) -> Result<After, String> {
+    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+    let by_hand = || t!("No window for the password could be opened. The checked package can be installed in a terminal: {}", format!("sudo {tool} {} '{}'", options.join(" "), file.display()));
+    // The password is asked for by the system, this app never sees it
+    let out = Command::new("/usr/bin/pkexec").arg(tool).args(options).arg(file).stdin(std::process::Stdio::null()).output().map_err(|_| by_hand())?;
+    match out.status.code() {
+        Some(0) => {}
+        Some(126) => return Err(t!("The password was not given, nothing was changed.").into()),
+        Some(127) => return Err(by_hand()),
+        _ => {
+            let why = String::from_utf8_lossy(&out.stderr);
+            log::warn!("{tool}: {why}");
+            return Err(t!("The package could not be installed: {}", why.trim().lines().last().unwrap_or_default().trim()));
         }
     }
+    opens(&exe, version)?;
+    Ok(After::Reopen(exe))
 }
 
 /// Nothing is touched before the new image has shown that it starts on this computer.
