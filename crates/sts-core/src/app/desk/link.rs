@@ -135,15 +135,10 @@ impl Desk {
     /// Looks at the ports and at a board in upload mode.
     pub fn scan_ports(&mut self) {
         self.ports = list_ports();
-        {
-            self.boot_drive = crate::flash::find_drive().is_some();
-            self.bench_here = self.connect_open && (Tcp::bundled_bench().is_some() || Tcp::bench_open());
-        }
-        if self.auto.skip.as_ref().is_some_and(|s| !self.ports.iter().any(|p| p.path == *s)) {
-            self.auto.skip = None; // the cable was pulled out
-        }
-        if self.auto.asked.as_ref().is_some_and(|s| !self.ports.iter().any(|p| p.path == *s)) {
-            self.auto.asked = None;
+        self.boot_drive = crate::flash::find_drive().is_some();
+        self.bench_here = self.connect_open && (Tcp::bundled_bench().is_some() || Tcp::bench_open());
+        for port in [&mut self.auto.skip, &mut self.auto.asked] {
+            port.take_if(|s| !self.ports.iter().any(|p| p.path == *s)); // the cable was pulled out
         }
     }
 

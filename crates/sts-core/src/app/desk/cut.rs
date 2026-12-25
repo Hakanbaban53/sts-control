@@ -101,7 +101,7 @@ impl Desk {
 
     /// The job on screen started, from `from` mm along its path.
     pub(super) fn started(&mut self, name: &str, from: f64, sd: bool) {
-        self.trail.go_on(self.program.as_ref().map(|p| (p, &self.cut_ix)), from);
+        self.trail.go_on(&self.cut_ix, from);
         self.job_name = name.into();
         // What the machine was told to cut, and with which values
         log::info!(target: "app", "job: {name} from {from:.1} mm, file {:?}, dry run {}, placement {:?}, plate {:?}", self.source.as_ref().map(|s| (file_name(&s.0), s.1)), self.dry_run, self.part_t, self.active_plate());

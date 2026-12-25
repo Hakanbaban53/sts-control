@@ -2,7 +2,7 @@
 
 use crate::controller::Track;
 use crate::job::CutIndex;
-use crate::program::{P, Program};
+use crate::program::P;
 use num_traits::ToPrimitive;
 
 /// Each time the torch fires is a separate piece.
@@ -26,11 +26,11 @@ impl Trail {
         self.segs.is_empty()
     }
     pub fn clear(&mut self) {
-        self.go_on(None, 0.0);
+        *self = Self::default();
     }
     /// A job that goes on from `d` mm: what was cut before is shown as cut.
-    pub fn go_on(&mut self, job: Option<(&Program, &CutIndex)>, d: f64) {
-        self.segs = job.map(|(prog, ix)| ix.first(prog, d)).unwrap_or_default();
+    pub fn go_on(&mut self, ix: &CutIndex, d: f64) {
+        self.segs = ix.first(d);
         self.pause();
         self.adrift = false;
     }
@@ -50,13 +50,13 @@ impl Trail {
         self.segs.iter_mut().flatten().for_each(|p| *p = *p + by);
     }
 
-    /// Position from a status report. `job`: the job on screen; the way between two reports is filled in from its path. Without it they
+    /// Position from a status report. `ix`: the job on screen; the way between two reports is filled in from its path. Without one (empty) they
     /// are joined by a straight line, but only if they are so close in time that the line is about where the torch went.
-    pub fn add(&mut self, t: &Track, job: Option<(&Program, &CutIndex)>) {
+    pub fn add(&mut self, t: &Track, ix: &CutIndex) {
         let (p, torch) = (t.pos, t.torch);
         let mut last = self.segs.last().and_then(|s| s.last()).copied().filter(|_| self.was_on);
-        let (way, over) = match (last, job) {
-            (Some(from), Some((prog, ix))) if !torch || from.dist(p) > 0.2 => between(ix, prog, from, p, torch),
+        let (way, over) = match last {
+            Some(from) if !torch || from.dist(p) > 0.2 => between(ix, from, p, torch),
             _ => (Vec::new(), false),
         };
         let feed = t.feed.max(std::mem::replace(&mut self.feed, t.feed));
@@ -70,7 +70,7 @@ impl Trail {
         if torch {
             if last.is_none() || over {
                 let before = self.out_at.take();
-                self.segs.push(job.filter(|_| last.is_none()).map(|(prog, ix)| beginning(ix, prog, before, p)).unwrap_or_default());
+                self.segs.push(if last.is_none() { beginning(ix, before, p) } else { Vec::new() });
             }
             if let Some(seg) = self.segs.last_mut() {
                 add_trail(seg, p);
@@ -88,7 +88,7 @@ impl Trail {
 
 /// The way the machine went between two status reports (0.1 s), and whether a contour ended on it. If both are on the cutting path
 /// the points in between are taken from the path, so small circles do not look angular and no contour ends short.
-fn between(ix: &CutIndex, prog: &Program, a: P, b: P, torch: bool) -> (Vec<P>, bool) {
+fn between(ix: &CutIndex, a: P, b: P, torch: bool) -> (Vec<P>, bool) {
     let none = (Vec::new(), false);
     let (Some((d0, e0)), Some((d1, e1))) = (ix.nearest(a), ix.nearest(b)) else { return none };
     if e0 > 0.3 {
@@ -102,12 +102,12 @@ fn between(ix: &CutIndex, prog: &Program, a: P, b: P, torch: bool) -> (Vec<P>, b
     }
     let n = (gap / 0.3).clamp(1.0, 60.0).to_usize().unwrap_or(1);
     let last = if over { n } else { n - 1 };
-    ((1..=last).filter_map(|i| ix.point_at(prog, d0 + (gap - 1e-6) * i as f64 / n as f64)).collect(), over)
+    ((1..=last).filter_map(|i| ix.point_at(d0 + (gap - 1e-6) * i as f64 / n as f64)).collect(), over)
 }
 
 /// With a short pierce the torch is already on its way in the first report: the way there from the start of the contour, or from where it
 /// went out on it (a pause).
-fn beginning(ix: &CutIndex, prog: &Program, before: Option<P>, p: P) -> Vec<P> {
+fn beginning(ix: &CutIndex, before: Option<P>, p: P) -> Vec<P> {
     let Some((d, _)) = ix.nearest(p).filter(|x| x.1 < 0.3) else { return Vec::new() };
     let start = ix.contour_starts().get(ix.contour_of(d)).copied().unwrap_or(d);
     let start = before.and_then(|b| ix.nearest(b)).filter(|x| x.1 < 0.3 && x.0 <= d).map_or(start, |x| x.0.max(start));
@@ -115,7 +115,7 @@ fn beginning(ix: &CutIndex, prog: &Program, before: Option<P>, p: P) -> Vec<P> {
         return Vec::new();
     }
     let n = ((d - start) / 0.3).ceil().to_usize().unwrap_or(0);
-    (0..n).filter_map(|i| ix.point_at(prog, start + (d - start) * i as f64 / n as f64)).collect()
+    (0..n).filter_map(|i| ix.point_at(start + (d - start) * i as f64 / n as f64)).collect()
 }
 
 /// Usual time between two reports, with some to spare.
@@ -172,10 +172,10 @@ mod tests {
         let p = crate::load("t.gcode", b"M3\nG3 X0 Y0 I-4 J0 F1000\nM5\n");
         let ix = CutIndex::new(&p, false);
         let on = |a: f64| P::new(4.0 * a.cos() - 4.0, 4.0 * a.sin());
-        let (q, over) = between(&ix, &p, on(0.5), on(1.0), true);
+        let (q, over) = between(&ix, on(0.5), on(1.0), true);
         assert!(!over);
         assert!(q.len() >= 4 && q.iter().all(|p| (p.dist(P::new(-4.0, 0.0)) - 4.0).abs() < 0.01), "{q:?}");
-        assert!(between(&ix, &p, P::new(50.0, 0.0), P::new(52.0, 0.0), true).0.is_empty(), "no points are made up away from the path");
+        assert!(between(&ix, P::new(50.0, 0.0), P::new(52.0, 0.0), true).0.is_empty(), "no points are made up away from the path");
     }
 
     /// The last bit of a contour falls between two reports; two parts may also be so close that the torch is never seen off.
@@ -186,12 +186,12 @@ mod tests {
         let ends = |t: &Trail| t.segments().iter().map(|s| (s[0].x, s[s.len() - 1].x)).collect::<Vec<_>>();
         let mut t = Trail::default();
         for (x, y, torch) in [(10.0, 0.0, true), (54.0, 0.0, true), (62.0, 0.0, true), (96.0, 0.0, true), (90.0, 5.0, false)] {
-            t.add(&at(P::new(x, y), torch), Some((&p, &ix)));
+            t.add(&at(P::new(x, y), torch), &ix);
         }
         assert!(ends(&t).iter().zip([(10.0, 60.0), (62.0, 100.0)]).all(|(a, b)| (a.0 - b.0).abs() < 0.01 && (a.1 - b.1).abs() < 0.3), "{:?}", ends(&t));
         let mut t = Trail::default();
         for (x, torch) in [(10.0, true), (50.0, true), (52.0, false)] {
-            t.add(&at(P::new(x, 0.0), torch), Some((&p, &ix)));
+            t.add(&at(P::new(x, 0.0), torch), &ix);
         }
         assert_eq!(ends(&t), [(10.0, 50.0)], "stopped on the contour: nothing is made up");
     }
@@ -203,7 +203,7 @@ mod tests {
         for (x, start) in [(10.0, 10.0), (14.0, 10.0), (40.0, 40.0)] {
             let mut t = Trail::default();
             for x in [x, 50.0] {
-                t.add(&at(P::new(x, 0.0), true), Some((&p, &ix)));
+                t.add(&at(P::new(x, 0.0), true), &ix);
             }
             assert_eq!((t.segments().len(), t.segments()[0][0].x), (1, start));
         }
@@ -212,6 +212,7 @@ mod tests {
     /// Without the file: corners are where the lines meet, a round stays round, and over a hole in the reports nothing is drawn.
     #[test]
     fn without_the_job_the_corners_are_worked_out_and_holes_stay_open() {
+        let none = CutIndex::default();
         let square = |d: f64| match d {
             ..100.0 => P::new(d, 0.0),
             ..200.0 => P::new(100.0, d - 100.0),
@@ -220,17 +221,17 @@ mod tests {
         };
         for step in [3.7, 5.0, 7.3] {
             let mut t = Trail::default();
-            (0..).map(|i| f64::from(i) * step).take_while(|d| *d < 400.0).for_each(|d| t.add(&at(square(d), true), None));
-            t.add(&Track { feed: 0.0, ..at(P::default(), false) }, None);
+            (0..).map(|i| f64::from(i) * step).take_while(|d| *d < 400.0).for_each(|d| t.add(&at(square(d), true), &none));
+            t.add(&Track { feed: 0.0, ..at(P::default(), false) }, &none);
             let want = [P::default(), P::new(100.0, 0.0), P::new(100.0, 100.0), P::new(0.0, 100.0), P::default()];
             let got = &t.segments()[0];
             assert!(got.len() == 5 && got.iter().zip(want).all(|(a, b)| a.dist(b) < 0.01), "{step}: {got:?}");
         }
         let mut t = Trail::default();
-        (0..60).for_each(|i| t.add(&at(P::new(25.0 * (f64::from(i) / 5.0).cos(), 25.0 * (f64::from(i) / 5.0).sin()), true), None));
+        (0..60).for_each(|i| t.add(&at(P::new(25.0 * (f64::from(i) / 5.0).cos(), 25.0 * (f64::from(i) / 5.0).sin()), true), &none));
         assert!(t.segments()[0].iter().all(|p| (p.x.hypot(p.y) - 25.0).abs() < 0.01), "a round has no corners");
         t.clear();
-        [0.0, 5.0, 60.0, 65.0].iter().for_each(|x| t.add(&at(P::new(*x, 0.0), true), None));
+        [0.0, 5.0, 60.0, 65.0].iter().for_each(|x| t.add(&at(P::new(*x, 0.0), true), &none));
         assert_eq!(t.segments().iter().map(|s| s[0].x).collect::<Vec<_>>(), [0.0, 60.0]);
     }
 

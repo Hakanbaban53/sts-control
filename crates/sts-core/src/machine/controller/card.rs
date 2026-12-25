@@ -163,17 +163,8 @@ impl Controller {
         self.sd_job = None; // do not mix up the previous finished job with the new one
         self.sd_error = None;
         self.send("$FM");
-        self.upload = Some(Upload {
-            name: name.into(),
-            packets: crate::ymodem::packets(name, data),
-            next: 0,
-            stage: UploadStage::Mount,
-            tries: 0,
-            sent_at: self.now,
-            can_seen: false,
-            run_after,
-            total_mm: 0.0,
-        });
+        self.upload =
+            Some(Upload { name: name.into(), packets: crate::ymodem::packets(name, data), next: 0, stage: UploadStage::Mount, tries: 0, sent_at: self.now, can_seen: false, run_after, total_mm: 0.0 });
         Ok(())
     }
 

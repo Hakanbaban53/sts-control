@@ -85,7 +85,9 @@ impl Program {
 
 #[derive(Clone, Debug)]
 struct Seg {
+    /// Where it is in the program.
     op: usize,
+    motion: Op,
     start: P,
     kind: Kind,
     /// Cutting distance at the start of this piece (mm).
@@ -93,6 +95,18 @@ struct Seg {
     len: f64,
     /// Flattened points for searching.
     pts: Vec<P>,
+}
+
+impl Seg {
+    /// The point `along` mm after the start (exact for arcs, without flattening).
+    fn at(&self, along: f64) -> P {
+        let t = along / self.len;
+        match self.motion {
+            Op::Arc { to, center, cw, .. } => arc_at(self.start, to, center, cw, t),
+            Op::Line { to, .. } => self.start.lerp(to, t),
+            _ => self.start,
+        }
+    }
 }
 
 /// Distance along the motions during which the torch burns (cutting; marking too if wanted), end to end.
@@ -129,7 +143,7 @@ impl CutIndex {
                     ix.starts.push(ix.total);
                     new_contour = false;
                 }
-                ix.segs.push(Seg { op: i, start: pos, kind, d0: ix.total, len, pts });
+                ix.segs.push(Seg { op: i, motion: op.clone(), start: pos, kind, d0: ix.total, len, pts });
                 ix.total += len;
             }
             pos = to;
@@ -182,13 +196,13 @@ impl CutIndex {
     }
 
     /// The point at `d` mm on the cutting path.
-    pub fn point_at(&self, prog: &Program, d: f64) -> Option<P> {
+    pub fn point_at(&self, d: f64) -> Option<P> {
         let s = self.seg_at(d)?;
-        Some(split_point(&prog.ops[s.op], s.start, (d - s.d0).clamp(0.0, s.len), s.len))
+        Some(s.at((d - s.d0).clamp(0.0, s.len)))
     }
 
     /// The first `d` mm of the cutting path, one line for each contour.
-    pub fn first(&self, prog: &Program, d: f64) -> Vec<Vec<P>> {
+    pub fn first(&self, d: f64) -> Vec<Vec<P>> {
         let mut out: Vec<Vec<P>> = Vec::new();
         for s in self.segs.iter().take_while(|s| s.d0 < d - 1e-6) {
             if self.starts.binary_search_by(|x| x.total_cmp(&s.d0)).is_ok() {
@@ -203,7 +217,7 @@ impl CutIndex {
                 }
             }
             if s.d0 + s.len > d + 1e-6 {
-                line.push(split_point(&prog.ops[s.op], s.start, d - s.d0, s.len));
+                line.push(s.at(d - s.d0));
             }
         }
         out
@@ -250,16 +264,6 @@ impl CutIndex {
 /// The machine stays this close to the path it is given; status reports are rounded, arcs flattened.
 const ON_PATH_MM: f64 = 0.2;
 
-/// The point `along` mm after the start of the motion (exact for arcs, without flattening).
-fn split_point(op: &Op, start: P, along: f64, len: f64) -> P {
-    let t = if len > 0.0 { along / len } else { 0.0 };
-    match *op {
-        Op::Line { to, .. } => start.lerp(to, t),
-        Op::Arc { to, center, cw, .. } => arc_at(start, to, center, cw, t),
-        _ => start,
-    }
-}
-
 // ---------------------------------------------------------------------------------------------
 // Resuming where it stopped
 
@@ -281,7 +285,7 @@ pub fn resume(prog: &Program, d: f64, approach: Approach, marks: bool) -> Option
     }
     let seg = ix.seg_at(d.max(0.0))?.clone();
     let along = (d.max(0.0) - seg.d0).clamp(0.0, seg.len);
-    let split = split_point(&prog.ops[seg.op], seg.start, along, seg.len);
+    let split = seg.at(along);
 
     // Pierce command of this contour, and the position at that moment
     let mut pos = P::default();
@@ -310,7 +314,11 @@ pub fn resume(prog: &Program, d: f64, approach: Approach, marks: bool) -> Option
                 }
             }
             if along > 1e-9 {
-                ops.push(with_end(&prog.ops[seg.op], split));
+                let mut part = seg.motion.clone();
+                if let Op::Line { to, .. } | Op::Arc { to, .. } = &mut part {
+                    *to = split;
+                }
+                ops.push(part);
             }
         }
         _ => ops.push(Op::Line { to: split, kind: Kind::Rapid, feed: None }),
@@ -318,18 +326,10 @@ pub fn resume(prog: &Program, d: f64, approach: Approach, marks: bool) -> Option
     ops.push(on);
     ops.extend(pierce_wait);
     if along < seg.len - 1e-9 {
-        ops.push(prog.ops[seg.op].clone()); // same end, new start: the arc centre stays the same
+        ops.push(seg.motion); // same end, new start: the arc centre stays the same
     }
     ops.extend(prog.ops[seg.op + 1..].iter().cloned());
     Some(out)
-}
-
-fn with_end(op: &Op, end: P) -> Op {
-    let mut o = op.clone();
-    if let Op::Line { to, .. } | Op::Arc { to, .. } = &mut o {
-        *to = end;
-    }
-    o
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -346,17 +346,7 @@ pub fn box_corners(b: Bounds, margin: f64) -> [P; 4] {
 pub fn frame(corners: &[P; 4], feed: f64) -> Vec<String> {
     let f = crate::export::num;
     let [a, b, c, d] = corners.map(|p| format!("X{} Y{}", f(p.x), f(p.y)));
-    vec![
-        "(STS17 | frame)".into(),
-        "G21 G90 G17 G94".into(),
-        "M5".into(),
-        format!("G0 {a}"),
-        format!("G1 {b} F{}", f(feed)),
-        format!("G1 {c}"),
-        format!("G1 {d}"),
-        format!("G1 {a}"),
-        "G0 X0 Y0".into(),
-    ]
+    vec!["(STS17 | frame)".into(), "G21 G90 G17 G94".into(), "M5".into(), format!("G0 {a}"), format!("G1 {b} F{}", f(feed)), format!("G1 {c}"), format!("G1 {d}"), format!("G1 {a}"), "G0 X0 Y0".into()]
 }
 
 /// Path length of [`frame`] (for the progress bar).
@@ -704,10 +694,10 @@ mod tests {
         assert_eq!(ix.contour_starts(), &[0.0, 40.0]);
         assert_eq!(ix.contour_of(39.0), 0);
         assert_eq!(ix.contour_of(41.0), 1);
-        let q = ix.point_at(&p, 15.0).unwrap();
+        let q = ix.point_at(15.0).unwrap();
         assert!(q.dist(P::new(15.0, 10.0)) < 1e-9, "{q:?}");
         // The circle starts at (35,5), centre (35,10); a quarter turn CCW → (40,10)
-        let q = ix.point_at(&p, 40.0 + circle / 4.0).unwrap();
+        let q = ix.point_at(40.0 + circle / 4.0).unwrap();
         assert!(q.dist(P::new(40.0, 10.0)) < 1e-6, "{q:?}");
         let (d, e) = ix.nearest(P::new(16.0, 12.0)).unwrap();
         assert!((d - 17.0).abs() < 1e-9 && (e - 1.0).abs() < 1e-9, "{d} {e}");

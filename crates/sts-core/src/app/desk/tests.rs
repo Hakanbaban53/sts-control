@@ -201,7 +201,7 @@ fn an_unfinished_job_that_is_only_on_the_card_is_read_from_it() {
     assert!(d.program.is_none() && d.unfinished().is_some());
     d.continue_pending();
     go(&mut d, 1.0);
-    let (at, stopped) = (d.resume.expect("read and ready to go on").d, d.tool_pos().unwrap().x - 10.0);
+    let (at, stopped) = (d.resume.expect("read and ready to go on"), d.tool_pos().unwrap().x - 10.0);
     assert!((at - stopped).abs() < 6.0 && at > journal.cut_mm + 5.0, "{at} mm, stopped at {stopped}, closed at {}", journal.cut_mm);
 }
 
@@ -284,7 +284,7 @@ fn resuming_after_stop_goes_by_the_journal_not_by_where_the_torch_is_now() {
     run(&mut d, 3.0);
     assert!(d.nearest_cut().unwrap() < 100.0, "the torch is next to the first contour now");
     d.continue_pending();
-    let at = d.resume.expect("the dialog opens").d;
+    let at = d.resume.expect("the dialog opens");
     assert!((100.0..130.0).contains(&at), "it should go on in the second contour: {at}");
 }
 
@@ -709,13 +709,13 @@ fn an_unfinished_job_goes_on_with_the_marking_it_was_cut_with() {
     let mut d = desk(Demo::new());
     d.load("marked.mpg", file);
     let was = Journal { hash: fnv64(file), cut_mm: 30.0, marks: Some(d.set.mark_cut), ..Default::default() };
-    let place = d.cut_ix.point_at(d.program.as_ref().unwrap(), 30.0);
+    let place = d.cut_ix.point_at(30.0);
     d.pending = Some(was);
     d.set.mark_cut = !d.set.mark_cut;
     d.rebuild();
     d.continue_pending();
-    let at = d.resume.unwrap().d;
-    assert_eq!(d.cut_ix.point_at(d.program.as_ref().unwrap(), at), place);
+    let at = d.resume.unwrap();
+    assert_eq!(d.cut_ix.point_at(at), place);
 }
 
 /// STOP while the rest of a job is still being written to the card: nothing was cut, and where the job stopped earlier must not be lost.
@@ -766,7 +766,7 @@ fn what_the_board_cut_after_the_cable_came_out_counts_as_cut() {
         d.go_to(P::new(300.0, 10.0));
         run(&mut d, 10.0);
         d.continue_pending();
-        assert_eq!(d.resume.map(|r| r.d), Some(at));
+        assert_eq!(d.resume, Some(at));
     }
 }
 

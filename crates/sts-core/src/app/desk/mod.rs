@@ -17,7 +17,7 @@ pub use ask::{Ask, Confirm, Question, checklist, from_card};
 pub use away::Banner;
 pub use link::{AutoLink, Dial, Link, PortItem, list_ports};
 pub use notes::Note;
-pub use resume::{ResumeUi, Running, journal_path};
+pub use resume::{Running, journal_path};
 
 use crate::backup::Change;
 use crate::controller::{JobState, Tone};
@@ -159,7 +159,7 @@ pub struct Desk {
 
     pub connect_open: bool,
     pub confirm_start: bool,
-    pub resume: Option<ResumeUi>,
+    pub resume: Option<f64>,
     pub confirm: Option<Confirm>,
     /// The other device is sending the job line by line: asking whether to take control.
     pub take_ask: bool,
@@ -230,7 +230,7 @@ impl Desk {
                 if t.new_job {
                     self.trail.clear();
                 }
-                self.trail.add(t, self.program.as_ref().map(|p| (p, &self.cut_ix)));
+                self.trail.add(t, &self.cut_ix);
             }
         }
         self.update_journal();

@@ -7,7 +7,7 @@ use crate::theme::*;
 use crate::widgets::{self as w, Btn, Field, H_SM, Item, Stand, Tile, Tone, ic};
 use egui::{Align, Align2, FontId, Frame, Layout, Margin, RichText, Sense, Stroke, Ui, Vec2, pos2, vec2};
 use sts_core::controller::{Controller, Dir, JobState, SdFile, UploadStage};
-use sts_core::desk::{Confirm, Desk, ResumeUi, file_name};
+use sts_core::desk::{Confirm, Desk, file_name};
 use sts_core::estimate::{coord, human, length, size_text};
 use sts_core::grbl::{State, alarm_text};
 use sts_core::job::Plate;
@@ -221,7 +221,7 @@ impl StsApp {
             }
             if ui.add_enabled(self.desk.program.is_some() && self.desk.can(Act::Plan), egui::Button::new(t!("{}  Resume from the nearest cut point", ic::PLAY))).clicked() {
                 if let Some((d, _)) = self.desk.cut_ix.nearest(p) {
-                    self.desk.resume = Some(ResumeUi { d });
+                    self.desk.resume = Some(d);
                 }
                 ui.close();
             }
@@ -1262,7 +1262,7 @@ pub fn scene<'a>(desk: &'a Desk, pal: &'a Palette, compact: bool, mini: bool) ->
         // The sheet lies on the table whatever is open: drawn even when the alignment is not applied (a file from the card)
         plate: desk.plate.as_ref(),
         plate_pts: &desk.plate_pts,
-        resume: desk.resume.and_then(|r| desk.program.as_ref().and_then(|p| desk.cut_ix.point_at(p, r.d))),
+        resume: desk.resume.and_then(|d| desk.cut_ix.point_at(d)),
         compact,
         mini,
     }
