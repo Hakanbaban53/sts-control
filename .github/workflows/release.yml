@@ -96,6 +96,10 @@ jobs:
       - uses: swatinem/rust-cache@v2
         with:
           key: "${{ matrix.name }}"
+      # Not in every Windows image; it lands where `cargo sts package` looks
+      - name: NSIS (Windows setup programs)
+        if: runner.os == 'Windows'
+        run: choco install nsis -y --no-progress
       - run: cargo sts package
       - name: Do they install and start (Linux)
         if: runner.os == 'Linux'
