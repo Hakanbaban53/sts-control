@@ -1,7 +1,7 @@
 //! Approximate job time. Each motion is computed with a trapezoidal speed profile that starts and ends at rest
 //! (grblHAL does not stop completely at corners, so the real time is a little shorter).
 
-use crate::export::{ExportOptions, MarkMode, after_ignition, pierce_time};
+use crate::export::{ExportOptions, after_ignition, pierce_time};
 use crate::grbl::positive;
 use crate::program::{Kind, Op, P, Program, arc_length};
 use crate::t;
@@ -52,7 +52,6 @@ fn move_time(len: f64, rate_mm_min: f64, accel: f64) -> f64 {
 pub fn estimate(prog: &Program, opt: &ExportOptions, lim: &Limits) -> Estimate {
     let mut e = Estimate::default();
     let mut pos = P::default();
-    let marks = opt.mark == MarkMode::Cut;
     for (i, op) in prog.ops.iter().enumerate() {
         let (len, kind, feed) = match *op {
             Op::Line { to, kind, feed } => {
@@ -65,11 +64,11 @@ pub fn estimate(prog: &Program, opt: &ExportOptions, lim: &Limits) -> Estimate {
                 pos = to;
                 (l, kind, feed)
             }
-            Op::TorchOn | Op::MarkOn if *op == Op::TorchOn || marks => {
+            _ if op.lights(opt.cut_marks) => {
                 e.pierce_s += pierce_time(prog, i, opt.pierce_s);
                 continue;
             }
-            Op::Dwell(_) if after_ignition(prog, i, marks) => continue,
+            Op::Dwell(_) if after_ignition(prog, i, opt.cut_marks) => continue,
             Op::Dwell(s) => {
                 e.pierce_s += s;
                 continue;
@@ -78,7 +77,7 @@ pub fn estimate(prog: &Program, opt: &ExportOptions, lim: &Limits) -> Estimate {
         };
         match kind {
             Kind::Rapid => e.rapid_s += move_time(len, lim.max_rate, lim.accel),
-            Kind::Mark if opt.mark == MarkMode::Skip => {}
+            Kind::Mark if !opt.cut_marks => {}
             _ => e.cut_s += move_time(len, feed.unwrap_or(opt.default_feed).min(lim.max_rate), lim.accel),
         }
     }

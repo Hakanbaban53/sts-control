@@ -67,11 +67,9 @@ impl Desk {
 
     /// The check found an error: nothing is cut, whichever way it was started.
     pub(super) fn unfit(&mut self) -> bool {
-        let why = self.issues.iter().find(|i| i.level == Level::Error).map(|i| i.text.clone());
-        if let Some(text) = why.clone() {
-            self.fail(text);
-        }
-        why.is_some()
+        let Some(why) = self.issues.iter().find(|i| i.level == Level::Error).map(|i| i.text.clone()) else { return false };
+        self.fail(why);
+        true
     }
 
     pub fn start_job(&mut self) {
@@ -162,28 +160,17 @@ impl Desk {
     }
 
     pub fn run_frame(&mut self) {
-        let Some(placed) = &self.placed else { return };
-        let Some(b) = placed.bounds() else { return };
+        let Some(b) = self.part_bounds else { return };
         let corners = job::box_corners(b, self.set.frame_margin);
         let corners = match self.active_plate() {
             Some(pl) => corners.map(|c| pl.transform().apply(c)),
             None => corners,
         };
         let lines = job::frame(&corners, self.set.jog_feed);
-        self.send_job(t!("Frame"), lines, job::frame_length(&corners));
-    }
-
-    fn send_job(&mut self, name: &str, lines: Vec<String>, total: f64) -> bool {
-        let Some(c) = self.ctl.as_mut() else { return false };
-        match c.start_job(name, lines, total) {
-            Ok(()) => {
-                self.trail.clear();
-                true
-            }
-            Err(e) => {
-                self.fail(e);
-                false
-            }
+        let Some(c) = self.ctl.as_mut() else { return };
+        match c.start_job(t!("Frame"), lines, job::frame_length(&corners)) {
+            Ok(()) => self.trail.clear(),
+            Err(e) => self.fail(e),
         }
     }
 }

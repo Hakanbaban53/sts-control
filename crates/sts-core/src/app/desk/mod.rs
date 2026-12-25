@@ -96,8 +96,6 @@ pub struct Desk {
     /// Pierce delay and speed the open job is cut with.
     pub values: Option<CutValues>,
     pub part_bounds: Option<Bounds>,
-    /// Of the program that goes to the machine.
-    pub bounds: Option<Bounds>,
     limits: (MachineInfo, Limits),
     /// Path (or name) and digest of the open file: kept in the journal.
     pub source: Option<(String, u64)>,

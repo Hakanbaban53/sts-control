@@ -4,7 +4,7 @@
 use sts_core::export::to_grbl;
 use sts_core::gcode::{Dialect, parse};
 use sts_core::job::{Approach, CutIndex, Transform, resume};
-use sts_core::{ExportOptions, Format, Kind, MarkMode, Op, P, Program};
+use sts_core::{ExportOptions, Format, Kind, Op, P, Program};
 
 struct Rng(u64);
 
@@ -82,7 +82,7 @@ fn the_machine_gets_the_part_that_was_drawn() {
         let mut r = Rng(seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1);
         let p = job(&mut r);
         let marks = r.yes(0.5);
-        let opt = ExportOptions { mark: if marks { MarkMode::Cut } else { MarkMode::Skip }, ..Default::default() };
+        let opt = ExportOptions { cut_marks: marks, ..Default::default() };
         let ix = CutIndex::new(&p, marks);
         if ix.total() < 1.0 {
             continue;

@@ -20,7 +20,7 @@ use sts_core::help::Help;
 use sts_core::host::Host;
 use sts_core::job::{self, Approach, Level, MachineInfo, Plate};
 use sts_core::sts_package::Keys;
-use sts_core::{ExportOptions, Lang, MarkMode, P, Program, export, t};
+use sts_core::{ExportOptions, Lang, P, Program, export, t};
 
 fn parse_lang(s: &str) -> Result<Lang, String> {
     Lang::from_code(s).ok_or_else(|| t!("write tr, en or de").into())
@@ -95,7 +95,7 @@ impl Opts {
     }
 
     fn export(&self) -> ExportOptions {
-        ExportOptions { pierce_s: self.pierce, default_feed: self.feed, mark: if self.mark { MarkMode::Cut } else { MarkMode::Skip }, return_home: self.home, dry_run: self.dry }
+        ExportOptions { pierce_s: self.pierce, default_feed: self.feed, cut_marks: self.mark, return_home: self.home, dry_run: self.dry }
     }
 }
 
@@ -334,7 +334,7 @@ fn print_info(p: &Program, opt: &ExportOptions) {
     row(t!("Cut"), t!("{:.0} mm, pierces: {}", st.cut_mm, st.pierces));
     row(t!("Rapid path"), format!("{:.0} mm", st.rapid_mm));
     if st.mark_mm > 0.0 {
-        let what = if opt.mark == MarkMode::Skip { t!("will be skipped") } else { t!("will be cut") };
+        let what = if opt.cut_marks { t!("will be cut") } else { t!("will be skipped") };
         row(t!("Marking"), format!("{:.0} mm ({what})", st.mark_mm));
     }
     row(t!("Time"), t!("~{} (cut {}, rapid {}, pierce {})", human(est.total_s), human(est.cut_s), human(est.rapid_s), human(est.pierce_s)));

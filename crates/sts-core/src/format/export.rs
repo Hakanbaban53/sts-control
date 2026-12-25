@@ -5,15 +5,6 @@
 
 use crate::program::{Kind, Op, P, Program, arc_sweep};
 use num as n;
-use std::fmt::Write;
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum MarkMode {
-    /// Skip marking paths (the machine has no marking head).
-    Skip,
-    /// Cut markings with the torch (careful: plasma cuts through the sheet).
-    Cut,
-}
 
 #[derive(Clone, Debug)]
 pub struct ExportOptions {
@@ -21,7 +12,8 @@ pub struct ExportOptions {
     pub pierce_s: f64,
     /// Cutting speed used when the file has none (mm/min).
     pub default_feed: f64,
-    pub mark: MarkMode,
+    /// Cut markings with the torch (careful: plasma cuts through the sheet); off, they are skipped, as the machine has no marking head.
+    pub cut_marks: bool,
     /// Return to X0 Y0 after the job.
     pub return_home: bool,
     /// Dry run: the torch never fires and there is no pierce delay; the machine follows the path at cutting speed.
@@ -30,7 +22,7 @@ pub struct ExportOptions {
 
 impl Default for ExportOptions {
     fn default() -> Self {
-        Self { pierce_s: 0.5, default_feed: 1000.0, mark: MarkMode::Skip, return_home: false, dry_run: false }
+        Self { pierce_s: 0.5, default_feed: 1000.0, cut_marks: false, return_home: false, dry_run: false }
     }
 }
 
@@ -46,7 +38,6 @@ pub fn num(v: f64) -> String {
 
 /// G-code lines (without line ends).
 pub fn to_grbl(prog: &Program, opt: &ExportOptions) -> Vec<String> {
-    let marks = opt.mark == MarkMode::Cut;
     let mut out: Vec<String> = Vec::new();
     // grblHAL does not accept brackets inside a comment (error:93), so names are cleaned.
     out.push(format!("{OURS} {} | {})", sanitize(&prog.name), sanitize(&prog.format.to_string())));
@@ -57,20 +48,18 @@ pub fn to_grbl(prog: &Program, opt: &ExportOptions) -> Vec<String> {
     // Last position sent to the machine. Unknown at first: wherever the torch stands, it goes to the program's start before firing
     let mut machine: Option<P> = None;
     let away = |machine: Option<P>, pos: P| machine.is_none_or(|m| !m.near(pos));
-    let mut feed: Option<f64> = None;
     let mut torch = false;
-
-    let emit_feed = |line: &mut String, f: f64, feed: &mut Option<f64>| {
-        if *feed != Some(f) {
-            let _ = write!(line, " F{}", n(f));
-            *feed = Some(f);
-        }
+    let mut last_feed: Option<f64> = None;
+    // The speed is written only where it changes
+    let mut cut = |line: String, feed: Option<f64>, out: &mut Vec<String>| {
+        let feed = feed.unwrap_or(opt.default_feed);
+        out.push(if last_feed.replace(feed) == Some(feed) { line } else { format!("{line} F{}", n(feed)) });
     };
 
     for (i, op) in prog.ops.iter().enumerate() {
         match *op {
             // When markings are cut with the torch they too start with their own pierce and end with the torch going off
-            Op::TorchOn | Op::MarkOn if !torch && (*op == Op::TorchOn || marks) => {
+            _ if !torch && op.lights(opt.cut_marks) => {
                 if away(machine, pos) {
                     out.push(format!("G0 X{} Y{}", n(pos.x), n(pos.y)));
                     machine = Some(pos);
@@ -84,48 +73,38 @@ pub fn to_grbl(prog: &Program, opt: &ExportOptions) -> Vec<String> {
                 }
                 torch = true;
             }
-            Op::TorchOff | Op::MarkOff if torch && (*op == Op::TorchOff || marks) => {
+            Op::TorchOff | Op::MarkOff if torch && (*op == Op::TorchOff || opt.cut_marks) => {
                 if !opt.dry_run {
                     out.push("M5".into());
                 }
                 torch = false;
             }
             // The wait right after the torch fires is the pierce delay, already written above
-            Op::Dwell(_) if after_ignition(prog, i, marks) => {}
+            Op::Dwell(_) if after_ignition(prog, i, opt.cut_marks) => {}
             Op::Dwell(s) if s > 0.0 && !(opt.dry_run && torch) => out.push(format!("G4 P{}", n(s))),
+            Op::Line { to, kind: Kind::Mark, .. } | Op::Arc { to, kind: Kind::Mark, .. } if !opt.cut_marks && !torch => pos = to,
             Op::Line { to, kind, feed: f } => {
-                let skip = kind == Kind::Mark && opt.mark == MarkMode::Skip && !torch;
-                if !skip {
-                    if kind == Kind::Rapid && !torch {
-                        out.push(format!("G0 X{} Y{}", n(to.x), n(to.y)));
-                    } else {
-                        let mut l = format!("G1 X{} Y{}", n(to.x), n(to.y));
-                        emit_feed(&mut l, f.unwrap_or(opt.default_feed), &mut feed);
-                        out.push(l);
-                    }
-                    machine = Some(to);
+                if kind == Kind::Rapid && !torch {
+                    out.push(format!("G0 X{} Y{}", n(to.x), n(to.y)));
+                } else {
+                    cut(format!("G1 X{} Y{}", n(to.x), n(to.y)), f, &mut out);
                 }
-                pos = to;
+                (pos, machine) = (to, Some(to));
             }
-            Op::Arc { to, center, cw, kind, feed: f } => {
-                let skip = kind == Kind::Mark && opt.mark == MarkMode::Skip && !torch;
-                if !skip {
-                    if away(machine, pos) {
-                        out.push(format!("G0 X{} Y{}", n(pos.x), n(pos.y)));
-                    }
-                    // A tiny arc whose start and end round to the same point: grblHAL would take it for a full circle
-                    // and cut it. It is sent as a straight line.
-                    let tiny = n(to.x) == n(pos.x) && n(to.y) == n(pos.y) && arc_sweep(pos, to, center, cw) < std::f64::consts::PI;
-                    let mut l = if tiny {
-                        format!("G1 X{} Y{}", n(to.x), n(to.y))
-                    } else {
-                        format!("{} X{} Y{} I{} J{}", if cw { "G2" } else { "G3" }, n(to.x), n(to.y), n(center.x - pos.x), n(center.y - pos.y))
-                    };
-                    emit_feed(&mut l, f.unwrap_or(opt.default_feed), &mut feed);
-                    out.push(l);
-                    machine = Some(to);
+            Op::Arc { to, center, cw, feed: f, .. } => {
+                if away(machine, pos) {
+                    out.push(format!("G0 X{} Y{}", n(pos.x), n(pos.y)));
                 }
-                pos = to;
+                // A tiny arc whose start and end round to the same point: grblHAL would take it for a full circle
+                // and cut it. It is sent as a straight line.
+                let tiny = n(to.x) == n(pos.x) && n(to.y) == n(pos.y) && arc_sweep(pos, to, center, cw) < std::f64::consts::PI;
+                let line = if tiny {
+                    format!("G1 X{} Y{}", n(to.x), n(to.y))
+                } else {
+                    format!("{} X{} Y{} I{} J{}", if cw { "G2" } else { "G3" }, n(to.x), n(to.y), n(center.x - pos.x), n(center.y - pos.y))
+                };
+                cut(line, f, &mut out);
+                (pos, machine) = (to, Some(to));
             }
             _ => {}
         }
@@ -142,11 +121,7 @@ pub fn to_grbl(prog: &Program, opt: &ExportOptions) -> Vec<String> {
 
 /// Whether the command at this index comes right after the torch fires (`marks`: markings are cut with the torch).
 pub fn after_ignition(prog: &Program, i: usize, marks: bool) -> bool {
-    match i.checked_sub(1).and_then(|p| prog.ops.get(p)) {
-        Some(Op::TorchOn) => true,
-        Some(Op::MarkOn) => marks,
-        _ => false,
-    }
+    i > 0 && prog.ops[i - 1].lights(marks)
 }
 
 /// Delay of this pierce: the file's own if it has a G4 right after the torch, otherwise the one in the settings.
@@ -210,7 +185,7 @@ mod tests {
     #[test]
     fn marking_with_the_torch_lights_it() {
         let p = essi::parse("t", "5\n+100+100\n9\n+100+0\n10\n7\n+100+0\n8\n");
-        let g = to_grbl(&p, &ExportOptions { mark: MarkMode::Cut, ..Default::default() });
+        let g = to_grbl(&p, &ExportOptions { cut_marks: true, ..Default::default() });
         assert_eq!(g[3..], ["G0 X10 Y10", "M3 S1", "G4 P0.5", "G1 X20 Y10 F1000", "M5", "M3 S1", "G4 P0.5", "G1 X30 Y10", "M5", "M30"]);
         let g = to_grbl(&p, &ExportOptions::default());
         assert_eq!(g.iter().filter(|l| *l == "M3 S1").count(), 1);
