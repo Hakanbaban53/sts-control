@@ -92,7 +92,7 @@ pub struct Controller {
     pub last_error: Option<(String, u32)>,
     pub firmware: Option<String>,
     pub board: Option<String>,
-    /// Fitted parts reported by the board with `$I`. `None`: the firmware does not report them (old version) or they have not been read yet.
+    /// Fitted parts reported by the board with `$I`. `None`: not read yet, or the firmware is not ours.
     pub parts: Option<Parts>,
     /// Last fault reported by the head card; whoever reads it takes it.
     pub head_fault: Option<u8>,

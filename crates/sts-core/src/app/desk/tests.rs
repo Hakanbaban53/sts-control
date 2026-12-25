@@ -692,7 +692,7 @@ fn an_unfinished_job_goes_on_with_the_marking_it_was_cut_with() {
     let file: &[u8] = b"5\n+100+100\n9\n+500+0\n10\n5\n+0+100\n7\n+1000+0\n8\n";
     let mut d = desk(Demo::new());
     d.load("marked.mpg", file);
-    let was = Journal { hash: fnv64(file), cut_mm: 30.0, marks: Some(d.set.mark_cut), ..Default::default() };
+    let was = Journal { hash: fnv64(file), cut_mm: 30.0, marks: d.set.mark_cut, ..Default::default() };
     let place = d.cut_ix.point_at(30.0);
     d.pending = Some(was);
     d.set.mark_cut = !d.set.mark_cut;

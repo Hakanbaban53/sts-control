@@ -22,8 +22,8 @@ pub struct Journal {
     /// Job zero in machine coordinates while it was cut; none if the board has lost its position since.
     pub zero: Option<P>,
     pub part: Transform,
-    /// Whether the marking was cut too: the place along the path counts it or not. None in a journal of an older version.
-    pub marks: Option<bool>,
+    /// Whether the marking was cut too: the place along the path counts it or not.
+    pub marks: bool,
     /// Whether the job ran to the end.
     pub done: bool,
     /// Whether the job is cut from the SD card.
@@ -65,7 +65,7 @@ impl Journal {
         kv("zero", self.zero.map(pt).unwrap_or_default());
         let t = &self.part;
         kv("placement", format!("{},{},{},{},{}", u8::from(t.mirror_x), u8::from(t.mirror_y), t.rotate_deg, t.offset.x, t.offset.y));
-        kv("marks", self.marks.map(|m| u8::from(m).to_string()).unwrap_or_default());
+        kv("marks", u8::from(self.marks).to_string());
         kv("done", u8::from(self.done).to_string());
         kv("sd", u8::from(self.sd).to_string());
         s
@@ -91,7 +91,7 @@ impl Journal {
                         j.part = Transform { mirror_x: mx != 0.0, mirror_y: my != 0.0, rotate_deg: r, offset: P::new(ox, oy) };
                     }
                 }
-                "marks" => j.marks = Some(v.trim()).filter(|v| !v.is_empty()).map(|v| v == "1"),
+                "marks" => j.marks = v.trim() == "1",
                 "done" => j.done = v.trim() == "1",
                 "sd" => j.sd = v.trim() == "1",
                 _ => {}
@@ -137,7 +137,7 @@ mod tests {
             plate: vec![P::new(60.0, 40.0), P::new(980.0, 72.0)],
             zero: Some(P::new(12.5, -3.0)),
             part: Transform { mirror_x: true, mirror_y: false, rotate_deg: 90.0, offset: P::new(5.0, 6.0) },
-            marks: Some(true),
+            marks: true,
             done: false,
             sd: true,
             burning_to: None,
