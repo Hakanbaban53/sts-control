@@ -296,7 +296,7 @@ fn a_flick_moves_the_phone_panel() {
 fn the_restart_point_is_picked_on_the_drawing() {
     for size in [(360.0, 640.0), (844.0, 390.0), (1440.0, 900.0)] {
         let mut a = app();
-        a.desk.resume = Some(sts_core::desk::ResumeUi { d: 0.0 });
+        a.desk.resume = Some(0.0);
         let mut h = harness(size, a);
         h.run_steps(8);
         let map = h.get_by_label("Drawing of the job").rect();
@@ -306,7 +306,7 @@ fn the_restart_point_is_picked_on_the_drawing() {
             h.run_steps(1);
         }
         h.run_steps(3);
-        assert!(h.state().desk.resume.is_some_and(|r| r.d > 1.0), "{size:?}");
+        assert!(h.state().desk.resume.is_some_and(|d| d > 1.0), "{size:?}");
     }
 }
 

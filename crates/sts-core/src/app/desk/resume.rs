@@ -34,12 +34,6 @@ fn save_journal(j: &Journal) {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub struct ResumeUi {
-    /// mm along the cutting path.
-    pub d: f64,
-}
-
 impl Desk {
     pub(super) fn begin_journal(&mut self, name: &str, from: f64, sd: bool) {
         let (file, hash) = self.source.clone().unwrap_or_default();
@@ -61,7 +55,7 @@ impl Desk {
 
     /// Opens the resume dialog at the cut point closest to the torch.
     pub fn resume_here(&mut self) {
-        self.resume = Some(ResumeUi { d: self.nearest_cut().unwrap_or(0.0) });
+        self.resume = Some(self.nearest_cut().unwrap_or(0.0));
     }
 
     /// The place on the cutting path (mm) closest to the torch.
@@ -121,7 +115,7 @@ impl Desk {
         j.end = j.end.filter(|_| ended);
         save_journal(j);
         if reached.is_some() {
-            self.trail.go_on(self.program.as_ref().map(|p| (p, &self.cut_ix)), j.cut_mm);
+            self.trail.go_on(&self.cut_ix, j.cut_mm);
         }
     }
 
@@ -161,7 +155,7 @@ impl Desk {
         if let Some(st) = c.status.as_ref().filter(|st| open && (st.torch || matches!(st.state, State::Run))) {
             r.journal.seen(&self.cut_ix, st.wpos(), st.torch);
             if st.torch && std::mem::take(&mut r.behind) {
-                self.trail.go_on(self.program.as_ref().map(|p| (p, &self.cut_ix)), r.journal.cut_mm);
+                self.trail.go_on(&self.cut_ix, r.journal.cut_mm);
             }
         }
         if finished || self.now - r.written_at >= 1.0 {
@@ -193,7 +187,7 @@ impl Desk {
             return;
         }
         self.catch_up();
-        self.resume = Some(ResumeUi { d: self.pending.as_ref().map_or(j.cut_mm, |j| j.cut_mm) });
+        self.resume = Some(self.pending.as_ref().map_or(j.cut_mm, |j| j.cut_mm));
     }
 
     /// How far the job zero was moved since the unfinished job was cut. None if it was not, or if the board has lost its position since:

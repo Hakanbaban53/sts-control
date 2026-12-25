@@ -320,7 +320,7 @@ impl StsApp {
         let pal = self.pal;
         let total = self.desk.cut_ix.total();
         let starts = self.desk.cut_ix.contour_starts().to_vec();
-        let Some(mut r) = self.desk.resume else { return };
+        let Some(mut at) = self.desk.resume else { return };
         let max = self.desk.cut_ix.restart_at(total);
         let (mut go, mut cancel) = (false, false);
         let q = self.desk.question(&Ask::Resume);
@@ -330,7 +330,7 @@ impl StsApp {
                 (go, cancel) = Self::answer(ui, &pal, &q, ic::PLAY, Tone::Success);
                 return;
             }
-            let k = self.desk.cut_ix.contour_of(r.d);
+            let k = self.desk.cut_ix.contour_of(at);
             w::halves(ui, form == Form::PhoneWide, |ui, second| {
                 if !second {
                     self.notes(ui, &self.desk.resume_notes());
@@ -344,19 +344,19 @@ impl StsApp {
                         let resp = self.resume_view.show(ui, &scene(&self.desk, &pal, true, true));
                         resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Image, true, t!("Drawing of the job")));
                         if let Some((d, _)) = self.resume_view.clicked(&resp).and_then(|p| self.desk.cut_ix.nearest(p)) {
-                            r.d = self.desk.cut_ix.restart_at(d);
+                            at = self.desk.cut_ix.restart_at(d);
                         }
                     });
-                    w::stats(ui, &pal, &[(format!("{:.1} mm", r.d), t!("Start point")), (format!("{:.0} mm", total - r.d), t!("Remaining")), (format!("{} / {}", k + 1, starts.len()), t!("Contour"))]);
+                    w::stats(ui, &pal, &[(format!("{:.1} mm", at), t!("Start point")), (format!("{:.0} mm", total - at), t!("Remaining")), (format!("{} / {}", k + 1, starts.len()), t!("Contour"))]);
                     return;
                 }
-                w::slider(ui, &pal, &mut r.d, 0.0..=max, 0.0, t!("Restart point"));
+                w::slider(ui, &pal, &mut at, 0.0..=max, 0.0, t!("Restart point"));
                 ui.horizontal(|ui| {
                     ui.spacing_mut().item_spacing.x = 8.0;
                     let bw = (ui.available_width() - 24.0) / 4.0;
                     for (label, delta) in [("−10", -10.0), ("−1", -1.0), ("+1", 1.0), ("+10", 10.0)] {
                         if Btn::new(label).width(bw).tip("mm").show(ui, &pal).clicked() {
-                            r.d = self.desk.cut_ix.restart_at(r.d + delta);
+                            at = self.desk.cut_ix.restart_at(at + delta);
                         }
                     }
                 });
@@ -364,15 +364,15 @@ impl StsApp {
                     ui.spacing_mut().item_spacing.x = 8.0;
                     let bw = (ui.available_width() - 16.0) / 3.0;
                     if Btn::new(t!("Previous")).icon(ic::SKIP_BACK).width(bw).tip(t!("Start of the previous contour")).show(ui, &pal).clicked() {
-                        r.d = self.desk.cut_ix.previous_start(r.d);
+                        at = self.desk.cut_ix.previous_start(at);
                     }
                     if Btn::new(t!("Next")).icon(ic::SKIP_FORWARD).width(bw).tip(t!("Start of the next contour")).show(ui, &pal).clicked() {
-                        r.d = self.desk.cut_ix.next_start(r.d);
+                        at = self.desk.cut_ix.next_start(at);
                     }
                     if Btn::new(t!("Torch")).icon(ic::CROSSHAIR).width(bw).enabled(self.desk.tool_pos().is_some()).tip(t!("Cut point nearest to the torch")).show(ui, &pal).clicked()
                         && let Some(d) = self.desk.nearest_cut()
                     {
-                        r.d = d;
+                        at = d;
                     }
                 });
                 w::list(ui, |ui| {
@@ -387,9 +387,9 @@ impl StsApp {
         if close || cancel {
             self.desk.resume = None;
         } else if go {
-            self.desk.start_resume(r.d);
+            self.desk.start_resume(at);
         } else {
-            self.desk.resume = Some(r);
+            self.desk.resume = Some(at);
         }
     }
 

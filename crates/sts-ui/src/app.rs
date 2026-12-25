@@ -15,7 +15,7 @@ use std::rc::Rc;
 use sts_core::controller::Tone;
 #[cfg(target_arch = "wasm32")]
 use sts_core::desk::file_name;
-use sts_core::desk::{Confirm, Desk, Opened, ResumeUi};
+use sts_core::desk::{Confirm, Desk, Opened};
 use sts_core::grbl::State;
 use sts_core::rules::Act;
 use sts_core::settings::{Settings, Theme};
@@ -214,7 +214,7 @@ impl StsApp {
             "--gcode" => self.show_gcode = true,
             // Opens dialogs directly for screenshots and tests
             "--dialog=start" => self.desk.confirm_start = true,
-            "--dialog=resume" => self.desk.resume = Some(ResumeUi { d: self.desk.cut_ix.total() * 0.4 }),
+            "--dialog=resume" => self.desk.resume = Some(self.desk.cut_ix.total() * 0.4),
             "--dialog=connect" => self.desk.connect_open = true,
             "--dialog=files" => self.desk.files.open(),
             // --sd-pick=NAME, --sd-run=NAME, --sd-delete=NAME: selection and confirmation dialogs on the SD tab

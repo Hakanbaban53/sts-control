@@ -70,7 +70,7 @@ fn same(a: &Program, a_marks: bool, from: f64, b: &Program, what: &str) {
     assert!((left - ib.total()).abs() < 0.05, "{what}: {} mm instead of {left}", ib.total());
     for i in 0..=200 {
         let part = f64::from(i) / 200.0;
-        let (pa, pb) = (ia.point_at(a, from + left * part).unwrap(), ib.point_at(b, ib.total() * part).unwrap());
+        let (pa, pb) = (ia.point_at(from + left * part).unwrap(), ib.point_at(ib.total() * part).unwrap());
         assert!(ib.nearest(pa).unwrap().1 < 0.06, "{what}: {pa:?} is not cut");
         assert!(ia.nearest(pb).unwrap().1 < 0.06, "{what}: {pb:?} should not be cut");
     }
@@ -96,7 +96,7 @@ fn the_machine_gets_the_part_that_was_drawn() {
         let moved = p.transformed(&t);
         same(&moved, marks, 0.0, &read(&moved), &format!("seed {seed} placed"));
         for q in [0.1, 0.5, 0.9].map(|f| ix.total() * f) {
-            let (a, b) = (t.apply(ix.point_at(&p, q).unwrap()), CutIndex::new(&moved, marks).point_at(&moved, q).unwrap());
+            let (a, b) = (t.apply(ix.point_at(q).unwrap()), CutIndex::new(&moved, marks).point_at(q).unwrap());
             assert!(a.dist(b) < 1e-6, "seed {seed}: {a:?} {b:?}");
         }
 
@@ -159,7 +159,7 @@ fn the_journal_knows_where_a_random_stop_was() {
         let j = d.pending.clone().unwrap_or_else(|| panic!("{what}: nothing to resume"));
         let at = j.cut_mm;
         // Stopped at the very end of a contour it goes on with the next one: the place just before counts too
-        let place = |x: f64| d.cut_ix.point_at(d.program.as_ref().unwrap(), x).unwrap();
+        let place = |x: f64| d.cut_ix.point_at(x).unwrap();
         let off = last.map_or(0.0, |p| p.dist(place(at)).min(p.dist(place(at - 0.01))));
         assert!(off < 1.0 && (at - burnt).abs() < 8.0 + burnt * slack, "{what}: burnt {burnt:.1} mm, resumes at {at:.1}, {off:.2} mm away");
     }

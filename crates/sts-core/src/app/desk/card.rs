@@ -1,6 +1,6 @@
 //! The SD card.
 
-use super::{Confirm, Desk, ResumeUi, file_name};
+use super::{Confirm, Desk, file_name};
 use crate::journal::fnv64;
 use crate::ymodem::JOB_FILE;
 use crate::{Controller, export, t};
@@ -83,40 +83,41 @@ impl Desk {
             // Without the file the journal could not be followed, but where the torch last burnt was seen
             let seen = burnt.and_then(|p| self.cut_ix.nearest(p)).filter(|(_, away)| *away < 1.0).map_or(0.0, |(d, _)| d);
             self.show(&j);
-            self.resume = Some(ResumeUi { d: j.cut_mm.max(seen) });
+            self.resume = Some(j.cut_mm.max(seen));
         }
     }
 
     /// Does what was confirmed.
     pub fn confirmed(&mut self, ask: Confirm) {
-        if let Confirm::Run(f) = &ask {
-            if self.sd_match.as_deref().is_none_or(|m| !m.eq_ignore_ascii_case(f)) {
-                return self.sd_cut(f);
-            }
-            if self.unfit() {
-                return;
-            }
-            self.dry_run = false;
-            // A file from another program is not run as it is, because the board may read it differently from the preview: M7 does not fire the torch,
-            // there is no pierce delay, and if it does not give its start it cuts from wherever the torch stands. The converted one is cut
-            if !self.sd_ours {
-                return self.start_job();
-            }
+        match ask {
+            Confirm::Forget => self.forget_pending(),
+            Confirm::Overwrite(_) => self.sd_upload_open(),
+            Confirm::Delete(f) => match self.ctl.as_mut().map(|c| c.sd_delete(&f)) {
+                Some(Ok(())) => self.sd_sel = None,
+                Some(Err(e)) => self.fail(e),
+                None => {}
+            },
+            Confirm::Run(f) => self.sd_run(&f),
         }
-        if ask == Confirm::Forget {
-            return self.forget_pending();
+    }
+
+    fn sd_run(&mut self, file: &str) {
+        if self.sd_match.as_deref().is_none_or(|m| !m.eq_ignore_ascii_case(file)) {
+            return self.sd_cut(file);
         }
-        let Some(c) = self.ctl.as_mut() else { return };
-        let r = match &ask {
-            Confirm::Run(f) => c.sd_run(f),
-            Confirm::Delete(f) => c.sd_delete(f),
-            Confirm::Overwrite(_) => return self.sd_upload_open(),
-            Confirm::Forget => return,
-        };
-        match (r, ask) {
-            (Err(e), _) => self.fail(e),
-            (Ok(()), Confirm::Run(f)) => self.started(&file_name(&f), 0.0, true),
-            (Ok(()), _) => self.sd_sel = None,
+        if self.unfit() {
+            return;
+        }
+        self.dry_run = false;
+        // A file from another program is not run as it is, because the board may read it differently from the preview: M7 does not fire the torch,
+        // there is no pierce delay, and if it does not give its start it cuts from wherever the torch stands. The converted one is cut
+        if !self.sd_ours {
+            return self.start_job();
+        }
+        match self.ctl.as_mut().map(|c| c.sd_run(file)) {
+            Some(Ok(())) => self.started(&file_name(file), 0.0, true),
+            Some(Err(e)) => self.fail(e),
+            None => {}
         }
     }
 }

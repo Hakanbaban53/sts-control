@@ -156,7 +156,7 @@ impl Shop {
         assert!(far < 1.5, "{when}: device {i} shows a cut {far:.1} mm off the path: {segs:?}");
         let n = 500;
         let seen = (0..n).filter(|k| {
-            let q = ix.point_at(&p, ix.total() * f64::from(*k) / f64::from(n)).unwrap();
+            let q = ix.point_at(ix.total() * f64::from(*k) / f64::from(n)).unwrap();
             dense.iter().any(|d| d.dist(q) < 3.0)
         });
         let seen = seen.count() as f64 / f64::from(n);
