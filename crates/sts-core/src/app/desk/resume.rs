@@ -46,7 +46,7 @@ impl Desk {
             plate: self.plate_pts.clone(),
             zero: self.wco.map(|w| P::new(w[0], w[1])),
             part: self.part_t,
-            marks: Some(self.set.mark_cut),
+            marks: self.set.mark_cut,
             sd,
             ..Default::default()
         };
@@ -259,7 +259,7 @@ impl Desk {
         let open = self.is_open(j);
         if open {
             self.part_t = j.part;
-            self.set.mark_cut = j.marks.unwrap_or(self.set.mark_cut);
+            self.set.mark_cut = j.marks;
             if !self.plate_retaken {
                 self.plate_pts = j.plate.clone();
             }

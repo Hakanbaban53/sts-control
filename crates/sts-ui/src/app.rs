@@ -254,9 +254,7 @@ impl StsApp {
     #[cfg(not(target_arch = "wasm32"))]
     fn with_saved(dir: Option<std::path::PathBuf>, first: impl Fn() -> Settings) -> Self {
         let Some(dir) = dir else { return Self::with_settings(first()) };
-        // On Android eframe's own file is where `run_android` puts it
-        let old = eframe::storage_dir("sts-plazma").unwrap_or_else(|| dir.clone()).join("app.ron");
-        let (kept, set, broken) = SettingsFile::open(&dir, &old);
+        let (kept, set, broken) = SettingsFile::open(&dir);
         let mut app = Self { kept, ..Self::with_settings(set.unwrap_or_else(first)) };
         if let Some(copy) = broken {
             app.desk.alert(t!("The settings could not be read, the app starts with the default ones. The old file was kept: {}", copy.display()));
