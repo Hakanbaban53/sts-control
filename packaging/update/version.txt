@@ -1,0 +1,4 @@
+# Version of the update package: main board, network card and web interface are built with it together.
+# counter: raised by one in a version that closes a security hole; a package with a lower one can no longer be installed.
+version 0.1.0
+counter 0

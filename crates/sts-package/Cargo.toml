@@ -1,0 +1,23 @@
+[package]
+name = "sts-package"
+description = "Steel's Plazma ST-S update package: format, signature and model check, sending to the board"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# no_std: the checking code is the same in the app, on the network card and on the Pico.
+[features]
+# Building and signing packages; only the `sts package` command on a computer uses it.
+sign = ["dep:pkcs8", "dep:getrandom", "ed25519-dalek/pem"]
+
+[dependencies]
+sha2 = { workspace = true }
+ed25519-dalek = { version = "3", default-features = false, features = ["zeroize"] }
+pkcs8 = { version = "0.11", features = ["encryption", "getrandom", "pem", "std"], optional = true }
+getrandom = { workspace = true, optional = true }
+
+# A narrowing conversion of a number needs its reason written next to it: these crates carry coordinates and bytes on the wire
+[lints.clippy]
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+cast_possible_wrap = "warn"

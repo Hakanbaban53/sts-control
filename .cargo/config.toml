@@ -1,0 +1,7 @@
+# `cargo sts <command>` in the repository root: develop, test, package. List: `cargo sts`
+[alias]
+sts = "run --quiet --package sts-dev --"
+
+# The TLS library of the updater has parts in assembler. On Windows they come ready, so that nobody has to install NASM
+[env]
+AWS_LC_SYS_PREBUILT_NASM = "1"

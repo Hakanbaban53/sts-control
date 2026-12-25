@@ -1,0 +1,9 @@
+{
+  "name": "sts17-sim",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "description": "Tests the Steel's Plazma ST-S grblHAL firmware on a virtual Pico (rp2040js)",
+  "scripts": { "test": "node --test --test-concurrency=1 test/*.test.mjs" },
+  "dependencies": { "rp2040js": "1.4.4" }
+}

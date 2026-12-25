@@ -1,0 +1,2 @@
+# Lets a logged-in user connect to the plasma board (Raspberry Pi Pico family) without administrator rights.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2e8a", TAG+="uaccess"

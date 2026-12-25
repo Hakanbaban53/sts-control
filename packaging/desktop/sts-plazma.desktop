@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Steel's Plazma
+Comment=Control for a plasma cutting table
+Comment[tr]=Plazma kesim tezgahı kontrolü
+Comment[de]=Steuerung für einen Plasmaschneidtisch
+Exec=steels-plazma %f
+Icon=sts-plazma
+Terminal=false
+Categories=Engineering;Science;
+StartupWMClass=sts-plazma

@@ -1,0 +1,29 @@
+# A new machine. Copy this file as `<name>.toml` (steps: AGENTS.md). Dimensions in mm.
+# Every value you leave out comes from `base`; do not copy the ones that stay the same. For the full list see cldmstr-1.toml.
+base = "cldmstr-1.toml"
+name = "NEW MACHINE"       # shown in the list on screen
+
+[travel]                # how far the torch can travel, mechanical end to end
+x = 1500.0               # travel of the gantry
+y = 1500.0               # travel of the head along the gantry
+
+[sheet]                    # the sheet at start-up
+x = 1400.0
+y = 1400.0
+corner = [50.0, 50.0]     # lower left corner, in machine coordinates
+
+#[motor]                 # only if measured on this machine
+#x_steps_mm = 271.186
+#y_steps_mm = 263.158
+
+[design]                # without a drawing delete this section, the program draws the machine
+file = "new/new.sldasm"   # .sldasm, .glb or .gltf; relative to this folder
+to_right = "+x"              # direction the gantry travels in the drawing
+up = "+y"            # up in the drawing
+#unit_mm = 1.0           # if `--parts` prints a wrong size
+torch_at = [0.0, 0.0, 0.0]  # machine coordinates of the nozzle tip in the pose of the drawing; z from the top of the sheet
+
+# Parts whose names match no rule in template.toml. Values of duty and motion are at the top of template.toml.
+#[[design.rule]]
+#name = ["Part7*"]
+#motion = "gantry"

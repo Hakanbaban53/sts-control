@@ -1,0 +1,26 @@
+[package]
+name = "sts-verify"
+description = "C face of the update package check (sts-package), called from the grblHAL plugin"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+sts-package = { path = "../../../crates/sts-package" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+panic = "abort"
+codegen-units = 1
+
+[workspace]
+
+# As in the main crates: a narrowing conversion of a number needs its reason written next to it
+[lints.clippy]
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+cast_possible_wrap = "warn"

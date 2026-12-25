@@ -1,0 +1,240 @@
+name: CI
+
+# Everything is in this one file: the tests on every change, the installation packages after it is on main, and by hand.
+# A release: Actions > CI > Run workflow > tick "release". How, and which secrets it needs: docs/releasing.md (in Turkish).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Sign the packages and make a draft release (docs/releasing.md)"
+        type: boolean
+        default: false
+
+# A pull request from anyone runs its own code here: no job but `release` gets a secret or may write, and `release` never runs for one
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}-${{ inputs.release }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  rust:
+    name: Rust (core, CLI, interface)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with: { components: "clippy, rustfmt", targets: "wasm32-unknown-unknown, x86_64-pc-windows-gnu" }
+      - uses: swatinem/rust-cache@v2
+      # The virtual bench plays its sounds through ALSA; mingw compiles the C parts of the check for Windows
+      - run: sudo apt-get update && sudo apt-get install -y libasound2-dev gcc-mingw-w64-x86-64
+      - run: cargo sts test
+      - run: cargo sts web
+      - name: Windows code (the real Windows is in the packages)
+        run: cargo clippy -p sts-ui -p sts-cli --target x86_64-pc-windows-gnu -- -D warnings
+
+  android:
+    name: Android APK (${{ matrix.name }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # Only phones with a 64-bit ARM processor, which is every one of the last years. cargo-apk builds what `build_targets` in
+        # crates/sts-android/Cargo.toml says; the others are there as a comment too:
+        # armv7-linux-androideabi (old 32-bit ARM), x86_64-linux-android and i686-linux-android (emulators, a few tablets)
+        include:
+          - { name: arm64, args: "" }
+          - { name: arm64-bench, args: "--bench" } # with the virtual bench inside
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: aarch64-linux-android }
+      - uses: swatinem/rust-cache@v2
+        with: { key: "${{ matrix.name }}" }
+      - run: cargo install cargo-apk --locked
+      - name: SDK parts
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+      - name: Test signature (`release` signs again with the real one)
+        run: keytool -genkeypair -keystore "$RUNNER_TEMP/test.jks" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -validity 3650 -dname "CN=Test"
+      # The NDK path is in the runner's own environment; it is not visible in the `env.` context
+      - run: ANDROID_NDK_ROOT="$ANDROID_NDK_LATEST_HOME" cargo sts apk ${{ matrix.args }}
+        env:
+          CARGO_APK_RELEASE_KEYSTORE: ${{ runner.temp }}/test.jks
+          CARGO_APK_RELEASE_KEYSTORE_PASSWORD: android
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-android-${{ matrix.name }}
+          path: packaging/out/*.apk
+          if-no-files-found: error
+
+  package:
+    name: Packages, ${{ matrix.name }}
+    if: github.event_name != 'pull_request'
+    runs-on: ${{ matrix.runner }}
+    container: ${{ matrix.container }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Built in Ubuntu 22.04, so that it also starts on older distributions (glibc 2.35)
+          - { name: linux-x64,     runner: ubuntu-24.04,     container: "ubuntu:22.04" }
+          - { name: linux-arm64,   runner: ubuntu-24.04-arm, container: "ubuntu:22.04" }
+          - { name: windows-x64,   runner: windows-latest }
+          - { name: windows-arm64, runner: windows-11-arm }
+          # Nobody has a Mac to try it on:
+          # - { name: macos-arm64, runner: macos-latest }
+          # - { name: macos-x64,   runner: macos-15-intel }
+    defaults: { run: { shell: bash } }
+    steps:
+      - name: Tools of the build
+        if: runner.os == 'Linux'
+        run: apt-get update && apt-get install -y --no-install-recommends build-essential ca-certificates curl git libasound2-dev pkg-config squashfs-tools
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: wasm32-unknown-unknown }
+      - uses: swatinem/rust-cache@v2
+        with: { key: "${{ matrix.name }}" }
+      - name: Tests (on this operating system)
+        run: cargo test --workspace
+      - run: cargo sts package
+      - name: Do they install and start (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          apt-get install -y --no-install-recommends ./packaging/out/*.deb
+          steels-plazma --self-check
+          sts info crates/sts-core/tests/fixtures/feed-bevel.mpg
+          APPIMAGE_EXTRACT_AND_RUN=1 packaging/out/*.AppImage --self-check
+      - name: Do they install and start (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          function Starts($exe) { & $exe --self-check | Out-Host; if ($LASTEXITCODE) { throw "$exe does not start" } }
+          foreach ($setup in Get-Item packaging/out/*-setup.exe) { Start-Process $setup /S -Wait }
+          Starts "$env:LOCALAPPDATA\Programs\Steels Plazma\Steels-Plazma.exe"
+          foreach ($msi in Get-Item packaging/out/*.msi) { Start-Process msiexec "/i `"$msi`" /qn" -Wait }
+          Starts "$env:ProgramFiles\Steels Plazma\Steels-Plazma.exe"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-${{ matrix.name }}
+          path: |
+            packaging/out/*.deb
+            packaging/out/*.rpm
+            packaging/out/*.pkg.tar.zst
+            packaging/out/*.AppImage
+            packaging/out/*-setup.exe
+            packaging/out/*.msi
+            packaging/out/*.tar.gz
+          if-no-files-found: error
+
+  net-card:
+    name: Network card (ESP32-C6)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with: { workspaces: ". -> target\nfirmware/net-card -> ../.cache/net" }
+      - run: cargo sts firmware net
+      - uses: actions/upload-artifact@v7
+        with:
+          name: net-card
+          path: firmware/out/sts17-net*.bin
+
+  firmware:
+    name: grblHAL firmware + virtual Pico tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib ninja-build
+      - uses: actions/cache@v6
+        with:
+          path: firmware/.cache
+          key: grblhal-${{ hashFiles('firmware/pico/build.sh') }}
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: cargo sts firmware
+      - run: cargo sts firmware pico2-package
+      - run: cargo sts firmware head
+      - run: cargo sts firmware head-package
+      - run: cargo sts firmware sim
+      - run: cargo sts test pico
+      # Build for the computer: update, rollback and cutting tests with the real firmware
+      - run: bash sim/native/build.sh
+      - run: cargo test -p sts-sim --no-default-features
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firmware
+          path: firmware/out/*.uf2
+
+  # Known in the first minute instead of after all the builds
+  ready:
+    name: Can this version be released
+    if: inputs.release
+    runs-on: ubuntu-24.04
+    outputs: { version: "${{ steps.version.outputs.version }}" }
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          [ "$GITHUB_REF" = refs/heads/main ] || fail "Releases are made from main, not from $GITHUB_REF_NAME"
+          grep -q '^app [0-9a-f]\{64\}$' packaging/update/keys.txt || fail "packaging/update/keys.txt has no app key yet: docs/releasing.md"
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          ! gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$version" --silent 2> /dev/null || fail "v$version is out already: raise the version in Cargo.toml"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  # The only job with secrets. They are in the GitHub environment `release`, which gives them to main alone. No action of others runs
+  # here, only GitHub's own.
+  release:
+    name: Sign and make a draft release
+    if: inputs.release
+    needs: [ready, rust, android, package, net-card, firmware]
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.ready.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v8
+        with: { pattern: package-*, path: out, merge-multiple: true }
+      - name: Program that signs, built before any secret is there
+        run: cargo build -p sts-cli
+      - name: Sign the APKs with the key every version has to have
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          umask 077
+          base64 -d <<< "$ANDROID_KEYSTORE_BASE64" > "$RUNNER_TEMP/android.p12"
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          for apk in out/*.apk; do
+            "$tools/apksigner" sign --ks "$RUNNER_TEMP/android.p12" --ks-pass env:ANDROID_KEYSTORE_PASSWORD "$apk"
+            "$tools/apksigner" verify --print-certs "$apk"
+          done
+          rm -f out/*.idsig "$RUNNER_TEMP/android.p12"
+      - name: Sign the list that the app trusts
+        env:
+          STS_APP_KEY: ${{ secrets.STS_APP_KEY }}
+          STS_PASSWORD: ${{ secrets.STS_APP_KEY_PASSWORD }}
+        run: |
+          umask 077
+          printf '%s\n' "$STS_APP_KEY" > "$RUNNER_TEMP/app.pem"
+          target/debug/sts package list out --key "$RUNNER_TEMP/app.pem"
+          rm -f "$RUNNER_TEMP/app.pem"
+      # A draft is seen by nobody else. Publishing it on GitHub is what brings it to the people who have the app
+      - name: Draft
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          awk -v v="## v$VERSION" 'index($0, "## ") == 1 { on = ($0 == v || index($0, v " ") == 1); next } on' CHANGELOG.md > notes.md
+          case "$VERSION" in *-*) kind=--prerelease ;; *) kind=--latest ;; esac
+          gh release create "v$VERSION" --draft $kind --target "$GITHUB_SHA" --title "Steel's Plazma $VERSION" --notes-file notes.md out/*

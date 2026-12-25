@@ -1,0 +1,986 @@
+  DAMAGED	  BESCHÄDIGT
+ (from the SD card)	 (von der SD-Karte)
+ (too much: take the corners again)	 (zu viel: Ecken neu anfahren)
+ mm/min	 mm/min
+ s	 s
+"x,y" points: lower left, lower right, optionally upper right and upper left	"x,y"-Punkte: unten links, unten rechts, optional oben rechts und oben links
+$ command while the machine is not idle	$-Befehl, obwohl die Maschine nicht stillsteht
+${} = {} written to the board	${} = {} auf die Platine geschrieben
+'{}{}' is not a number	'{}{}' ist keine Zahl
+, pairing open (2 minutes)	, Kopplung offen (2 Minuten)
+3D test machine	3D-Testmaschine
+4 to 8 digits	4 bis 8 Ziffern
+A DXF is a drawing, not a cutting path: open it in SteelsCAM and save it as MPG.	Eine DXF ist eine Zeichnung, kein Schneidweg: in SteelsCAM öffnen und als MPG speichern.
+A file is being uploaded to the SD card	Eine Datei wird auf die SD-Karte übertragen
+A finished recording is waiting to be saved	Eine fertige Aufzeichnung wartet auf das Speichern
+A job is running	Ein Auftrag läuft
+A part dropped ({:.0} cm²)	Ein Teil ist herausgefallen ({:.0} cm²)
+ALARM	ALARM
+Add row	Zeile hinzufügen
+Address to listen on. Use 0.0.0.0:7717 for other devices on the network	Adresse, auf der gelauscht wird. Für andere Geräte im Netzwerk 0.0.0.0:7717
+After the torch lights, before moving, at most {} s	Nach dem Zünden, vor der Bewegung, höchstens {} s
+Alarm	Alarm
+Alarm {}	Alarm {}
+Alarm {}: {}	Alarm {}: {}
+Allow file access	Dateizugriff erlauben
+Allow the app to use the USB cable. It connects by itself after that.	Erlaube der App das USB-Kabel, danach verbindet sie sich selbst.
+An update is being installed, try again when it finishes	Ein Update wird installiert, danach erneut versuchen
+An update is being installed.	Ein Update wird installiert.
+Android did not take the file: {}	Android hat die Datei nicht angenommen: {}
+Angle	Winkel
+Another device has control	Ein anderes Gerät steuert
+Another device took control	Ein anderes Gerät hat die Steuerung übernommen
+App	App
+Apply now	Jetzt anwenden
+Apply when a file opens	Beim Öffnen einer Datei anwenden
+Arc OK input fitted	Eingang „Lichtbogen OK“ angeschlossen
+Arc time	Lichtbogenzeit
+Arc tolerance	Bogengenauigkeit
+Area sensor	Bereichssensor
+Asked for	Verlangt
+At least two corners are needed.	Mindestens zwei Ecken nötig.
+At most four corners can be taken.	Es können höchstens vier Ecken erfasst werden.
+At most {:.0} x {:.0}	Höchstens {:.0} x {:.0}
+At most {:.1}° for a sheet of this size	Bei dieser Blechgröße höchstens {:.1}°
+Auto-square failed	Automatische Winkligkeit fehlgeschlagen
+Axis	Achse
+Bad arc radius	Fehlerhafter Bogenradius
+Bad jog command	Fehlerhafter Handbetriebsbefehl
+Bad number format	Falsches Zahlenformat
+Before cutting	Vor dem Schneiden
+Bench	Prüfstand
+Board	Platine
+Board information appears here once connected over USB.	Nach dem Anschließen über USB stehen hier die Platinendaten.
+Board is in update mode	Platine ist im Update-Modus
+Board revision	Platinenrevision
+Board, firmware update, counters and app.	Platine, Firmware-Update, Zähler und App.
+Browser	Browser
+Build, sign and inspect an update package	Update-Paket erstellen, signieren, ansehen
+Builds an unsigned package from the board firmware. Version and counter come from packaging/update/version.txt	Erstellt aus der Firmware ein unsigniertes Paket. Version und Zähler stehen in packaging/update/version.txt
+Button pressed or not fitted, the machine will not move	Taster gedrückt oder nicht montiert, die Maschine bewegt sich nicht
+Cable unplugged or board switched off	Kabel abgezogen oder Platine ausgeschaltet
+Calibration	Kalibrierung
+Cancel	Abbrechen
+Cannot be changed while a job is running.	Während eines Auftrags nicht änderbar.
+Carriage	Schlitten
+Caution	Achtung
+Changing it starts with a new sheet	Ein Wechsel beginnt mit einem neuen Blech
+Check before starting	Vor dem Start prüfen
+Check mode	Prüfmodus
+Choose UF2 file	UF2-Datei wählen
+Choose a file: preview it first, then cut.	Datei wählen: zuerst Vorschau, dann schneiden.
+Choose another file	Andere Datei wählen
+Choose package	Paket wählen
+Choose the file	Datei wählen
+Choose the firmware	Firmware wählen
+Choose the firmware file (.uf2). The app puts the board into update mode and copies the file itself.	Firmware-Datei (.uf2) wählen. Die App versetzt die Platine in den Update-Modus und kopiert die Datei selbst.
+Clears the saved points	Löscht die gespeicherten Punkte
+Click a part in the picture or pick one from the list. Picking an assembly marks everything inside it.	Klicken Sie im Bild auf ein Teil oder wählen Sie eines aus der Liste. Eine Baugruppe markiert alles darin.
+Close	Schließen
+Close anyway	Trotzdem schließen
+Close the app?	App schließen?
+Close the recording	Aufzeichnung schließen
+Code	Code
+Command error	Befehlsfehler
+Command not sent: contains non-ASCII letters or a line that is too long	Befehl nicht gesendet: enthält Nicht-ASCII-Zeichen oder eine zu lange Zeile
+Command not sent: {}	Befehl nicht gesendet: {}
+Command: $$ or G0 X10 Y10	Befehl: $$ oder G0 X10 Y10
+Commands: Enter opens pairing, list shows the paired devices, remove 2 removes the second one, Ctrl+C quits.	Befehle: Enter öffnet die Kopplung, list zeigt die gekoppelten Geräte, remove 2 entfernt das zweite, Strg+C beendet.
+Computer	Computer
+Connect	Verbinden
+Connect > Virtual bench	Verbinden > Virtuelle Maschine
+Connect over the network	Über das Netzwerk verbinden
+Connect the card slot and load the sts17-pico2 firmware to see files here.	Kartenleser anschließen und Firmware sts17-pico2 laden, dann stehen hier die Dateien.
+Connect to Wi-Fi	Mit WLAN verbinden
+Connect to the board automatically	Automatisch mit der Platine verbinden
+Connect to the machine	Mit der Maschine verbinden
+Connected	Verbunden
+Connected again. This device only watches until you take control.	Wieder verbunden. Dieses Gerät sieht nur zu, bis Sie die Kontrolle übernehmen.
+Connected: {}	Verbunden: {}
+Connecting	Verbindet
+Connection	Verbindung
+Connection error: {}	Verbindungsfehler: {}
+Connection lost	Verbindung verloren
+Connection lost.	Verbindung verloren.
+Connection lost. {}	Verbindung verloren. {}
+Connection lost: {}	Verbindung verloren: {}
+Connection to the machine	Verbindung zur Maschine
+Connections, jobs, alarms and changed settings are listed here with their time.	Verbindungen, Aufträge, Alarme und geänderte Einstellungen stehen hier mit Uhrzeit.
+Connects when plugged into USB, does not move the machine	Verbindet beim Einstecken über USB, bewegt die Maschine nicht
+Console	Konsole
+Continue	Fortsetzen
+Continues the cut from the point you choose	Setzt den Schnitt am gewählten Punkt fort
+Contour	Kontur
+Control input invert	Steuereingang invertieren
+Control input pull-up off	Pull-up der Steuereingänge aus
+Control released	Steuerung abgegeben
+Conversation with the board, errors and crashes, to find out why something went wrong	Kommunikation mit der Platine, Fehler und Abstürze, um die Ursache eines Problems zu finden
+Coolant output invert	Kühlausgang invertieren
+Corner	Ecke
+Corner "x,y" of a tilted plate; give at least two: lower left, lower right, optionally upper right and upper left. The path is rotated by this angle	Ecke "x,y" einer schräg liegenden Tafel; mindestens zwei angeben: unten links, unten rechts, optional oben rechts und oben links. Der Weg wird um diesen Winkel gedreht
+Corner {}	Ecke {}
+Correct	Korrigieren
+Could not connect to {}: {}	Keine Verbindung zu {}: {}
+Could not open: {}	Konnte nicht geöffnet werden: {}
+Counters	Zähler
+Current A	Strom A
+Current file	Geöffnete Datei
+Current torch position	Aktuelle Brennerposition
+Cut	Schnitt
+Cut chart	Schnitttabelle
+Cut chart: {} {} mm → {:.0} mm/min, {:.1} s pierce	Schnitttabelle: {} {} mm → {:.0} mm/min, {:.1} s Einstechen
+Cut from card	Von Karte schneiden
+Cut from here	Ab hier schneiden
+Cut from the SD card	Von der SD-Karte schneiden
+Cut height	Schneidhöhe
+Cut marking paths with the torch too (skipped if omitted)	Markierwege ebenfalls mit dem Brenner schneiden (sonst übersprungen)
+Cut point nearest to the torch	Schnittpunkt am nächsten zum Brenner
+Cut so far	Geschnitten
+Cut the marking with the torch	Markierung mit dem Brenner schneiden
+Cut the power	Strom abschalten
+Cut {}?	{} schneiden?
+Cuts motion and torch at once (Esc)	Stoppt Bewegung und Brenner sofort (Esc)
+Cutting	Schneidet
+Cutting area	Schnittbereich
+Cutting does not start until the red warning is fixed.	Der Schnitt startet erst, wenn die rote Warnung behoben ist.
+Cutting file	Schneiddatei
+Cutting files on the card appear here once connected.	Nach dem Verbinden stehen hier die Schneiddateien der Karte.
+Cutting from SD started: {}	Schnitt von SD gestartet: {}
+Cutting preferences are stored on this device, machine settings on the board.	Schneidvorgaben liegen auf diesem Gerät, Maschineneinstellungen auf der Platine.
+Cutting restarts at the blue mark, with a new pierce.	Der Schnitt beginnt neu an der blauen Marke, mit neuem Einstich.
+Cutting speed	Schnittgeschwindigkeit
+Cutting speed +10%	Schnittgeschwindigkeit +10 %
+Cutting speed if the file gives none, mm/min	Schnittgeschwindigkeit, falls die Datei keine angibt, mm/min
+Cutting speed override: press for 100%	Geschwindigkeitsfaktor: Tippen für 100 %
+Cutting speed −10%	Schnittgeschwindigkeit −10 %
+Dark	Dunkel
+Dark theme	Dunkles Design
+Delete	Löschen
+Delete from card	Von Karte löschen
+Delete row	Zeile löschen
+Delete {}?	{} löschen?
+Deleting from SD: {}	Wird von SD gelöscht: {}
+Diagonal gap	Diag.-Abw.
+Direction invert	Richtung invertieren
+Discard	Verwerfen
+Discard the unfinished job?	Unterbrochenen Auftrag verwerfen?
+Disconnect	Trennen
+Disconnected	Getrennt
+Do not let this device connect again	Dieses Gerät nicht mehr verbinden lassen
+Do not switch the machine off while installing. Torch and motion stay locked.	Maschine während der Installation nicht ausschalten. Brenner und Bewegung bleiben gesperrt.
+Done	Fertig
+Door open	Tür offen
+Download ({:.0} MB)	Herunterladen ({:.0} MB)
+Downloading	Wird heruntergeladen
+Drag: turn   Shift: pan   Wheel: zoom	Ziehen: drehen   Umschalt: verschieben   Rad: zoomen
+Drawing of the job	Zeichnung des Auftrags
+Dry run	Trockenlauf
+Dry run: the torch never lights, the machine follows the path.	Trockenlauf: Der Brenner zündet nie, die Maschine fährt den Weg ab.
+Duty	Aufgabe
+EMERGENCY STOP	NOT-HALT
+EMERGENCY STOP pressed	NOT-HALT gedrückt
+ERROR	FEHLER
+ESSI code {} is not supported, ignored.	ESSI-Code {} wird nicht unterstützt, ignoriert.
+Electrode counter reset	Elektrodenzähler zurückgesetzt
+Electrode replaced, reset	Elektrode gewechselt, zurücksetzen
+Emergency stop	Not-Halt
+Emergency stop circuit	Not-Halt-Kreis
+Emergency stop is pressed	Not-Halt ist gedrückt
+Emergency stop released	Not-Halt gelöst
+Enable invert	Enable invertieren
+Ends at	Ende um
+Enter the network address of the machine.	Netzwerkadresse der Maschine eingeben.
+Enter the values from your plasma source manual. If the material and thickness of a file match a row, speed and pierce are set automatically.	Werte aus dem Handbuch der Plasmaquelle eintragen. Passen Material und Dicke einer Datei zu einer Zeile, werden Geschwindigkeit und Einstechzeit automatisch gesetzt.
+Error {1} in line {0}: {2}	Fehler {1} in Zeile {0}: {2}
+Event log	Ereignisprotokoll
+Events	Ereignisse
+Feed (F) is not set	Vorschub (F) nicht gesetzt
+File	Datei
+File format, size, cut length, number of pierces and estimated time	Format, Maße, Schnittlänge, Einstiche und geschätzte Zeit der Datei
+File opened: {}	Datei geöffnet: {}
+File to write	Zieldatei
+File to write; <model>-<version>.sts if omitted	Zieldatei; ohne Angabe <Modell>-<Version>.sts
+Finding the sheet	Blech wird gesucht
+Finish	Beenden
+Finished jobs	Fertige Aufträge
+Firmware	Firmware
+Firmware for this machine: {}	Firmware für diese Maschine: {}
+Firmware is only loaded over the USB cable	Firmware wird nur über das USB-Kabel geladen
+Firmware loaded, the board is restarting	Firmware geladen, die Platine startet neu
+Firmware page	Firmware-Seite
+Firmware update	Firmware-Update
+First time only	Nur beim ersten Mal
+Fit (double tap)	Einpassen (doppelt tippen)
+Fitted	Vorhanden
+Fixed	Fest
+Folder of the browser interface to serve (packaging/web/dist)	Ordner der Browser-Oberfläche (packaging/web/dist)
+Folder with the packages	Ordner mit den Paketen
+Follows the whole path without lighting the torch	Fährt den ganzen Weg ohne Brenner ab
+For machine	Für Maschine
+For machines that are sold (test if omitted)	Für verkaufte Maschinen (ohne Angabe Test)
+For safety reasons this version can no longer be installed.	Diese Version kann aus Sicherheitsgründen nicht mehr installiert werden.
+For small parts such as screws	Für kleine Teile wie Schrauben
+For the first connection press the pair button on the machine and enter the code from the label within 2 minutes.	Bei der ersten Verbindung die Koppeltaste an der Maschine drücken und innerhalb von 2 Minuten den Code vom Aufkleber eingeben.
+Forget Wi-Fi	WLAN vergessen
+Format	Format
+Frame	Rahmen
+Frame margin	Rahmenabstand
+From SD card: {}	Von SD-Karte: {}
+From the left and the front, mm	Von links und von vorn, mm
+G4 P{:.0} was read as milliseconds.	G4 P{:.0} wurde als Millisekunden gelesen.
+GP{} to GND on the board	auf der Platine GP{} mit GND
+Ganged motor direction invert	Zweitmotor-Richtung invertieren
+Gantry	Portal
+Go to zero	Zu Null
+Goes around the cutting area with the torch off	Fährt mit Brenner aus um den Schnittbereich
+Goes around with the torch off: is the sheet large enough	Fährt mit Brenner aus herum: Reicht das Blech
+Goes to X0 Y0 with the torch off	Fährt mit Brenner aus zu X0 Y0
+Grid {} mm	Raster {} mm
+G{} is not supported, ignored.	G{} wird nicht unterstützt, ignoriert.
+G{} line skipped: zero and position are set at the machine.	G{}-Zeile übersprungen: Nullpunkt und Position werden an der Maschine gesetzt.
+Hard limits (limit switch)	Hardwaregrenzen (Endschalter)
+Head	Kopf
+Head Pico firmware (.bin)	Firmware des Kopf-Pico (.bin)
+Head board	Kopfplatine
+Head board fault	Störung der Kopfplatine
+Head board fitted	Kopfplatine vorhanden
+Head board: {}	Kopfplatine: {}
+Head moving up to its top limit	Kopf fährt zum oberen Endschalter
+Head speed	Kopfgeschwindigkeit
+Head steps/mm	Kopf Schritte/mm
+Hidden	Ausgeblendet
+Hidden or suppressed in the drawing, not shown: {}	In der Zeichnung ausgeblendet oder unterdrückt, nicht gezeigt: {}
+Hide	Ausblenden
+Highest cutting speed is {:.0} mm/min; the machine limits it to {:.0} mm/min ($110/$111).	Höchste Schnittgeschwindigkeit {:.0} mm/min; die Maschine begrenzt auf {:.0} mm/min ($110/$111).
+Hold	Halten
+Hold button	Pause-Taste
+Hold your finger on the box and tap Paste, the text then goes into the app.	Finger auf dem Feld halten und Einfügen antippen, der Text kommt dann in die App.
+Homing	Referenzfahrt
+Homing cycle ($H)	Referenzfahrt (Homing)
+Homing debounce time	Referenzfahrt Entprellzeit
+Homing direction invert	Referenzrichtung invertieren
+Homing failed	Referenzfahrt fehlgeschlagen
+Homing fast speed	Referenzfahrt schnell
+Homing is disabled	Referenzfahrt ist deaktiviert
+Homing pull-off	Referenzfahrt Rückzug
+Homing required	Referenzfahrt erforderlich
+Homing slow speed	Referenzfahrt langsam
+Horizontal	Horizontal
+Idle	Stillstand
+If the board is new, load the firmware on the System page. If it is the right device, unplug and replug the cable.	Bei einer neuen Platine die Firmware auf der Seite System laden. Ist es das richtige Gerät, Kabel ab- und wieder anstecken.
+If the button is not fitted yet, connect {} to try it on the desk. Keep torch and motor power off.	Ist der Taster noch nicht montiert, zum Testen am Tisch {} verbinden. Strom für Brenner und Motoren aus lassen.
+If the sheet lies at an angle, move the torch to its corners and save them in any order. Two corners (bottom or left edge) give the angle; a third also measures the sheet. Job zero is the sheet's lower left corner.	Liegt das Blech schräg, den Brenner zu den Ecken fahren und speichern, Reihenfolge egal. Zwei Ecken (untere oder linke Kante) ergeben den Winkel, eine dritte misst auch das Blech. Nullpunkt ist die Ecke unten links.
+In control for {} hours.	Steuert seit {} Stunden.
+In control for {} minutes.	Steuert seit {} Minuten.
+Install	Installieren
+Install and reopen the app	Installieren und App neu öffnen
+Installed version	Installierte Version
+Installing. The machine cannot be moved until the app is open again.	Wird installiert. Bis die App wieder offen ist, kann die Maschine nicht bewegt werden.
+Invalid arc target	Ungültiges Bogenziel
+Invalid signature, the package was not installed. Download the file again.	Ungültige Signatur, das Paket wurde nicht installiert. Datei erneut herunterladen.
+Jam the motor	Motor blockieren
+Job	Auftrag
+Job finished: {}	Auftrag fertig: {}
+Job started: {}	Auftrag gestartet: {}
+Job started: {} ({} lines)	Auftrag gestartet: {} ({} Zeilen)
+Job stopped before the end: {}	Auftrag vor dem Ende gestoppt: {}
+Job stopped: {}	Auftrag gestoppt: {}
+Jog	Hand
+Jog leaves the work area	Handbewegung verlässt den Arbeitsbereich
+Jog speed	Handgeschwindigkeit
+Jog the axis a long way, at least 500 mm, measure how far it really went and enter both.	Achse eine lange Strecke fahren, mindestens 500 mm, nachmessen und beide Werte eingeben.
+Jogging	Handbetrieb
+Junction deviation	Eckenabweichung
+Key password: 	Passwort des Schlüssels: 
+Keyboard: arrows jog, space pauses, Esc stops	Tastatur: Pfeile bewegen, Leertaste pausiert, Esc stoppt
+Keys that check the update signature; the built-in ones if omitted	Schlüssel zur Prüfung der Update-Signatur; ohne Angabe die eingebauten
+Language	Sprache
+Language: tr, en, de; the system language if omitted	Sprache: tr, en, de; ohne Angabe die Systemsprache
+Laser mode	Lasermodus
+Leave empty if there is none	Leer lassen, wenn es keines gibt
+Leave the app?	App verlassen?
+Left	Verbleibend
+Length cut	Schnittlänge
+Length x width	Länge x Breite
+Light	Hell
+Light theme	Helles Design
+Lighting the torch	Brenner wird gezündet
+Limit input invert	Endschaltereingang invertieren
+Limit input pull-up off	Pull-up der Endschalter aus
+Limit switch hit	Endschalter ausgelöst
+Limit switch is pressed	Endschalter ist gedrückt
+Line in the file rejected by the board: {}	Zeile in der Datei von der Platine abgelehnt: {}
+Line too long	Zeile zu lang
+Line {} cannot be sent to the board (too long or contains non-ASCII characters)	Zeile {} kann nicht an die Platine gesendet werden (zu lang oder Nicht-ASCII-Zeichen)
+Line {} could not be read: {}	Zeile {} nicht lesbar: {}
+Line {} not recognised: {}	Zeile {} nicht erkannt: {}
+Line {}: radius R is too small for the two points	Zeile {}: Radius R ist für die zwei Punkte zu klein
+Line {}: {}	Zeile {}: {}
+Lines sent and received appear here once connected.	Nach dem Verbinden stehen hier gesendete und empfangene Zeilen.
+Listening	Lauscht auf
+Lists the connected serial ports	Listet die angeschlossenen seriellen Ports
+Load backup	Sicherung laden
+Load the firmware to use it	Firmware laden, um sie zu benutzen
+Loaded ({}). The board is restarting, reconnect in a few seconds.	Geladen ({}). Die Platine startet neu, in einigen Sekunden wieder verbinden.
+Loading the machine	Maschine wird geladen
+Lock now	Jetzt sperren
+Locked	Gesperrt
+Locked by alarm or jog: unlock first	Durch Alarm oder Handbetrieb gesperrt: zuerst entsperren
+Log	Protokoll
+Log file	Logdatei
+Log is empty	Protokoll ist leer
+Look for new versions	Nach neuen Versionen suchen
+Look now	Jetzt suchen
+Looking for a new version	Neue Version wird gesucht
+Looking for {}	{} wird gesucht
+Lost steps	Verlorene Schritte
+MPG, AJAN CAM/NC or G-code. You can also drop it here.	MPG, AJAN CAM/NC oder G-Code. Sie können sie auch hier ablegen.
+MPG, CAM, NC or G-code	MPG, CAM, NC oder G-Code
+Machine	Maschine
+Machine address	Maschinenadresse
+Machine is not ready: {}	Maschine ist nicht bereit: {}
+Machine network	Netzwerk der Maschine
+Machine not connected	Maschine nicht verbunden
+Machine not connected.	Maschine nicht verbunden.
+Machine recording	Maschinenaufzeichnung
+Machine settings	Maschineneinstellungen
+Machine's own network	Eigenes Netz der Maschine
+Machine: {}	Maschine: {}
+Main Pico firmware (.bin)	Firmware des Haupt-Pico (.bin)
+Makes a new signing key: a password-protected <name>.pem file and the line for keys.txt	Erzeugt einen neuen Signaturschlüssel: passwortgeschützte Datei <Name>.pem und die Zeile für keys.txt
+Mark	Mark.
+Mark parts	Teile markieren
+Marking	Markierung
+Material	Material
+Material (as named in the file)	Material (Name wie in der Datei)
+Maximum spindle speed	Höchste Spindeldrehzahl
+Measured	Gemessen
+Minimum spindle speed	Niedrigste Spindeldrehzahl
+Mirror horizontally	Horizontal spiegeln
+Mirror vertically	Vertikal spiegeln
+Motion recording	Bewegungsaufzeichnung
+Motion started before the sheet was pierced (the pierce delay is short for {} mm)	Bewegung begann, bevor das Blech durchstochen war (Lochstechzeit für {} mm zu kurz)
+Motor driver fault	Fehler am Motortreiber
+Motor hold time (255 = always)	Motorhaltezeit (255 = immer)
+Moving	Bewegung
+M{} is not supported, ignored.	M{} wird nicht unterstützt, ignoriert.
+Name on card	Name auf Karte
+Name on the card	Name auf der Karte
+Network	Netzwerk
+Network cable	Netzwerkkabel
+Network card	Netzwerkkarte
+Network card firmware (.bin)	Firmware der Netzwerkkarte (.bin)
+Network lost or machine switched off	Netzwerk getrennt oder Maschine ausgeschaltet
+Network {}	Netzwerk {}
+New version	Neue Version
+New versions	Neue Versionen
+Next	Weiter
+No	Nein
+No G-code	Kein G-Code
+No machine is connected.	Es ist keine Maschine verbunden.
+No MPG, CAM, NC or G-code files in this folder.	In diesem Ordner gibt es keine MPG-, CAM-, NC- oder G-Code-Dateien.
+No SD card inserted	Keine SD-Karte eingelegt
+No answer	Keine Antwort
+No board found on USB; give --port or try --demo	Keine Platine am USB gefunden; --port angeben oder --demo versuchen
+No board found. It appears here when plugged in. If not, try another cable, some only charge.	Keine Platine gefunden. Beim Einstecken erscheint sie hier. Falls nicht, anderes Kabel versuchen, manche laden nur.
+No board found. Plug it in with an OTG adapter; on some phones OTG is also turned on in the settings.	Keine Platine gefunden. Mit OTG-Adapter anschließen; bei manchen Handys muss OTG auch in den Einstellungen an sein.
+No cutting files	Keine Schneiddateien
+No cutting path in {}. ESSI (MPG) and G-code files can be opened.	Kein Schneidweg in {}. ESSI- (MPG) und G-Code-Dateien können geöffnet werden.
+No duty	Keine Aufgabe
+No file open	Keine Datei geöffnet
+No files on the card	Keine Dateien auf der Karte
+No machine at {}. Check that it is switched on, the address is right and this device is on the same network.	Keine Maschine unter {}. Prüfen, ob sie eingeschaltet ist, die Adresse stimmt und dieses Gerät im selben Netz ist.
+No paired devices.	Keine gekoppelten Geräte.
+No permission for {}. Run this in a terminal, then log out and in again: sudo usermod -aG {} $USER	Keine Berechtigung für {}. Im Terminal ausführen, dann ab- und wieder anmelden: sudo usermod -aG {} $USER
+No serial port found. Is the Pico plugged in? On Linux the user must be in the dialout/uucp group.	Kein serieller Port gefunden. Ist der Pico angeschlossen? Unter Linux muss der Benutzer in der Gruppe dialout/uucp sein.
+No sheet found under the torch	Kein Blech unter dem Brenner gefunden
+No sheet left under the torch, the arc went out	Kein Blech mehr unter dem Brenner, der Lichtbogen ist erloschen
+No status from the machine yet	Noch kein Status von der Maschine
+No torch is marked in the drawing: the machine will not line up with the cut	In der Zeichnung ist kein Brenner markiert: die Maschine passt nicht zum Schnitt
+No window for the password could be opened. The checked package can be installed in a terminal: {}	Es konnte kein Fenster für das Passwort geöffnet werden. Das geprüfte Paket lässt sich im Terminal installieren: {}
+Nobody has control	Niemand hat die Kontrolle
+Nobody is controlling the machine	Niemand steuert die Maschine
+Not a UF2 file (block {} is damaged)	Keine UF2-Datei (Block {} beschädigt)
+Not a UF2 file (size is not a multiple of 512)	Keine UF2-Datei (Größe ist kein Vielfaches von 512)
+Not connected	Nicht verbunden
+Not fitted	Nicht vorhanden
+Not set up	Nicht eingerichtet
+Note	Hinweis
+Nothing has happened yet	Noch nichts passiert
+Nothing left to cut after this point	Nach diesem Punkt gibt es nichts mehr zu schneiden
+Nothing newer	Nichts Neueres
+Nothing was removed. Pick the number from this list.	Nichts wurde entfernt. Wählen Sie die Nummer aus dieser Liste.
+Number without a letter in the line	Zahl ohne Buchstaben in der Zeile
+Number {} was already removed. Type list for the devices there are now.	Nummer {} wurde schon entfernt. list zeigt die jetzigen Geräte.
+OK	OK
+Off	Aus
+On the board	Auf der Platine
+On this device	Auf diesem Gerät
+Once a day. Nothing is downloaded or installed without you.	Einmal am Tag. Ohne Sie wird nichts heruntergeladen oder installiert.
+One gantry motor is slipping by {} mm	Ein Portalmotor rutscht um {} mm
+One gantry motor loses 5 mm worth of steps	Ein Portalmotor verliert Schritte für 5 mm
+Only over the USB cable	Nur über das USB-Kabel
+Only possible over the USB cable.	Nur über das USB-Kabel möglich.
+Open	Offen
+Open a cutting file	Schneiddatei öffnen
+Open a cutting file first. It is written to the card with placement and plate alignment applied.	Zuerst eine Schneiddatei öffnen. Sie wird mit Platzierung und Tafelausrichtung auf die Karte geschrieben.
+Open a cutting file to see its size, time and placement here.	Nach dem Öffnen einer Schneiddatei stehen hier Maße, Zeit und Platzierung.
+Open a file to list the lines that go to the machine.	Nach dem Öffnen einer Datei stehen hier die Zeilen für die Maschine.
+Open another file	Andere Datei öffnen
+Open file	Datei öffnen
+Open recording	Aufzeichnung öffnen
+Open the same file first: {}	Zuerst dieselbe Datei öffnen: {}
+Operator PIN	Bediener-PIN
+Operator PIN removed	Bediener-PIN entfernt
+Operator PIN set	Bediener-PIN gesetzt
+Other USB device	Anderes USB-Gerät
+Other connection	Andere Verbindung
+Overview	Übersicht
+Overwrite	Überschreiben
+Overwrite?	Überschreiben?
+Packages for sale machines and test machines cannot be mixed.	Pakete für Verkaufs- und Testmaschinen sind nicht austauschbar.
+Paired devices	Gekoppelte Geräte
+Paired, this device now connects without a code	Gekoppelt, dieses Gerät verbindet sich nun ohne Code
+Pairing button	Kopplungstaste
+Pairing is closed. Press the pair button on the machine and try again	Kopplung ist geschlossen. Koppeltaste an der Maschine drücken und erneut versuchen
+Pairing is open	Kopplung ist offen
+Parent folder	Übergeordneter Ordner
+Part {} × {} mm, machine travel {} × {} mm ($130/$131): it does not fit.	Teil {} × {} mm, Verfahrweg {} × {} mm ($130/$131): passt nicht.
+Parts	Komponenten
+Parts inside	Teile darin
+Password for the new key: 	Passwort für den neuen Schlüssel: 
+Paste	Einfügen
+Pause	Pause
+Pause and leave	Pausieren und verlassen
+Paused	Pausiert
+Phone	Telefon
+Pick the parent assembly	Übergeordnete Baugruppe wählen
+Pierce	Einstich
+Pierce delay	Einstechzeit
+Pierce delay {:.1} s: at most {} s is possible. If the torch burns longer than 4 s without moving, the firmware assumes the stream stopped and turns it off.	Einstechzeit {:.1} s: höchstens {} s möglich. Brennt der Brenner länger als 4 s ohne Bewegung, nimmt die Firmware einen Datenabbruch an und schaltet ihn aus.
+Pierce delay, seconds	Einstechzeit in Sekunden
+Pierce height	Einstechhöhe
+Pierce s	Einstechen s
+Pierces	Einstiche
+Pierces / parts	Einstiche / Teile
+Piercing	Einstechen
+Pins	Pins
+Place an uncut sheet	Neues Blech auflegen
+Placement	Platzierung
+Plain TCP instead of a serial port (e.g. 127.0.0.1:2323)	Einfaches TCP statt seriellem Port (z. B. 127.0.0.1:2323)
+Planes G18/G19 are not supported; arcs were read in the XY plane.	Die Ebenen G18/G19 werden nicht unterstützt; Bögen wurden in der XY-Ebene gelesen.
+Plasma board	Plasma-Platine
+Plate	Tafel
+Plate alignment	Tafelausrichtung
+Plate alignment: rotated by {:.2}° and moved to corner ({}, {}).	Tafelausrichtung: um {:.2}° gedreht und an Ecke ({}, {}) verschoben.
+Plate point {}: X {:.2} Y {:.2}	Tafelpunkt {}: X {:.2} Y {:.2}
+Plate {:.0} × {:.0} mm, {:.2}°	Tafel {:.0} × {:.0} mm, {:.2}°
+Play the recording of the real machine	Aufzeichnung der echten Maschine abspielen
+Playing a machine recording	Eine Maschinenaufzeichnung wird abgespielt
+Plug in the cable	Kabel einstecken
+Plug the board in with the USB cable or enter the machine on the network.	Platine per USB-Kabel anschließen oder die Maschine im Netzwerk eingeben.
+Points are taken from the torch position. Connect to the machine first.	Die Punkte kommen von der Brennerposition. Zuerst mit der Maschine verbinden.
+Position	Position
+Possible once the machine has stopped.	Möglich, sobald die Maschine steht.
+Possible once the machine is ready. If there is an alarm, unlock first.	Möglich, sobald die Maschine bereit ist. Bei Alarm zuerst entsperren.
+Power cut	Stromausfall
+Press Enter to pair a new device (in place of the pair button on the machine).	Enter drücken, um ein neues Gerät zu koppeln (statt der Koppeltaste an der Maschine).
+Preview	Vorschau
+Previous	Zurück
+Probe input invert	Tasteingang invertieren
+Processor	Prozessor
+Pull the cable	Kabel abziehen
+Pull the panel down	Bereich nach unten ziehen
+Put out the arc	Lichtbogen löschen
+Put the old zero back	Alter Nullpunkt
+Puts the lower left corner of the part on the work zero (or plate corner)	Setzt die untere linke Ecke des Teils auf den Nullpunkt (oder die Tafelecke)
+Quit	Beenden
+Quit anyway	Trotzdem beenden
+Quit the app	App beenden
+Quit the app?	App ganz beenden?
+Rapid	Leerfahrt
+Rapid path	Leerfahrt
+Read again	Neu lesen
+Read the pins from the board	Pins von der Platine lesen
+Reading	Wird gelesen
+Reading settings	Einstellungen werden gelesen
+Reading the card	Karte wird gelesen
+Reads and draws the file from the card, does not cut	Liest und zeichnet die Datei von der Karte, schneidet nicht
+Ready	Bereit
+Recent files	Letzte Dateien
+Reconnect	Neu verbinden
+Recording damaged: line {}	Aufzeichnung beschädigt: Zeile {}
+Recording position, torch and alarms	Position, Brenner und Alarme werden aufgezeichnet
+Refresh list	Liste aktualisieren
+Release control	Steuerung abgeben
+Release the emergency stop button on the machine, then unlock. If it was moving, check the zero before you go on.	Not-Halt an der Maschine lösen, dann entsperren. War sie in Bewegung, vor dem Weitermachen den Nullpunkt prüfen.
+Remaining	Rest
+Remove PIN	PIN entfernen
+Remove the mark	Markierung entfernen
+Remove this corner	Diese Ecke löschen
+Removed: {}. It cannot connect without pairing again.	Entfernt: {}. Ohne neue Kopplung kann es sich nicht verbinden.
+Report in inches	Bericht in Zoll
+Reset	Zurücksetzen
+Restart point	Startpunkt
+Restore the power	Strom einschalten
+Restores the placement from the file	Stellt die Platzierung aus der Datei wieder her
+Resume	Weiter
+Resume the cut from this distance (mm along the cutting path)	Schnitt ab dieser Strecke fortsetzen (mm entlang des Schneidwegs)
+Resume where it stopped	Dort fortsetzen
+Return to X0 Y0 when done	Nach dem Auftrag zu X0 Y0 zurückkehren
+Rotate 90°	90° drehen
+Rotation {:.0}°, offset X {:.1}, Y {:.1} mm	Drehung {:.0}°, Versatz X {:.1}, Y {:.1} mm
+Running	Läuft
+Running from the SD card	Läuft von der SD-Karte
+SD card	SD-Karte
+SD card could not be mounted	SD-Karte konnte nicht eingebunden werden
+SD card is read-only	SD-Karte ist schreibgeschützt
+SD card slot	SD-Kartenleser
+SD file could not be read	SD-Datei nicht lesbar
+SD folder not found	SD-Ordner nicht gefunden
+SD upload failed: {}	SD-Übertragung fehlgeschlagen: {}
+Shows a notification while connected. From Android 16 it is a live one; on a Samsung phone the developer options allow that	Zeigt eine Benachrichtigung, solange sie verbunden ist. Ab Android 16 ist sie live; bei Samsung erlauben das die Entwickleroptionen
+Signs a release of the app: writes the list of its installation packages that the app trusts when it updates itself	Signiert eine Version der App: schreibt die Liste der Installationspakete, der die App beim Aktualisieren vertraut
+Stays connected in the background	Bleibt im Hintergrund verbunden
+STOP	STOPP
+STOP pressed	STOPP gedrückt
+STOP works on every device.	STOPP funktioniert auf jedem Gerät.
+STOP: reset sent	STOPP: Reset gesendet
+STS17 virtual bench	STS17 virtuelle Maschine
+Same password once more: 	Passwort wiederholen: 
+Save backup	Sicherung speichern
+Save corner	Ecke speichern
+Save to file	In Datei speichern
+Saved: {}	Gespeichert: {}
+Search	Suchen
+Secret key: {}  (never share it or put it in the repository, keep a backup)	Geheimer Schlüssel: {}  (nie weitergeben oder ins Repository legen, Sicherung anlegen)
+Send	Senden
+Sending to the machine	Wird an die Maschine gesendet
+Serial port	Serieller Anschluss
+Serial port (e.g. /dev/ttyACM0, COM3); the connected Pico if omitted	Serieller Port (z. B. /dev/ttyACM0, COM3); ohne Angabe der angeschlossene Pico
+Set PIN	PIN setzen
+Set zero	Null setzen
+Settings	Einstellungen
+Settings are locked. Enter the operator PIN on the System page.	Einstellungen sind gesperrt. Bediener-PIN auf der Seite System eingeben.
+Settings are open and lock again by themselves 10 minutes after the PIN was entered.	Einstellungen sind offen und sperren sich 10 Minuten nach der PIN-Eingabe von selbst.
+Settings are open for 10 minutes	Einstellungen sind 10 Minuten offen
+Settings could not be read, defaults loaded	Einstellungen nicht lesbar, Standardwerte geladen
+Settings restored from the backup: {}	Aus der Sicherung geschriebene Einstellungen: {}
+Settings, updates and typed commands are locked. Cutting, jogging and STOP stay open.	Einstellungen, Updates und getippte Befehle sind gesperrt. Schneiden, Handbetrieb und STOPP bleiben frei.
+Sheet	Tafel
+Sheet {} × {} mm	Tafel {} × {} mm
+Show the panel	Bereich zeigen
+Show/hide rapid moves	Leerfahrten ein-/ausblenden
+Shows what differs before writing anything	Zeigt vor dem Schreiben die Unterschiede
+Shows what is in the package	Zeigt den Inhalt des Pakets
+Signal and motor settings ({})	Signal- und Motoreinstellungen ({})
+Signature	Signatur
+Signed	Signiert
+Signs the package with a key on this computer	Signiert das Paket mit einem Schlüssel auf diesem Computer
+Sleep	Ruhezustand
+Soft limit exceeded	Softwaregrenze überschritten
+Soft limits	Softwaregrenzen
+Soft limits need homing	Softwaregrenzen benötigen eine Referenzfahrt
+Some arc ends did not match their centre (by up to {:.2} mm) and were corrected. Check the preview.	Einige Bogenenden passten nicht zum Mittelpunkt (bis zu {:.2} mm) und wurden korrigiert. Vorschau prüfen.
+Someone entered the area and the machine does not know (no area sensor fitted)	Jemand ist im Bereich, und die Maschine weiß es nicht (kein Bereichssensor)
+Someone is in the area	Jemand ist im Bereich
+Someone walks into where the area sensor would be	Jemand betritt den Bereich, den der Sensor überwachen würde
+Speed	Tempo
+Speed and acceleration	Tempo und Beschleunigung
+Speed mm/min	Tempo mm/min
+Speed, acceleration, step and motor settings appear here once connected.	Nach dem Verbinden stehen hier Geschwindigkeit, Beschleunigung, Schritte und Motoren.
+Spindle output invert	Spindelausgang invertieren
+Start	Start
+Start button	Start-Taste
+Start cutting	Schneiden starten
+Start cutting?	Schneiden starten?
+Start dry run	Trockenlauf starten
+Start in the middle	In der Mitte starten
+Start of the next contour	Anfang der nächsten Kontur
+Start of the previous contour	Anfang der vorigen Kontur
+Start point	Anfang
+Start the dry run?	Trockenlauf starten?
+Starting	Startet
+Status report contents	Inhalt des Statusberichts
+Steel's Plazma ST-S: commands for cutting files, update packages and the network card	Steel's Plazma ST-S: Befehle für Schneiddateien, Update-Pakete und die Netzwerkkarte
+Step pulse invert	Schrittimpuls invertieren
+Step pulse time	Schrittimpulsdauer
+Stop and take	Stoppen und holen
+Stop the cut?	Schnitt stoppen?
+Stopped	Angehalten
+Stopped before the end of the file	Vor dem Dateiende angehalten
+Stopped by the operator	Gestoppt
+Stopped while moving: the position may have shifted. Check the zero before going on	Beim Fahren gestoppt: Position kann verrutscht sein. Vor dem Weitermachen den Nullpunkt prüfen
+Stopping	Hält an
+Stored on the board, every connected device sees the same	Auf der Platine gespeichert, alle Geräte sehen dasselbe
+Stored only on this computer or phone	Nur auf diesem Computer oder Telefon gespeichert
+Switch off the motor drivers and the plasma source while updating. Machine settings are kept.	Beim Aktualisieren Motortreiber und Plasmaquelle ausschalten. Maschineneinstellungen bleiben erhalten.
+System	System
+Take control here	Steuerung hierher holen
+Take control to use it.	Zum Bedienen die Steuerung übernehmen.
+Tap the drawing to move it.	Zum Verschieben auf die Zeichnung tippen.
+The .pem file made with `sts package key app`	Die mit `sts package key app` erzeugte .pem-Datei
+The .pem file made with `sts package key`	Die mit `sts package key` erzeugte .pem-Datei
+The 3D picture needs OpenGL	Das 3D-Bild braucht OpenGL
+The answer of the server was not understood: {}	Die Antwort des Servers wurde nicht verstanden: {}
+The app could not be replaced: {}	Die App konnte nicht ersetzt werden: {}
+The app was updated to version {}.	Die App wurde auf Version {} aktualisiert.
+The connection to the machine ends and the notification goes away.	Die Verbindung zur Maschine endet und die Benachrichtigung verschwindet.
+The cut did not start because the app went to the background. Press Start to cut.	Der Schnitt hat nicht begonnen, weil die App in den Hintergrund ging. Zum Schneiden auf Start drücken.
+The download broke off. It goes on from here when you try again.	Der Download ist abgebrochen. Beim nächsten Versuch geht es von hier weiter.
+The download could not be saved: {}	Der Download konnte nicht gespeichert werden: {}
+The downloaded file is not the signed one, it was deleted. Try again.	Die heruntergeladene Datei ist nicht die signierte und wurde gelöscht. Versuchen Sie es erneut.
+The folder of the app cannot be written to ({}). Move the file to a folder of your own.	In den Ordner der App kann nicht geschrieben werden ({}). Verschieben Sie die Datei in einen eigenen Ordner.
+The installer could not be started: {}	Das Installationsprogramm konnte nicht gestartet werden: {}
+The list of version {} belongs to another version, nothing was downloaded.	Die Liste von Version {} gehört zu einer anderen Version, nichts wurde heruntergeladen.
+The machine was paused because the app went to the background. Press Resume to go on.	Die Maschine wurde pausiert, weil die App in den Hintergrund ging. Zum Fortsetzen auf Weiter drücken.
+The PIN has 4 to 8 digits	Die PIN hat 4 bis 8 Ziffern
+The SD card is not used, this device will send the lines. If the connection drops, the machine only cuts the lines it already has. If another device takes control, the job stops.	Die SD-Karte wird nicht benutzt, dieses Gerät sendet die Zeilen. Bricht die Verbindung ab, schneidet die Maschine nur die Zeilen, die sie schon hat. Übernimmt ein anderes Gerät, stoppt der Auftrag.
+The UF2 file has no processor information	Die UF2-Datei enthält keine Prozessorangabe
+The USB cable was plugged in	Das USB-Kabel wurde eingesteckt
+The USB cable was pulled out	Das USB-Kabel wurde abgezogen
+The app and the machine software are not the same version, update both	App und Maschinensoftware haben nicht dieselbe Version, beide aktualisieren
+The app closed unexpectedly.	Die App wurde unerwartet beendet.
+The app was closed or not connected when it ended. The torch is where the job ends, so it has probably finished: look at the sheet.	Am Ende war die App zu oder nicht verbunden. Der Brenner steht am Ende des Auftrags, er ist also wohl fertig: Blech ansehen.
+The app window could not be opened. Update the graphics driver and try again.	Das App-Fenster konnte nicht geöffnet werden. Grafiktreiber aktualisieren und erneut versuchen.
+The arc did not transfer to the sheet	Der Lichtbogen ist nicht auf das Blech übergesprungen
+The arc did not transfer to the sheet: {}	Der Lichtbogen ging nicht auf das Blech über: {}
+The arc went out (fault)	Der Lichtbogen ist erloschen (Störung)
+The arc went out (fault), the torch output is still on	Der Lichtbogen ist erloschen (Störung), der Brennerausgang ist noch an
+The arc went out while cutting	Der Lichtbogen ist beim Schneiden erloschen
+The area is clear again	Der Bereich ist wieder frei
+The board already has the settings in this backup	Die Karte hat bereits die Einstellungen dieser Sicherung
+The board could not open the file (is the SD card inserted and writable?)	Die Platine konnte die Datei nicht öffnen (SD-Karte eingelegt und beschreibbar?)
+The board cuts the file by itself: the job continues even if the app closes. Pause and STOP work.	Die Platine schneidet die Datei selbst: Der Auftrag läuft auch bei geschlossener App weiter. Pause und STOPP funktionieren.
+The board did not appear as an update drive. Hold BOOTSEL while plugging in USB, then try again.	Die Platine erschien nicht als Update-Laufwerk. BOOTSEL gedrückt halten, USB einstecken und erneut versuchen.
+The board did not take these settings: {}	Die Karte hat diese Einstellungen nicht übernommen: {}
+The board does not answer	Die Platine antwortet nicht
+The board does not answer (YMODEM timeout)	Die Platine antwortet nicht (YMODEM-Zeitüberschreitung)
+The board enters update mode	Platine geht in den Update-Modus
+The board has read the whole file, how much is cut is known on the device that started it	Die Platine hat die ganze Datei gelesen. Wie viel geschnitten ist, weiß das Gerät, das gestartet hat
+The board memory could not be written. The old version is running.	Der Speicher konnte nicht geschrieben werden. Die alte Version läuft.
+The board refused: {}	Die Platine hat abgelehnt: {}
+The board restarted and does not know its position. Set the work zero again before cutting.	Die Platine wurde neu gestartet und kennt ihre Position nicht. Vor dem Schneiden den Nullpunkt neu setzen.
+The board started	Die Karte ist gestartet
+The board started with its default settings: its memory was empty or could not be read. Load your settings backup, or check steps/mm before cutting.	Die Platine startete mit Standardeinstellungen: Ihr Speicher war leer oder nicht lesbar. Einstellungssicherung laden oder vor dem Schneiden Schritte/mm prüfen.
+The boards run different versions. Install the update package again on the System page.	Die Platinen haben verschiedene Versionen. Update-Paket auf der Seite System erneut installieren.
+The button on the machine: one new device can pair within 2 minutes	Die Taste an der Maschine: innerhalb von 2 Minuten kann ein neues Gerät gekoppelt werden
+The card has a file with this name. Uploading replaces it.	Auf der Karte gibt es eine Datei mit diesem Namen. Sie wird ersetzt.
+The code has 16 letters and digits, enter the one on the label	Der Code hat 16 Buchstaben und Ziffern, den vom Aufkleber eingeben
+The computer on the USB cable controls the machine. Close the app there to control it from here.	Der Rechner am USB-Kabel steuert die Maschine. Die App dort schließen, um von hier zu steuern.
+The computer sends the file line by line, the cable must stay plugged in during the job	Der Computer sendet die Datei zeilenweise, das Kabel muss während des Auftrags stecken
+The connection broke during this cut and the machine went on with the lines it already had. Check on the sheet where the cut really ends before going on.	Während dieses Schnitts brach die Verbindung ab, und die Maschine machte mit den Zeilen weiter, die sie schon hatte. Vor dem Weitermachen am Blech prüfen, wo der Schnitt wirklich endet.
+The cut fits the plate.	Der Schnitt passt auf die Tafel.
+The cut goes outside the {} × {} mm sheet given in the file.	Der Schnitt verlässt die in der Datei angegebene Tafel von {} × {} mm.
+The cut is running from the SD card. The machine keeps cutting even if the app is closed.	Der Schnitt läuft von der SD-Karte. Die Maschine schneidet weiter, auch wenn die App geschlossen wird.
+The cutting area ({} × {} mm from the corner) does not fit the measured plate ({} × {} mm).	Der Schnittbereich ({} × {} mm ab der Ecke) passt nicht auf die gemessene Tafel ({} × {} mm).
+The device at this address is not an STS network card	Das Gerät an dieser Adresse ist keine STS-Netzwerkkarte
+The diagonals differ by {:.1} mm: the plate may not be square or a corner was taken wrong.	Die Diagonalen unterscheiden sich um {:.1} mm: Die Tafel ist nicht rechtwinklig oder eine Ecke wurde falsch erfasst.
+The drawing came out {:.2} m long: unit_mm may be wrong	Die Zeichnung ist {:.2} m lang geworden: unit_mm ist vielleicht falsch
+The drawing could not be read	Die Zeichnung konnte nicht gelesen werden
+The emergency stop is within reach	Der Not-Halt ist in Reichweite
+The emergency stop was pressed	Der Not-Halt wurde gedrückt
+The emergency stop was released	Der Not-Halt wurde gelöst
+The file contains a bevel angle; ignored because this machine has no bevel head.	Die Datei enthält einen Fasenwinkel; ignoriert, da diese Maschine keinen Fasenkopf hat.
+The file contains no movement.	Die Datei enthält keine Bewegung.
+The file ends with the torch on; torch off was added at the end.	Die Datei endet mit eingeschaltetem Brenner; am Ende wurde Brenner aus ergänzt.
+The file has an invalid cutting speed (0, negative or far too high).	Die Datei enthält eine ungültige Schnittgeschwindigkeit (0, negativ oder viel zu hoch).
+The file has no torch command: G1/G2/G3 were read as cuts, G0 as rapid moves.	Die Datei enthält keinen Brennerbefehl: G1/G2/G3 gelten als Schnitt, G0 als Leerfahrt.
+The file has {} broken arcs (start and end are not equally far from the centre). The board stops the job at that line; export the file again from the drawing program.	Die Datei enthält {} fehlerhafte Bögen (Anfang und Ende sind nicht gleich weit vom Mittelpunkt entfernt). Die Platine hält den Auftrag dort an; Datei neu aus dem Zeichenprogramm ausgeben.
+The file is being read from the card.	Die Datei wird von der Karte gelesen.
+The file is copied, the board restarts	Datei wird kopiert, Neustart folgt
+The file is permanently deleted from the SD card. The file on your computer is not touched.	Die Datei wird dauerhaft von der SD-Karte gelöscht. Die Datei auf Ihrem Computer bleibt unberührt.
+The file list appears shortly.	Die Dateiliste erscheint gleich.
+The file never turns the torch on: the machine follows the path without cutting.	Die Datei schaltet den Brenner nie ein: Die Maschine fährt den Weg ohne zu schneiden.
+The file window opens once the machine has stopped.	Das Dateifenster öffnet sich, sobald die Maschine steht.
+The firmware closed by itself	Die Firmware hat sich selbst beendet
+The frame runs this far outside the part	So weit außerhalb des Teils läuft der Rahmen
+The gantry (X)	Das Portal (X)
+The head (Y)	Der Kopf (Y)
+The head board could not be updated ({}). The old version is running.	Die Kopfplatine konnte nicht aktualisiert werden ({}). Die alte Version läuft.
+The head board does not answer	Die Kopfplatine antwortet nicht
+The head's top limit switch was not found	Der obere Endschalter des Kopfes wurde nicht gefunden
+The job shown in the preview will be cut.	Der Auftrag aus der Vorschau wird geschnitten.
+The log cannot be written: {}	Das Log kann nicht geschrieben werden: {}
+The machine cuts the lines it already has and may still be moving with the torch on. To stop it, press the red emergency stop button.	Die Maschine schneidet die Zeilen, die sie schon hat, und bewegt sich vielleicht noch mit brennendem Brenner. Zum Anhalten den roten Not-Halt drücken.
+The machine does not notice people entering, stay with it while cutting	Die Maschine bemerkt keine Personen im Bereich, beim Schneiden dabeibleiben
+The machine is cutting from the SD card and goes on without this device. To stop it, press the red emergency stop button.	Die Maschine schneidet von der SD-Karte und macht ohne dieses Gerät weiter. Zum Anhalten den roten Not-Aus drücken.
+The machine restarted	Die Maschine wurde neu gestartet
+The machine was not idle, nothing was written.	Die Maschine stand nicht still, es wurde nichts geschrieben.
+The machine went into alarm	Die Maschine ist im Alarmzustand
+The main board fires the torch directly, height is set by hand	Die Hauptplatine schaltet den Brenner direkt, die Höhe wird von Hand eingestellt
+The main board refused the package ({}). The old version is running.	Die Hauptplatine hat das Paket abgelehnt ({}). Die alte Version läuft.
+The main board was frozen and restarted by itself. The position was reset: set the job zero again before cutting.	Die Hauptplatine war eingefroren und hat sich selbst neu gestartet. Die Position wurde zurückgesetzt: Vor dem Schneiden den Nullpunkt neu setzen.
+The network card on this computer: connects to the board over USB and shares it over the network (for testing)	Die Netzwerkkarte auf diesem Computer: verbindet sich per USB mit der Platine und gibt sie im Netzwerk frei (zum Testen)
+The network card restarted the main Pico	Die Netzwerkkarte hat den Haupt-Pico neu gestartet
+The network card stopped: {}	Die Netzwerkkarte hat angehalten: {}
+The network card went silent	Die Netzwerkkarte ist verstummt
+The new version did not start, the old one was restored.	Die neue Version startete nicht, die alte wurde wiederhergestellt.
+The new version does not start on this computer. The one that is open goes on working.	Die neue Version startet auf diesem Computer nicht. Die offene läuft weiter.
+The new version is signed with another key than this one, so Android refuses it. Remove the app once and install the new one by hand; its settings are lost with it.	Die neue Version ist mit einem anderen Schlüssel signiert als diese, deshalb lehnt Android sie ab. Entfernen Sie die App einmal und installieren Sie die neue von Hand; die Einstellungen gehen dabei verloren.
+The open file was read from the card. Its placement is already applied, so the plate angle is not added.	Die geöffnete Datei stammt von der Karte. Ihre Platzierung ist schon angewendet, der Tafelwinkel kommt nicht dazu.
+The other device	Das andere Gerät
+The other device is cutting line by line: taking control stops the cut	Das andere Gerät schneidet zeilenweise: Eine Übernahme stoppt den Schnitt
+The other device is uploading a file, you can take control when it finishes	Das andere Gerät überträgt eine Datei, danach können Sie übernehmen
+The package arrived damaged. Send it again.	Das Paket kam beschädigt an. Erneut senden.
+The package could not be installed: {}	Das Paket konnte nicht installiert werden: {}
+The package is for this machine and its signature is valid: {}	Das Paket ist für diese Maschine, die Signatur ist gültig: {}
+The package updates all boards of the machine together. If the new version does not work, the machine returns to the old one by itself.	Das Paket aktualisiert alle Platinen gemeinsam. Funktioniert die neue Version nicht, kehrt die Maschine von selbst zur alten zurück.
+The package {} is missing from the release.	Das Paket {} fehlt in der Veröffentlichung.
+The page with the versions could not be found.	Die Seite mit den Versionen wurde nicht gefunden.
+The part extends past the plate corner. Align the part to zero.	Das Teil ragt über die Tafelecke hinaus. Teil an Null ausrichten.
+The part extends {} the work zero (smallest X {} mm, Y {} mm). Set the zero accordingly or align the part to zero.	Das Teil ragt {} den Werkstücknullpunkt hinaus (kleinstes X {} mm, Y {} mm). Nullpunkt entsprechend setzen oder das Teil an Null ausrichten.
+The part follows the template again	Das Teil folgt wieder der Vorlage
+The password was not given, nothing was changed.	Das Passwort wurde nicht eingegeben, nichts wurde geändert.
+The phone shows this app only folders, not the files in them. Allow access to all files on the page that opens, then come back.	Das Telefon zeigt dieser App nur Ordner, nicht die Dateien darin. Auf der Seite, die sich öffnet, den Zugriff auf alle Dateien erlauben und dann zurückkehren.
+The position shown is the last known one. If the machine is still moving, press the red emergency stop button.	Die angezeigte Position ist die letzte bekannte. Bewegt sich die Maschine noch, den roten Not-Halt drücken.
+The real emergency stop is the red button on the machine	Der echte Not-Halt ist der rote Taster an der Maschine
+The recording has no position	Die Aufzeichnung enthält keine Position
+The server answered with error {}. Try again later.	Der Server hat mit Fehler {} geantwortet. Versuchen Sie es später erneut.
+The server could not be reached. Check the internet connection.	Der Server ist nicht erreichbar. Prüfen Sie die Internetverbindung.
+The settings could not be read, the app starts with the default ones. The old file was kept: {}	Die Einstellungen konnten nicht gelesen werden, die App startet mit den Standardwerten. Die alte Datei wurde aufbewahrt: {}
+The settings of the phone could not be opened: {}	Die Einstellungen des Telefons konnten nicht geöffnet werden: {}
+The sheet is on the table and fixed	Das Blech liegt fest auf dem Tisch
+The torch did not light	Der Brenner hat nicht gezündet
+The torch fired but went off before the arc transferred to the sheet	Der Brenner zündete, erlosch aber, bevor der Lichtbogen auf das Blech überging
+The torch goes out on pause and lights again on resume	In der Pause geht der Brenner aus, beim Fortsetzen zündet er wieder
+The torch hit something	Der Brenner ist angestoßen
+The torch is touching the sheet	Der Brenner berührt das Blech
+The torch position becomes the work zero (X0 Y0)	Die Brennerposition wird Werkstücknullpunkt (X0 Y0)
+The torch stays off, the machine follows the whole path	Der Brenner bleibt aus, die Maschine fährt den ganzen Weg ab
+The two distances are too far apart, check them	Die beiden Strecken liegen zu weit auseinander, bitte prüfen
+The virtual bench is not running. Start sts-bench first.	Der virtuelle Prüfstand läuft nicht. Zuerst sts-bench starten.
+The window could not be opened: {}	Das Fenster konnte nicht geöffnet werden: {}
+The work zero was moved by X {:.1}, Y {:.1} mm since this job was cut: the rest is cut that far off. If that was not on purpose, put the old zero back.	Der Nullpunkt wurde seit diesem Schnitt um X {:.1}, Y {:.1} mm verschoben: der Rest wird um so viel versetzt geschnitten. War das keine Absicht, den alten Nullpunkt wiederherstellen.
+Theme	Design
+There is no number {} in the last list. Type list to see it again.	Die letzte Liste hat keine Nummer {}. Mit list wird sie wieder angezeigt.
+These points are not the corners of a rectangle. Delete the wrong corner and take it again.	Diese Punkte sind keine Ecken eines Rechtecks. Falsche Ecke löschen und neu aufnehmen.
+These values differ from the backup. The others stay as they are.	Diese Werte weichen von der Sicherung ab. Die anderen bleiben, wie sie sind.
+They come earlier and can have faults	Sie kommen früher und können Fehler haben
+Thickness	Dicke
+Thickness mm	Dicke mm
+This app is sending the lines. If it closes, the cut stops halfway and the torch goes out.	Diese App sendet die Zeilen. Wird sie geschlossen, bricht der Schnitt ab und der Brenner geht aus.
+This app is sending the lines. If you leave it, the cut pauses and the torch goes out. You can resume when you come back.	Diese App sendet die Zeilen. Wenn Sie sie verlassen, pausiert der Schnitt und der Brenner erlischt. Nach der Rückkehr können Sie fortsetzen.
+This copy was not installed from one of our packages, so it cannot update itself.	Diese Kopie wurde nicht aus einem unserer Pakete installiert und kann sich nicht selbst aktualisieren.
+This device	Dieses Gerät
+This device did not answer, STS17 firmware may not be installed	Dieses Gerät antwortet nicht, STS17-Firmware ist vielleicht nicht installiert
+This device does not have control, take control first	Dieses Gerät steuert nicht, zuerst die Steuerung übernehmen
+This device does not have control. Take control on the Machine page to change this.	Dieses Gerät steuert nicht. Zum Ändern auf der Seite Maschine die Steuerung übernehmen.
+This device has control	Dieses Gerät steuert
+This device is not paired with the machine	Dieses Gerät ist nicht mit der Maschine gekoppelt
+This device no longer has control, watching only	Dieses Gerät steuert nicht mehr, nur Beobachtung
+This device now has control	Dieses Gerät steuert jetzt
+This device sends the lines, keep it open	Dieses Gerät sendet die Zeilen, bitte offen lassen
+This electrode	Diese Elektrode
+This file has no STS17 board name: it may be firmware for another machine.	Diese Datei enthält keinen STS17-Platinennamen: Sie könnte für eine andere Maschine sein.
+This file is for another processor (family {})	Diese Datei ist für einen anderen Prozessor (Familie {})
+This file is not an update package.	Diese Datei ist kein Update-Paket.
+This firmware has no SD card support	Diese Firmware unterstützt keine SD-Karte
+This is not a machine recording	Das ist keine Maschinenaufzeichnung
+This job was stopped halfway ({}). It will start again from the beginning; to go on, cancel and choose Continue.	Dieser Auftrag wurde mittendrin gestoppt ({}). Er beginnt jetzt von vorn; zum Weiterschneiden abbrechen und Fortsetzen wählen.
+This machine has no Z or rotary axes; ignored.	Diese Maschine hat keine Z- und Drehachsen; ignoriert.
+This package is for another system.	Dieses Paket ist für ein anderes System.
+This package is not for this machine.	Dieses Paket gehört nicht zu dieser Maschine.
+This version cannot update the firmware. Use the desktop app, or plug in the Pico while holding BOOTSEL and copy the .uf2 file to the RP2350 drive.	Diese Version kann kein Update ausführen. Die Desktop-App verwenden oder den Pico mit gedrücktem BOOTSEL anschließen und die .uf2-Datei auf das Laufwerk RP2350 kopieren.
+This version has no package for this device ({}).	Diese Version hat kein Paket für dieses Gerät ({}).
+Time	Zeit
+To zero	An Null
+Took control just now.	Hat gerade übernommen.
+Took {}	Dauer {}
+Tool change	Werkzeugwechsel
+Top	Oben
+Torch	Brenner
+Torch off	Brenner aus
+Torch on	Brenner an
+Torch unknown	Brenner unbekannt
+Total	Gesamt
+Trace the frame	Rahmen abfahren
+Travel along the finished cut	Entlang des fertigen Schnitts fahren
+Travel height	Fahrhöhe
+Travels with	Bewegt sich mit
+Travels with the torch off and avoids tipped-up parts	Fährt mit Brenner aus und meidet hochgekippte Teile
+Trial versions too	Auch Testversionen
+Try a fault	Störung ausprobieren
+Try a newly built firmware (output of sim/native/build.sh)	Neu gebaute Firmware ausprobieren (Ausgabe von sim/native/build.sh)
+Try everything without a board	Alles ohne Platine ausprobieren
+Trying the new version. The machine is restarting and will reconnect by itself.	Die neue Version wird getestet. Die Maschine startet neu und verbindet sich von selbst wieder.
+Turn the sound off	Ton ausschalten
+Turn the sound on	Ton einschalten
+Twist to release the emergency stop	Not-Halt durch Drehen lösen
+Two conflicting commands in one line	Zwei widersprüchliche Befehle in einer Zeile
+Two corners are too close: at least {} mm apart.	Zwei Ecken liegen zu nah: mindestens {} mm Abstand.
+USB cable	USB-Kabel
+Unfinished job	Unterbrochener Auftrag
+Unknown $ command	Unbekannter $-Befehl
+Unlock	Entsperren
+Unsupported G-code command	Nicht unterstützter G-Code-Befehl
+Unused word in the line	Unbenutztes Wort in der Zeile
+Update	Aktualisieren
+Update mode is only possible while the machine is idle	Der Update-Modus ist nur im Stillstand möglich
+Updated: {}	Aktualisiert: {}
+Updates	Update
+Upload the open file below, or copy NC files to the card on a computer.	Die geöffnete Datei unten übertragen oder NC-Dateien am Computer auf die Karte kopieren.
+Upload to card	Auf Karte übertragen
+Uploaded to SD card: {}	Auf SD-Karte übertragen: {}
+Uploading to SD card	Übertragung auf SD-Karte
+Uploading to SD card: {} ({} bytes)	Übertragung auf SD-Karte: {} ({} Bytes)
+Used only with the USB cable	Nur mit dem USB-Kabel nutzbar
+Used when the file gives no speed	Gilt, wenn die Datei keine Angabe enthält
+Values appear here once the board answers.	Die Werte erscheinen, sobald die Platine antwortet.
+Values are written to the board memory. Save a backup before changing them.	Werte werden in den Kartenspeicher geschrieben. Vor dem Ändern eine Sicherung speichern.
+Version	Version
+Version {} is available. It can be downloaded on the System page.	Version {} ist verfügbar. Sie kann auf der Systemseite heruntergeladen werden.
+Version {} is downloaded and can be installed.	Version {} ist heruntergeladen und kann installiert werden.
+Version {} is not signed by us, it was not downloaded.	Version {} ist nicht von uns signiert und wurde nicht heruntergeladen.
+Version {} was not installed, this is still the old one.	Version {} wurde nicht installiert, dies ist noch die alte.
+Vertical	Vertikal
+Virtual bench	Virtueller Prüfstand
+Virtual machine	Virtuelle Maschine
+Virtual machine instead of a board	Virtuelle Maschine statt Platine
+Waiting for the board to appear as a USB drive. If it is not connected, plug it in while holding BOOTSEL.	Warten, bis die Platine als USB-Laufwerk erscheint. Falls nicht angeschlossen, mit gedrücktem BOOTSEL einstecken.
+Waiting for the board…	Warten auf die Platine…
+Waiting for the pair button on the machine. This device connects by itself as soon as it is pressed.	Warten auf die Kopplungstaste an der Maschine. Sobald sie gedrückt wird, verbindet sich dieses Gerät von selbst.
+Warning	Warnung
+Warnings in the file: {}	Warnungen in der Datei: {}
+Was run from the SD card	Lief von der SD-Karte
+What is new	Was ist neu
+When off, marking paths are skipped	Ausgeschaltet werden Markierwege übersprungen
+Where the cut stopped is lost. The file stays.	Die Stelle, an der der Schnitt endete, geht verloren. Die Datei bleibt.
+Which part is a motor, which one is the torch	Welches Teil ein Motor ist und welches der Brenner
+Wi-Fi	WLAN
+Wi-Fi name	WLAN-Name
+Wi-Fi password	WLAN-Passwort
+Wi-Fi setting sent to the machine	WLAN-Einstellung an die Maschine gesendet
+With a PIN, settings, updates and typed commands are locked on this device. Cutting, jogging and STOP stay open.	Mit einer PIN sind Einstellungen, Updates und getippte Befehle auf diesem Gerät gesperrt. Schneiden, Handbetrieb und STOPP bleiben frei.
+Word {} not recognised, ignored.	Wort {} nicht erkannt, ignoriert.
+Work area	Arbeitsbereich
+Work zero or plate corner is correct	Nullpunkt oder Tafelecke stimmt
+Works out the angle and size of a tilted plate from points taken with the torch	Berechnet Winkel und Maße einer schräg liegenden Tafel aus angefahrenen Punkten
+Workshop PC	Werkstatt-PC
+Write	Schreiben
+Write {} settings to the board?	{} Einstellungen auf die Karte schreiben?
+Writes all machine settings to a file	Schreibt alle Maschineneinstellungen in eine Datei
+Writes position, torch and alarms to a file	Schreibt Position, Brenner und Alarme in eine Datei
+Writes the G-code to send to grblHAL (to the screen if no output is given)	Schreibt den G-Code für grblHAL (ohne Ausgabedatei auf den Bildschirm)
+Writing to SD card: {}	Schreibt auf SD-Karte: {}
+Writing to the boards	Wird auf die Platinen geschrieben
+Written	Geschrieben
+Written to the card first, then the machine cuts on its own. Continues even if the app closes	Wird zuerst auf die Karte geschrieben, dann schneidet die Maschine selbst. Läuft auch bei geschlossener App weiter
+Wrong PIN	Falsche PIN
+Wrong code, compare it with the label	Falscher Code, mit dem Aufkleber vergleichen
+X acceleration	X Beschleunigung
+X maximum speed	X Höchstgeschwindigkeit
+X maximum travel	X größter Verfahrweg
+X motor	X-Motor
+X steps/mm	X Schritte/mm
+X2 motor	X2-Motor
+Y acceleration	Y Beschleunigung
+Y maximum speed	Y Höchstgeschwindigkeit
+Y maximum travel	Y größter Verfahrweg
+Y motor	Y-Motor
+Y steps/mm	Y Schritte/mm
+Yes	Ja
+Your workshop network	Netz der Werkstatt
+Z acceleration	Z Beschleunigung
+Z maximum speed	Z Höchstgeschwindigkeit
+Z maximum travel	Z größter Verfahrweg
+Z motor	Z-Motor
+Z steps/mm	Z Schritte/mm
+Zero changed: plate points were cleared, take them again	Nullpunkt geändert: Tafelpunkte gelöscht, bitte neu erfassen
+Zero corner	Nullecke
+address could not be resolved	Adresse konnte nicht aufgelöst werden
+arc fault	Lichtbogenstörung
+asked at {}	zuletzt gefragt: {}
+at GND	an GND
+below	unten über
+connected	verbunden
+connected, in control	verbunden, hat die Steuerung
+connection closed	Verbindung geschlossen
+could not open the key: wrong password or damaged file	Schlüssel konnte nicht geöffnet werden: falsches Passwort oder beschädigte Datei
+devices connected: {}, control: {}{}	verbundene Geräte: {}, Steuerung: {}{}
+error	Fehler
+firmware for at least one board is needed: --main, --head, --net	Firmware für mindestens eine Platine nötig: --main, --head, --net
+free	frei
+give a number that is not below zero	eine Zahl angeben, die nicht kleiner als null ist
+left of	links über
+left of and below	links und unten über
+line for packaging/update/keys.txt:	Zeile für packaging/update/keys.txt:
+list: paired devices, remove 2: removes the second one.	list: gekoppelte Geräte, remove 2: entfernt das zweite.
+lost the connection to the board: {}	Verbindung zur Platine verloren: {}
+mask	Maske
+mm/min	mm/min
+no installation package of version {} in {}	kein Installationspaket der Version {} in {}
+no sheet under it	kein Blech darunter
+none	keine
+not a number: {}	keine Zahl: {}
+not an update package	kein Update-Paket
+not connected	nicht verbunden
+not signed: {}	nicht signiert: {}
+open	offen
+packaging/update/keys.txt has no line for this key: app {}	packaging/update/keys.txt hat keine Zeile für diesen Schlüssel: app {}
+sale	Verkauf
+steps/mm	Schritte/mm
+the emergency stop input to GND	den Not-Halt-Eingang mit GND
+the key file is not text	die Schlüsseldatei ist kein Text
+the key name must be release, backup, test or app	der Schlüsselname muss release, backup, test oder app sein
+the password must have at least 8 characters	das Passwort muss mindestens 8 Zeichen haben
+the passwords do not match	die Passwörter stimmen nicht überein
+the torch is too high	der Brenner ist zu hoch
+two packages of the same kind: {} and {}	zwei Pakete derselben Art: {} und {}
+unexpected character '{}'	unerwartetes Zeichen '{}'
+will be cut	wird geschnitten
+will be skipped	wird übersprungen
+write the point as "x,y"	Punkt als "x,y" angeben
+write tr, en or de	tr, en oder de angeben
+yes	ja
+{:.0} mm, pierces: {}	{:.0} mm, Einstiche: {}
+{:.0} mm/min is too fast for this sheet, it does not cut through (at most {:.0})	{:.0} mm/min ist für dieses Blech zu schnell, es wird nicht durchgeschnitten (höchstens {:.0})
+{:.0}%	{:.0} %
+{}  (in the app: Connect > Network > {})	{}  (in der App: Verbinden > Netzwerk > {})
+{}  (security counter {})	{}  (Sicherheitszähler {})
+{}  (unsigned: sts package sign)	{}  (unsigniert: sts package sign)
+{}  Move the torch here	{}  Brenner hierher fahren
+{}  Resume from the nearest cut point	{}  Ab dem nächsten Schnittpunkt fortsetzen
+{} (dry)	{} (trocken)
+{} (from {:.0} mm)	{} (ab {:.0} mm)
+{} (resumed)	{} (fortgesetzt)
+{} The packages are on this page: {}	{} Die Pakete sind auf dieser Seite: {}
+{} You are only watching.	{} Sie beobachten nur.
+{} already exists and is not overwritten	{} existiert bereits und wird nicht überschrieben
+{} bytes	{} Bytes
+{} could not be loaded: {}	{} konnte nicht geladen werden: {}
+{} could not be opened: {}	{} konnte nicht geöffnet werden: {}
+{} could not be uploaded to the card: {}	{} konnte nicht auf die Karte übertragen werden: {}
+{} could not be written: {}	{} konnte nicht geschrieben werden: {}
+{} direction	{} Richtung
+{} driver enable	{} Treiber Enable
+{} files	{} Dateien
+{} h {} min	{} h {} min
+{} has control	{} steuert
+{} hit the end of its travel, the motor is losing steps	{} ist am Ende des Wegs, der Motor verliert Schritte
+{} is cutting right now. If you take control, the cut stops and the torch goes out.	{} schneidet gerade. Wenn Sie übernehmen, stoppt der Schnitt und der Brenner geht aus.
+{} is moving the machine or uploading to it. Removing it stops that, with the torch off. To go ahead type remove {} again.	{} bewegt gerade die Maschine oder überträgt eine Datei. Beim Entfernen hält das an, der Brenner ist aus. Zum Entfernen noch einmal remove {} eingeben.
+{} is open in another program. Close that program and try again.	{} ist in einem anderen Programm geöffnet. Dieses schließen und erneut versuchen.
+{} limit switch	{} Endschalter
+{} lines in the file could not be read, so the part would be cut wrong. Export the file again from the drawing program.	{} Zeilen in der Datei waren nicht lesbar, das Teil würde falsch geschnitten. Die Datei neu aus dem Zeichenprogramm exportieren.
+{} min {} s	{} min {} s
+{} mm is at or past the end of the cut	{} mm liegt am oder hinter dem Ende des Schnitts
+{} mm of marking path will be skipped (no marking head).	{} mm Markierweg werden übersprungen (kein Markierkopf).
+{} mm/min	{} mm/min
+{} must be a number above 0, not {}	{} muss eine Zahl über 0 sein, nicht {}
+{} not found. The cable may be unplugged, plug it in and search again.	{} nicht gefunden. Das Kabel ist vielleicht abgezogen, einstecken und erneut suchen.
+{} parts	{} Teile
+{} parts dropped	{} Teile sind herausgefallen
+{} read from the card, shown in the preview	{} von der Karte gelesen, in der Vorschau
+{} s	{} s
+{} sheets	{} Tafeln
+{} step	{} Schritt
+{} took control	{} hat die Steuerung übernommen
+{} uploaded to the card	{} auf die Karte übertragen
+{} {} mm applied	{} {} mm angewendet
+{}%	{} %
+{}, this name cannot be run	{}, dieser Name ist nicht ausführbar
+{}. Allow file access on Android or put the file in the Downloads folder.	{}. Auf Android den Dateizugriff erlauben oder die Datei in den Ordner Downloads legen.
+{}: the graphics driver crashed	{}: Der Grafiktreiber ist abgestürzt
+{}: {} cut{}.	{}: {} geschnitten{}.
+~{} (cut {}, rapid {}, pierce {})	~{} (Schnitt {}, Leerfahrt {}, Einstich {})

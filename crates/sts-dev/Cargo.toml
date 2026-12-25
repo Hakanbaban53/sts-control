@@ -1,0 +1,9 @@
+[package]
+name = "sts-dev"
+description = "Repository tool: cargo sts dev, test, web, firmware, apk, package"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sts-package = { workspace = true }

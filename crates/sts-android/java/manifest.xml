@@ -1,0 +1,3 @@
+<service android:name="com.steelsplazma.sts.Stay" android:exported="false" android:foregroundServiceType="connectedDevice" />
+<activity android:name="com.steelsplazma.sts.Quit" android:exported="false" android:theme="@android:style/Theme.NoDisplay" android:taskAffinity="" android:excludeFromRecents="true" android:noHistory="true" />
+<provider android:name="com.steelsplazma.sts.Update" android:authorities="com.steelsplazma.sts.update" android:exported="false" android:grantUriPermissions="true" />

@@ -1,0 +1,48 @@
+[package]
+name = "sts-ui"
+description = "Steel's Plazma ST-S machine screen (egui): desktop, browser and Android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "sts-ui"
+path = "src/main.rs"
+
+[dependencies]
+sts-core = { workspace = true }
+eframe = { workspace = true, features = ["persistence"] }
+egui = { workspace = true }
+log = { workspace = true }
+egui-phosphor = { version = "0.15", features = ["fill"] }
+web-time = "1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+eframe = { workspace = true, features = ["wayland", "x11"] }
+
+[target.'cfg(not(any(target_arch = "wasm32", target_os = "android")))'.dependencies]
+rfd = { workspace = true }
+# A second way of drawing for computers without an OpenGL driver (remote desktop, virtual machine, Windows arm64)
+# `clipboard`: without it copying and pasting works only within the app
+eframe = { workspace = true, features = ["wgpu", "clipboard"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+eframe = { workspace = true, features = ["android-native-activity"] }
+winit = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+rfd = { workspace = true }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Window", "Document", "HtmlCanvasElement", "History", "Location", "WebSocket", "MessageEvent", "BinaryType", "Navigator", "Storage"] }
+
+[dev-dependencies]
+sts-package = { workspace = true, features = ["sign"] }
+egui_kittest = "0.38"
+
+[build-dependencies]
+winresource = { workspace = true }

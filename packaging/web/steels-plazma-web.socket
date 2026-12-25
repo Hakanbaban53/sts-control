@@ -1,0 +1,10 @@
+[Unit]
+Description=What is typed to Steel's Plazma in the browser
+
+[Socket]
+ListenFIFO=/run/steels-plazma-web
+SocketMode=0600
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target
