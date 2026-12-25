@@ -343,9 +343,7 @@ impl eframe::App for StsApp {
     }
 
     fn ui(&mut self, ui: &mut Ui, frame: &mut eframe::Frame) {
-        if self.gl.is_none() {
-            self.gl = frame.gl().cloned();
-        }
+        self.gl = frame.gl().cloned();
         self.frame(ui);
     }
 
@@ -410,17 +408,6 @@ impl StsApp {
         self.desk.poll_away(self.clock.map_or(0.0, |t| t.elapsed().as_secs_f64()));
         #[cfg(target_os = "android")]
         self.stay();
-        self.desk.banner().is_some()
-    }
-
-    /// The page on the screen has ended. Says whether the app goes on without one, for its connection. What was drawn with its graphics goes
-    /// with it, so also the virtual bench inside the app.
-    #[cfg(target_os = "android")]
-    pub fn page_ends(&mut self) -> bool {
-        self.gl = None;
-        if self.inside.take().is_some() {
-            self.desk.disconnect();
-        }
         self.desk.banner().is_some()
     }
 

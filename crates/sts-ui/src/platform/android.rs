@@ -11,7 +11,7 @@ use eframe::{App, EframeWinitApplication, Frame, UserEvent};
 use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::atomic::{AtomicUsize, Ordering::SeqCst};
-use std::sync::{Condvar, Mutex, MutexGuard, Once, PoisonError};
+use std::sync::{Mutex, MutexGuard, Once, PoisonError};
 use std::time::{Duration, Instant};
 use winit::application::ApplicationHandler;
 use winit::event::{DeviceEvent, DeviceId, StartCause, WindowEvent};
@@ -29,7 +29,6 @@ static PAGES: AtomicUsize = AtomicUsize::new(0);
 static TURN: Mutex<()> = Mutex::new(());
 /// The app while there is no page.
 static KEPT: Mutex<Option<Kept>> = Mutex::new(None);
-static PUT: Condvar = Condvar::new();
 
 struct Kept(StsApp);
 
@@ -59,6 +58,7 @@ pub fn run_android(android: AndroidApp, bench: Option<OpenInside>) -> eframe::Re
     sts_core::android::set_page(android.activity_as_ptr() as usize);
     crate::system::set_window(Some(android.clone()));
     let shown = show(android, bench, dir);
+    log::info!("the page has ended");
     // Android goes on taking the page away when this thread is done
     crate::system::set_window(None);
     sts_core::android::set_page(0);
@@ -106,20 +106,16 @@ fn show(android: AndroidApp, bench: Option<OpenInside>, dir: Option<std::path::P
 /// Goes on with the app without a page, for its connection; when that ends the process ends too.
 fn keep(app: StsApp) {
     *lock(&KEPT) = Some(Kept(app));
-    PUT.notify_all();
-    static KEEPER: Once = Once::new();
-    KEEPER.call_once(|| {
-        std::thread::spawn(|| {
-            loop {
-                let mut kept = PUT.wait_while(lock(&KEPT), |k| k.is_none()).unwrap_or_else(PoisonError::into_inner);
-                // A page that is opening takes the app in a moment, connected or not
-                if kept.as_mut().is_some_and(|k| !k.0.away()) && PAGES.load(SeqCst) == 0 {
-                    sts_core::android::end();
-                }
-                drop(kept);
-                std::thread::sleep(LOOK);
+    std::thread::spawn(|| {
+        loop {
+            std::thread::sleep(LOOK); // not under the lock
+            // A page has it again?
+            let Some(Kept(app)) = &mut *lock(&KEPT) else { return };
+            // A page that is opening takes the app in a moment, connected or not
+            if !app.away() && PAGES.load(SeqCst) == 0 {
+                sts_core::android::end();
             }
-        });
+        }
     });
 }
 
@@ -171,22 +167,13 @@ impl ApplicationHandler<UserEvent> for Loop<'_> {
             return;
         }
         l.set_control_flow(ControlFlow::WaitUntil(Instant::now() + LOOK));
-        let ended = sts_core::android::page_ended();
-        if lock(&KEPT).is_some() {
-            if ended {
-                l.exit();
-            }
-            return; // the window that takes the app is not there yet
+        // The app that went on without a page waits for the first window of this one
+        if lock(&KEPT).is_none() {
+            self.app.0.borrow_mut().away();
         }
-        let mut app = self.app.0.borrow_mut();
-        if ended || PAGES.load(SeqCst) > 1 {
-            log::info!("the page has ended");
-            if !app.page_ends() && ended {
-                sts_core::android::end();
-            }
-            return l.exit();
+        if PAGES.load(SeqCst) > 1 {
+            l.exit();
         }
-        app.away();
     }
     fn new_events(&mut self, l: &ActiveEventLoop, cause: StartCause) {
         self.inner.new_events(l, cause);
@@ -195,7 +182,10 @@ impl ApplicationHandler<UserEvent> for Loop<'_> {
         self.inner.user_event(l, e);
     }
     fn window_event(&mut self, l: &ActiveEventLoop, id: WindowId, e: WindowEvent) {
-        self.inner.window_event(l, id, e);
+        // The phone was turned or its theme changed while the app was opening: eframe takes an event without a window for the end
+        if !self.away {
+            self.inner.window_event(l, id, e);
+        }
     }
     fn device_event(&mut self, l: &ActiveEventLoop, id: DeviceId, e: DeviceEvent) {
         self.inner.device_event(l, id, e);

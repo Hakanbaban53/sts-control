@@ -62,15 +62,9 @@ pub fn to_background() {
     }
 }
 
-/// Android has ended the page: it was swiped off the list of recent apps, the app was quit, or its memory was needed.
-/// It now waits for the main loop to return, and takes the app for frozen if that lasts.
-pub fn page_ended() -> bool {
-    with_activity(|env, page| call!(env, page, "isDestroyed", "()Z")?.z()).unwrap_or(false)
-}
-
 /// Ends the process and the notification with it.
 pub fn end() -> ! {
-    hide();
+    stay_awake(None, false);
     log::info!("the app ends");
     crate::applog::flush();
     // `exit` cleans up under the threads of the graphics driver, which are still running: Android would report a crash
@@ -198,22 +192,11 @@ pub fn stay_awake(banner: Option<&Banner>, running: bool) -> bool {
     })
 }
 
-/// Takes the notification away.
-fn hide() {
-    if let Err(e) = with_app(|env, app| {
-        let class = stay(env, app)?;
-        env.call_static_method(&class, jni_str!("hide"), jni_sig!("(Landroid/content/Context;)V"), &[app.into()])?.v()
-    }) {
-        log::warn!("hiding the notification: {e}");
-    }
-}
-
 /// Ends the app: closes the page and takes it off the list of recent apps; the main loop ends the process after it. Without a page at once.
 pub fn quit() {
     if PAGE.load(Relaxed) == 0 {
         end();
     }
-    hide();
     if let Err(e) = with_activity(|env, page| {
         let class = stay(env, page)?;
         env.call_static_method(&class, jni_str!("quit"), jni_sig!("(Landroid/app/Activity;)V"), &[page.into()])?.v()
