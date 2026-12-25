@@ -27,7 +27,6 @@
 
 use crate::program::{Format, Kind, Op, P, Program, Sheet};
 use crate::t;
-use num_traits::ToPrimitive;
 use std::collections::BTreeSet;
 
 /// The increment of the file in millimetres.
@@ -35,13 +34,9 @@ const INCREMENT_MM: f64 = 0.1;
 
 pub fn parse(name: &str, text: &str) -> Program {
     let mut reader = Reader { program: Program::new(name, Format::Essi), at: P::default(), cutting: false, marking: false, speed: None, bevel: false, unknown: BTreeSet::new() };
-    reader.program.ops.reserve(text.len() / BYTES_PER_OP);
     reader.run(&mut Blocks { rest: text, number: 0 });
     reader.finish()
 }
-
-/// Bytes a motion or a switch takes in a file from AJANCAM, counted. Shorter ones only make the list grow once or twice.
-const BYTES_PER_OP: usize = 24;
 
 /// The lines of the file with their numbers, without the blanks around them. Empty lines are left out.
 #[derive(Clone)]
@@ -81,12 +76,6 @@ struct Reader {
     unknown: BTreeSet<u32>,
 }
 
-/// What the machine function leaves the reader to do.
-enum Then {
-    Next,
-    End,
-}
-
 impl Reader {
     fn run(&mut self, blocks: &mut Blocks) {
         while let Some((number, block)) = blocks.next() {
@@ -105,9 +94,10 @@ impl Reader {
                     self.program.warn_once(t!("The file contains a bevel angle; ignored because this machine has no bevel head."));
                 }
             } else if let Ok(code) = block.parse::<u32>() {
-                if let Then::End = self.function(code, blocks) {
+                if matches!(code, 0 | 63 | 64) {
                     return;
                 }
+                self.function(code, blocks);
             } else {
                 self.program.warnings.push(t!("Line {} not recognised: {}", number, block));
                 // Text is harmless, but a damaged number may have been the code that puts the torch out
@@ -116,17 +106,14 @@ impl Reader {
         }
     }
 
-    fn function(&mut self, code: u32, blocks: &mut Blocks) -> Then {
+    fn function(&mut self, code: u32, blocks: &mut Blocks) {
         match code {
-            0 | 63 | 64 => return Then::End,
             3 => {
                 let mut note = SheetNote::default();
                 for (_, line) in blocks.by_ref().take_while(|(_, line)| *line != "4") {
                     note.line(line);
                 }
-                if let Some(sheet) = note.finish() {
-                    self.program.sheet = Some(sheet);
-                }
+                self.program.sheet = note.sheet.or(self.program.sheet.take());
             }
             4..=6 => {}
             7 | 8 => self.torch(code == 7),
@@ -145,7 +132,6 @@ impl Reader {
                 }
             }
         }
-        Then::Next
     }
 
     /// A torch that is told twice to fire fires once: it must not pierce again.
@@ -238,29 +224,9 @@ impl Words<'_> {
     }
 }
 
-/// Reads `123.45678`: no sign, no exponent. The numbers of a cutting file have few digits; both the digits and the power of ten
-/// are then exact in an `f64`, so one division gives the same nearest value as the general parser, which is several times slower.
+/// Reads `123.45678`: no sign, no exponent.
 fn decimal(text: &str) -> Option<f64> {
-    const EXACT: usize = 15;
-    const TENS: [f64; EXACT + 1] = [1e0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15];
-    let mut digits = 0u64;
-    let mut point = None;
-    for (i, b) in text.bytes().enumerate() {
-        match b {
-            // A number too long for this wraps, and is read by the general parser below
-            b'0'..=b'9' => digits = digits.wrapping_mul(10).wrapping_add(u64::from(b - b'0')),
-            b'.' if point.is_none() => point = Some(i),
-            _ => return None,
-        }
-    }
-    let decimals = point.map_or(0, |i| text.len() - i - 1);
-    if text.len() == usize::from(point.is_some()) {
-        return None;
-    }
-    if text.len() > EXACT {
-        return text.parse().ok();
-    }
-    Some(digits.to_f64()? / TENS[decimals])
+    text.parse().ok().filter(|_| text.bytes().all(|b| b.is_ascii_digit() || b == b'.'))
 }
 
 /// The text block the drawing programs put at the top (FILE):
@@ -302,10 +268,6 @@ impl SheetNote {
         } else if sheet.material.is_none() && !line.starts_with('+') {
             sheet.material = Some(line.to_owned());
         }
-    }
-
-    fn finish(self) -> Option<Sheet> {
-        self.sheet
     }
 }
 
@@ -416,19 +378,9 @@ mod tests {
         assert!(parse("t", "3\nSheet 50X40\n4\n3\nabc\n4\n").sheet.is_some());
     }
 
-    /// The quick way must give the same bits as the general parser.
     #[test]
-    fn decimal_equals_the_general_parser() {
-        let mut n = 0x9E37_79B9_7F4A_7C15u64;
-        for _ in 0..200_000 {
-            n ^= n << 13;
-            n ^= n >> 7;
-            n ^= n << 17;
-            let (whole, part) = (n % 10u64.pow((n >> 60) as u32 % 13 + 1), (n >> 20) % 100_000);
-            for text in [format!("{whole}.{part:05}"), format!("{whole}"), format!(".{part}"), format!("{whole}.")] {
-                assert_eq!(decimal(&text).map(f64::to_bits), text.parse().ok().map(f64::to_bits), "{text}");
-            }
-        }
+    fn only_plain_decimals_are_numbers() {
+        assert_eq!(["12.5", "7", "7.", ".5"].map(decimal), [Some(12.5), Some(7.0), Some(7.0), Some(0.5)]);
         for broken in ["", ".", "1.2.3", "1e5", "nan", "+1", " 1", "ı"] {
             assert_eq!(decimal(broken), None, "{broken}");
         }
