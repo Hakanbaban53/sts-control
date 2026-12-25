@@ -22,9 +22,10 @@ impl StsApp {
     pub fn version_card(&mut self, ui: &mut Ui) {
         use crate::theme::*;
         use crate::widgets::{self as w, Btn, Tone, ic};
+        use egui::RichText;
         use sts_core::rules::Act;
         use sts_core::t;
-        use sts_core::updater::{Step, ours};
+        use sts_core::updater::{Step, Version, ours};
         if !self.desk.updater.on() {
             return;
         }
@@ -32,10 +33,20 @@ impl StsApp {
         w::card_titled(ui, &pal, ic::DOWNLOAD_SIMPLE, t!("New versions"), |ui| {
             let (step, newer) = (self.desk.updater.step, self.desk.updater.newer.clone());
             let width = ui.available_width();
+            // A trial has it in its number: 0.3.0-beta.1
+            let version = |ui: &mut Ui, name: &str, v: &Version| {
+                if v.pre.is_empty() {
+                    return w::kv(ui, &pal, name, v.to_string());
+                }
+                w::row(ui, &pal, name, "", |ui| {
+                    ui.label(RichText::new(v.to_string()).font(bold(14.0)).color(pal.text));
+                    w::pill(ui, &pal, t!("Trial"), YELLOW);
+                });
+            };
             w::list(ui, |ui| {
-                w::kv(ui, &pal, t!("Installed version"), ours().to_string());
+                version(ui, t!("Installed version"), &ours());
                 match (&newer, &self.desk.updater.looked) {
-                    (Some(n), _) => w::kv(ui, &pal, t!("New version"), n.version.to_string()),
+                    (Some(n), _) => version(ui, t!("New version"), &n.version),
                     (None, Some(at)) => w::kv(ui, &pal, t!("Nothing newer"), t!("asked at {}", at)),
                     _ => {}
                 }

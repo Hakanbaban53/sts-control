@@ -16,7 +16,7 @@ pub use windows::HELPER;
 pub use windows::after_update;
 
 use net::Going;
-use semver::Version;
+pub use semver::Version;
 use std::ffi::OsString;
 use std::path::PathBuf;
 use std::process::Command;
