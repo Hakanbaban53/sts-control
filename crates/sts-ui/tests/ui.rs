@@ -15,6 +15,7 @@ use sts_core::host::Host;
 use sts_core::remote::{Me, Remote, random};
 use sts_core::rules::Act;
 use sts_core::settings::{Settings, Theme};
+use sts_core::tcp::Tcp;
 use sts_core::{Controller, P, Role, Take};
 use sts_ui::app::{Page, Panel, StsApp};
 use sts_ui::shell::{Form, form};
@@ -774,6 +775,7 @@ impl Net {
         let pc = Controller::new(Box::new(Remote::connect(&addr, me, Some(host.secret().clone())).unwrap()));
         let mut a = open(Settings { wifi_addr: addr, device_name: "Phone".into(), ..Settings::default() });
         a.desk.pending = None;
+        a.desk.dial = Some(|a| Ok(Box::new(Tcp::connect(a)?))); // no thread: the clock would run on while it waits for its turn
         a.desk.load("feed-bevel.mpg", MPG);
         let h = Harness::builder().with_size(vec2(w, h)).with_step_dt(0.06).build_ui_state(|ui, app: &mut StsApp| app.frame(ui), a);
         let mut n = Self { host, pc, h, t: 0.0 };
@@ -1079,7 +1081,7 @@ fn closing_the_connect_dialog_stops_waiting_for_the_button() {
     d.set.machines.clear();
     d.pair_code = code;
     d.connect_net();
-    n.until("waits", |n| n.h.state().desk.for_the_button());
+    n.until("waits", |n| n.h.state().desk.for_the_button() && n.h.query_by_label("Close").is_some());
     n.click("Close", 5);
     n.host.open_pairing(n.t);
     n.go(150);
