@@ -1,6 +1,7 @@
 //! Moving by hand.
 
 use super::Controller;
+use super::job::Sent;
 use crate::grbl::{State, rt};
 
 /// How far ahead of the machine jogging gets while held (seconds).
@@ -61,7 +62,7 @@ impl Controller {
     pub fn jog_release(&mut self) {
         if self.hold_jog.take().is_some() {
             self.manual.retain(|l| !l.starts_with("$J="));
-            self.realtime(rt::JOG_CANCEL);
+            self.cancel_jog();
         }
     }
 
@@ -72,7 +73,24 @@ impl Controller {
         if queued || self.hold_jog.is_some() || matches!(self.state(), Some(State::Jog)) || self.now - self.last_jog < JOG_SEEN {
             self.hold_jog = None;
             self.manual.retain(|l| !l.starts_with("$J="));
-            self.realtime(rt::JOG_CANCEL);
+            self.cancel_jog();
+        }
+    }
+
+    /// grblHAL throws away what it has not read yet when it gets a jog cancel, and never answers those lines.
+    fn cancel_jog(&mut self) {
+        self.realtime(rt::JOG_CANCEL);
+        if self.inflight.iter().any(|f| f.sent == Sent::Jog) {
+            self.jog_cancelled = Some(self.status_count);
+        }
+    }
+
+    /// Once the machine is seen past the cancel, what is still unanswered was thrown away. Until then nothing new is sent, so that
+    /// no later "ok" is counted for one of these lines.
+    pub(super) fn forget_cancelled_jog(&mut self) {
+        if self.jog_cancelled.is_some_and(|at| self.status_count > at + 1) && !matches!(self.state(), Some(State::Jog)) {
+            self.inflight.retain(|f| f.sent != Sent::Jog);
+            self.jog_cancelled = None;
         }
     }
 

@@ -60,6 +60,8 @@ pub(super) enum Sent {
     Sd,
     /// The empty line that clears an error.
     Blank,
+    /// A motion by hand (`$J=`).
+    Jog,
     Manual,
 }
 
@@ -68,6 +70,7 @@ impl Sent {
         match line {
             "" => Sent::Blank,
             "$F" => Sent::SdList,
+            _ if line.starts_with("$J=") => Sent::Jog,
             _ if line.starts_with("$F=") => Sent::SdRun,
             _ if line.starts_with("$F") => Sent::Sd,
             _ => Sent::Manual,
@@ -133,6 +136,9 @@ impl Controller {
 
     /// Sends lines while there is room in the buffer: manual commands first, then the job.
     pub(super) fn pump(&mut self) {
+        if self.jog_cancelled.is_some() {
+            return;
+        }
         while let Some(line) = self.manual.front().cloned() {
             if self.used() + line.len() + 1 > self.rx_capacity {
                 return;

@@ -896,6 +896,46 @@ mod tests {
         assert!((c.status.as_ref().unwrap().wpos().x - 254.0).abs() < 1e-6, "{:?}", c.status);
     }
 
+    /// A jog cancel makes grblHAL throw away the lines it has not read yet, without an answer. A later upload must not wait for them.
+    #[test]
+    fn upload_after_a_jog_line_the_cancel_threw_away() {
+        /// Reads a `$J=` line only on the next tick, unless a cancel comes first.
+        struct Drops(Demo, Vec<u8>);
+        impl Transport for Drops {
+            fn write(&mut self, d: &[u8]) -> io::Result<()> {
+                if d.starts_with(b"$J=") {
+                    self.1.extend_from_slice(d);
+                    return Ok(());
+                }
+                if d == [0x85] {
+                    self.1.clear();
+                }
+                self.0.write(d)
+            }
+            fn read(&mut self, b: &mut [u8]) -> io::Result<usize> {
+                self.0.read(b)
+            }
+            fn tick(&mut self, now: f64) {
+                self.0.write(&std::mem::take(&mut self.1)).unwrap();
+                self.0.tick(now)
+            }
+            fn name(&self) -> String {
+                "drops".into()
+            }
+        }
+        let mut c = Controller::new(Box::new(Drops(Demo::new(), Vec::new())));
+        let mut t = 0.0;
+        run(&mut c, &mut t, 0.5);
+        c.jog_hold((1.0, 0.0), 2000.0);
+        t += 0.02;
+        c.poll(t); // the lines go out
+        c.jog_release();
+        run(&mut c, &mut t, 1.0);
+        c.sd_upload("NEW.NC", b"G0 X1\n", false).unwrap();
+        run(&mut c, &mut t, 1.0);
+        assert_eq!(c.upload.as_ref().unwrap().stage, crate::controller::UploadStage::Done);
+    }
+
     #[test]
     fn sd_files_list_upload_delete() {
         let (mut c, mut t) = start(Demo::new(), 0.5);

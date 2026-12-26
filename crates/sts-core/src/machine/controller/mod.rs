@@ -136,6 +136,8 @@ pub struct Controller {
     pub sd_text: Option<(String, String)>,
     /// Time of the last data from the board; silence is measured from here.
     last_rx: Option<f64>,
+    /// A jog cancel went out with jog lines unanswered: the number of status reports at that moment.
+    jog_cancelled: Option<u64>,
     last_poll: f64,
     last_hold_call: f64,
     /// When a jog last went out.
@@ -583,6 +585,7 @@ impl Controller {
             self.send_packet();
             return;
         }
+        self.forget_cancelled_jog();
         self.pump();
         self.check_done();
     }

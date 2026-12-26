@@ -2,6 +2,8 @@
 
 ## Yayımlanmadı
 
+- Elle hareketten sonra SD karta yükleme artık takılıp kalmıyor.
+
 ## v0.1.0
 
 Steels Control'un ilk sürümü: X/Y plazma kesim tezgahını bilgisayardan, telefondan ya da tarayıcıdan yönetir. Arayüz Türkçe, İngilizce ve Almanca.
